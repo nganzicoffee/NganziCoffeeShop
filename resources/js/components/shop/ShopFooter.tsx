@@ -137,7 +137,14 @@ export default function ShopFooter() {
                     © 2026 Nganzi Coffee. All rights reserved. Fresh from
                     Uganda.
                 </p>
-                <Link href="/policies/privacy-policy">Privacy Policy</Link>
+                <a
+                    href="https://wa.me/256786979981?text=Hello%20Joshtek%2C%20I%27m%20interested%20in%20working%20with%20you.%20Please%20share%20your%20services%20and%20how%20to%20get%20started."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Contact Joshtek on WhatsApp"
+                >
+                    Powered by Joshtek
+                </a>
             </div>
         </footer>
     );
