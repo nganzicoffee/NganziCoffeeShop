@@ -5187,10 +5187,10 @@
 
     @keyframes nganzi-hero-image-settle {
         from {
-            transform: scale(1.04);
+            transform: scaleX(-1) scale(1.04);
         }
         to {
-            transform: scale(1);
+            transform: scaleX(-1) scale(1);
         }
     }
 
@@ -5403,7 +5403,11 @@
 
     /* Reduced motion: opacity cues only, no movement */
     @media (prefers-reduced-motion: reduce) {
-        .nganzi-site .home-hero-image,
+        .nganzi-site .home-hero-image {
+            animation: none;
+            transform: scaleX(-1);
+        }
+
         .home-highland-panorama,
         .nganzi-site .home-highland-panorama img {
             animation: none;
