@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState,
+} from 'react';
 
 export type RoastFilterTabItem = {
     readonly key: string;
@@ -72,11 +78,7 @@ export default function RoastFilterTabs({
     }, [measure]);
 
     return (
-        <div
-            className="home-roast-filters"
-            role="group"
-            aria-label={ariaLabel}
-        >
+        <div className="home-roast-filters" role="group" aria-label={ariaLabel}>
             <div ref={trackRef} className="home-roast-filters-track">
                 {items.map((tab) => {
                     const active = activeKey === tab.key;

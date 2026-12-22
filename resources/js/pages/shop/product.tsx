@@ -237,16 +237,14 @@ export default function ProductShow() {
                                                             role="img"
                                                             aria-label={`Roast level ${profile.roastLevel} of 5 — ${profile.roastLabel}`}
                                                         >
-                                                            {[1, 2, 3, 4, 5].map(
-                                                                (step) => (
-                                                                    <span
-                                                                        key={
-                                                                            step
-                                                                        }
-                                                                        className={`roast-meter-dot${step <= profile.roastLevel ? ' is-filled' : ''}`}
-                                                                    />
-                                                                ),
-                                                            )}
+                                                            {[
+                                                                1, 2, 3, 4, 5,
+                                                            ].map((step) => (
+                                                                <span
+                                                                    key={step}
+                                                                    className={`roast-meter-dot${step <= profile.roastLevel ? ' is-filled' : ''}`}
+                                                                />
+                                                            ))}
                                                         </span>
                                                         <span className="roast-meter-label">
                                                             {profile.roastLabel}
@@ -451,7 +449,10 @@ export default function ProductShow() {
                         </div>
                         <div className="product-trust-item">
                             <h3>50+ Women Growers</h3>
-                            <p>Direct rural livelihoods &amp; agronomic training.</p>
+                            <p>
+                                Direct rural livelihoods &amp; agronomic
+                                training.
+                            </p>
                         </div>
                         <div className="product-trust-item">
                             <h3>No Account Needed</h3>

@@ -35,7 +35,8 @@
 /* ─── Nganzi brand tokens ─────────────────────────────────────── */
 @theme {
     /* Fonts */
-    --font-display: 'Coffee Spark', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display:
+        'Coffee Spark', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
     --font-card: 'Porky Bold', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
     --font-heading: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
     --font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
@@ -241,8 +242,6 @@
         text-decoration: none;
     }
 
-    
-
     .btn:active {
         transform: scale(0.97);
     }
@@ -339,7 +338,7 @@
         height: 100%;
         object-fit: cover;
     }
-    
+
     .product-card-body {
         padding: 1.25rem 0 0;
     }

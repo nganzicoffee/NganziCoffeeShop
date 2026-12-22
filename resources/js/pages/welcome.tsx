@@ -1,9 +1,6 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
-import {
-    AfricanMotif,
-    type MotifName,
-} from '@/components/shop/AfricanPattern';
+import { AfricanMotif, type MotifName } from '@/components/shop/AfricanPattern';
 import HomeFeaturedRoastCard, {
     type RoastMeta,
 } from '@/components/shop/HomeFeaturedRoastCard';
@@ -25,8 +22,7 @@ const ROAST_META_BY_SLUG: Record<string, RoastMeta> = {
     'medium-roast': {
         notes: ['Caramel', 'Orange zest', 'Cocoa'],
         fallbackImage: '/assets/images/medium-roast.webp',
-        shortCopy:
-            'Smooth caramel balance built for effortless daily brewing.',
+        shortCopy: 'Smooth caramel balance built for effortless daily brewing.',
         bagScale: 1,
         bagOffsetY: 0,
     },
@@ -136,9 +132,6 @@ const CRAFT_PILLARS: { title: string; copy: string; motif: MotifName }[] = [
         motif: 'rockart-diamond',
     },
 ];
-
-const PILLAR_DELAYS = [0, 65, 115];
-const BENTO_DELAYS = [0, 60, 105, 140];
 
 const WHATSAPP_ORDER_URL =
     'https://wa.me/256772479456?text=Hello%20Nganzi%20Coffee%2C%20I%20would%20like%20to%20place%20an%20order.';
@@ -465,268 +458,752 @@ export default function Welcome() {
             <div className="home-flow" ref={flowRef}>
                 {/* 2. ORIGIN STORY */}
                 <section className="home-origin" id="origin">
-                <div className="home-origin-grid container">
-                    <div className="home-origin-copy" data-reveal-group>
-                        <AfricanMotif
-                            name="rockart-sun"
-                            className="home-origin-motif"
-                            dataReveal="fade"
-                            style={{ '--reveal-delay': '0ms' } as React.CSSProperties}
-                        />
-                        <h2
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '0ms',
-                                    '--reveal-rise': '14px',
-                                    '--reveal-dur': '520ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            From Uganda’s highlands, every cup carries a{' '}
-                            <span className="script-accent">story.</span>
-                        </h2>
-                        <p
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '75ms',
-                                    '--reveal-rise': '10px',
-                                    '--reveal-dur': '460ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            Since December 2020, Nganzi Quality Investments Ltd
-                            has cultivated Arabica and Robusta across 50 acres
-                            of fertile terrain in Mubende and Kibaale districts
-                            at Komurubuga Coffee Farm.
-                        </p>
-                        <p
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '75ms',
-                                    '--reveal-rise': '10px',
-                                    '--reveal-dur': '460ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            In Lutooro, <strong>“Nganzi”</strong> means{' '}
-                            <em>“beloved”</em> or <em>“something great.”</em>{' '}
-                            Every roast honors the women, growers, and Ugandan
-                            heritage behind your daily cup.
-                        </p>
-
-                        <dl
-                            className="home-origin-stats"
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '135ms',
-                                    '--reveal-rise': '8px',
-                                    '--reveal-dur': '440ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <div>
-                                <dt>50+ Acres</dt>
-                                <dd>Komurubuga Estate</dd>
-                            </div>
-                            <div>
-                                <dt>4 Profiles</dt>
-                                <dd>Light to Green Beans</dd>
-                            </div>
-                            <div>
-                                <dt>100%</dt>
-                                <dd>Direct-Trade Traceable</dd>
-                            </div>
-                        </dl>
-
-                        <Link
-                            href="/about"
-                            className="text-link"
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '180ms',
-                                    '--reveal-rise': '6px',
-                                    '--reveal-dur': '400ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            Read Our Full Story
-                            <svg
-                                className="arrow-icon arrow-right"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                aria-hidden="true"
-                            >
-                                <path d="M4 12h15m-6-6 6 6-6 6" />
-                            </svg>
-                        </Link>
-                    </div>
-
-                    <div className="home-origin-diptych" data-reveal-group>
-                        <figure
-                            className="home-diptych-main"
-                            data-reveal="clip-up"
-                        >
-                            <img
-                                src="/assets/images/redesign/origin-hands.webp"
-                                alt="Hands cradling freshly grown coffee cherries at Komurubuga Farm"
-                                loading="lazy"
-                                decoding="async"
+                    <div className="home-origin-grid container">
+                        <div className="home-origin-copy" data-reveal-group>
+                            <AfricanMotif
+                                name="rockart-sun"
+                                className="home-origin-motif"
+                                dataReveal="fade"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                    } as React.CSSProperties
+                                }
                             />
-                        </figure>
-                        <figure
-                            className="home-diptych-inset"
-                            data-reveal="scale"
-                            style={
-                                {
-                                    '--reveal-delay': '150ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <img
-                                src="/assets/images/redesign/founder-joy.webp"
-                                alt="Smiling coffee steward greeting visitors on the farm trail"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </figure>
-                    </div>
-                </div>
-            </section>
-
-            {/* 3. CRAFT & DISTINCTION */}
-            <section className="home-craft" id="craft">
-                <div className="container">
-                    <figure
-                        className="home-highland-panorama"
-                        data-reveal-group
-                        data-reveal="panorama"
-                    >
-                        <img
-                            src="/assets/images/redesign/origin-highlands.webp"
-                            alt="Sweeping view of Western Uganda's lush coffee-growing highlands and farm road at Komurubuga Farm"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    </figure>
-
-                    <div className="home-craft-top" data-reveal-group>
-                        <div
-                            className="home-craft-header"
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '0ms',
-                                    '--reveal-rise': '14px',
-                                    '--reveal-dur': '520ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <h2>
-                                Crafted from soil to{' '}
-                                <span className="script-accent">roast.</span>
-                            </h2>
-                        </div>
-                        <div
-                            className="home-craft-emblem"
-                            data-reveal="scale"
-                            style={
-                                {
-                                    '--reveal-delay': '85ms',
-                                    '--reveal-dur': '460ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <img
-                                src="/assets/illustrations/african-coffee-craft.webp"
-                                alt=""
-                                aria-hidden="true"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </div>
-                    </div>
-
-                    <div className="home-pillars-grid" data-reveal-group>
-                        {CRAFT_PILLARS.map((pillar, index) => (
-                            <article
-                                key={pillar.title}
-                                className="home-pillar-card"
+                            <h2
                                 data-reveal="rise"
                                 style={
                                     {
-                                        '--reveal-delay':
-                                            ['0ms', '70ms', '125ms'][index] ??
-                                            '125ms',
+                                        '--reveal-delay': '0ms',
                                         '--reveal-rise': '14px',
+                                        '--reveal-dur': '520ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                From Uganda’s highlands, every cup carries a{' '}
+                                <span className="script-accent">story.</span>
+                            </h2>
+                            <p
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '75ms',
+                                        '--reveal-rise': '10px',
                                         '--reveal-dur': '460ms',
                                     } as React.CSSProperties
                                 }
                             >
-                                <AfricanMotif
-                                    name={pillar.motif}
-                                    className="home-pillar-motif"
-                                />
-                                <h3>{pillar.title}</h3>
-                                <p>{pillar.copy}</p>
-                            </article>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* 4. FEATURED COFFEES */}
-            <section className="home-coffees" id="coffee">
-                <div className="container">
-                    <div className="home-coffees-heading" data-reveal-group>
-                        <div
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '0ms',
-                                    '--reveal-rise': '12px',
-                                    '--reveal-dur': '480ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <h2>
-                                Explore coffee for every{' '}
-                                <span className="script-accent">ritual.</span>
-                            </h2>
-                            <p className="home-coffees-subtitle">
-                                Pick a pack size, add straight to cart, or order
-                                directly via WhatsApp.
+                                Since December 2020, Nganzi Quality Investments
+                                Ltd has cultivated Arabica and Robusta across 50
+                                acres of fertile terrain in Mubende and Kibaale
+                                districts at Komurubuga Coffee Farm.
                             </p>
-                        </div>
+                            <p
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '75ms',
+                                        '--reveal-rise': '10px',
+                                        '--reveal-dur': '460ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                In Lutooro, <strong>“Nganzi”</strong> means{' '}
+                                <em>“beloved”</em> or{' '}
+                                <em>“something great.”</em> Every roast honors
+                                the women, growers, and Ugandan heritage behind
+                                your daily cup.
+                            </p>
 
-                        <div
-                            className="home-coffees-links"
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '80ms',
-                                    '--reveal-rise': '8px',
-                                    '--reveal-dur': '420ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <Link href="/shop" className="text-link">
-                                View All Coffee
+                            <dl
+                                className="home-origin-stats"
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '135ms',
+                                        '--reveal-rise': '8px',
+                                        '--reveal-dur': '440ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <div>
+                                    <dt>50+ Acres</dt>
+                                    <dd>Komurubuga Estate</dd>
+                                </div>
+                                <div>
+                                    <dt>4 Profiles</dt>
+                                    <dd>Light to Green Beans</dd>
+                                </div>
+                                <div>
+                                    <dt>100%</dt>
+                                    <dd>Direct-Trade Traceable</dd>
+                                </div>
+                            </dl>
+
+                            <Link
+                                href="/about"
+                                className="text-link"
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '180ms',
+                                        '--reveal-rise': '6px',
+                                        '--reveal-dur': '400ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                Read Our Full Story
                                 <svg
-                                    className="arrow-icon"
+                                    className="arrow-icon arrow-right"
                                     viewBox="0 0 24 24"
                                     fill="none"
                                     aria-hidden="true"
                                 >
-                                    <path d="M7 17 17 7M7 7h10v10" />
+                                    <path d="M4 12h15m-6-6 6 6-6 6" />
                                 </svg>
                             </Link>
-                            <Link href="/coffee" className="text-link">
-                                Roast Guide
+                        </div>
+
+                        <div className="home-origin-diptych" data-reveal-group>
+                            <figure
+                                className="home-diptych-main"
+                                data-reveal="clip-up"
+                            >
+                                <img
+                                    src="/assets/images/redesign/origin-hands.webp"
+                                    alt="Hands cradling freshly grown coffee cherries at Komurubuga Farm"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                            <figure
+                                className="home-diptych-inset"
+                                data-reveal="scale"
+                                style={
+                                    {
+                                        '--reveal-delay': '150ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <img
+                                    src="/assets/images/redesign/founder-joy.webp"
+                                    alt="Smiling coffee steward greeting visitors on the farm trail"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                {/* 3. CRAFT & DISTINCTION */}
+                <section className="home-craft" id="craft">
+                    <div className="container">
+                        <figure
+                            className="home-highland-panorama"
+                            data-reveal-group
+                            data-reveal="panorama"
+                        >
+                            <img
+                                src="/assets/images/redesign/origin-highlands.webp"
+                                alt="Sweeping view of Western Uganda's lush coffee-growing highlands and farm road at Komurubuga Farm"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </figure>
+
+                        <div className="home-craft-top" data-reveal-group>
+                            <div
+                                className="home-craft-header"
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                        '--reveal-rise': '14px',
+                                        '--reveal-dur': '520ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <h2>
+                                    Crafted from soil to{' '}
+                                    <span className="script-accent">
+                                        roast.
+                                    </span>
+                                </h2>
+                            </div>
+                            <div
+                                className="home-craft-emblem"
+                                data-reveal="scale"
+                                style={
+                                    {
+                                        '--reveal-delay': '85ms',
+                                        '--reveal-dur': '460ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <img
+                                    src="/assets/illustrations/african-coffee-craft.webp"
+                                    alt=""
+                                    aria-hidden="true"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="home-pillars-grid" data-reveal-group>
+                            {CRAFT_PILLARS.map((pillar, index) => (
+                                <article
+                                    key={pillar.title}
+                                    className="home-pillar-card"
+                                    data-reveal="rise"
+                                    style={
+                                        {
+                                            '--reveal-delay':
+                                                ['0ms', '70ms', '125ms'][
+                                                    index
+                                                ] ?? '125ms',
+                                            '--reveal-rise': '14px',
+                                            '--reveal-dur': '460ms',
+                                        } as React.CSSProperties
+                                    }
+                                >
+                                    <AfricanMotif
+                                        name={pillar.motif}
+                                        className="home-pillar-motif"
+                                    />
+                                    <h3>{pillar.title}</h3>
+                                    <p>{pillar.copy}</p>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* 4. FEATURED COFFEES */}
+                <section className="home-coffees" id="coffee">
+                    <div className="container">
+                        <div className="home-coffees-heading" data-reveal-group>
+                            <div
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                        '--reveal-rise': '12px',
+                                        '--reveal-dur': '480ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <h2>
+                                    Explore coffee for every{' '}
+                                    <span className="script-accent">
+                                        ritual.
+                                    </span>
+                                </h2>
+                                <p className="home-coffees-subtitle">
+                                    Pick a pack size, add straight to cart, or
+                                    order directly via WhatsApp.
+                                </p>
+                            </div>
+
+                            <div
+                                className="home-coffees-links"
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '80ms',
+                                        '--reveal-rise': '8px',
+                                        '--reveal-dur': '420ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <Link href="/shop" className="text-link">
+                                    View All Coffee
+                                    <svg
+                                        className="arrow-icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M7 17 17 7M7 7h10v10" />
+                                    </svg>
+                                </Link>
+                                <Link href="/coffee" className="text-link">
+                                    Roast Guide
+                                    <svg
+                                        className="arrow-icon arrow-right"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M4 12h15m-6-6 6 6-6 6" />
+                                    </svg>
+                                </Link>
+                            </div>
+                        </div>
+
+                        <RoastFilterTabs
+                            items={ROAST_FILTERS}
+                            activeKey={activeFilter}
+                            onChange={setActiveFilter}
+                            ariaLabel="Filter featured coffees by roast profile"
+                        />
+
+                        <div
+                            className={`home-roast-grid${visibleProducts.length === 1 ? ' is-single' : ''}`}
+                            data-reveal-group
+                        >
+                            {visibleProducts.map((product) => (
+                                <HomeFeaturedRoastCard
+                                    key={product.id}
+                                    product={product}
+                                    meta={getRoastMeta(product)}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* 4B. TASTE OF UGANDA DISCOVERY TRIO & GIFTING */}
+                <section className="home-gifting" id="gifting">
+                    <div className="container">
+                        <div className="home-gifting-grid" data-reveal-group>
+                            <article
+                                className="home-trio-card"
+                                data-reveal="scale"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                        '--reveal-dur': '500ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <div
+                                    className="home-trio-bags"
+                                    aria-label="Nganzi Light, Medium, and Dark Roast discovery trio"
+                                >
+                                    <img
+                                        src="/assets/images/light-roast.webp"
+                                        alt="Light Roast"
+                                        className="trio-bag-left"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                    <img
+                                        src="/assets/images/medium-roast.webp"
+                                        alt="Medium Roast"
+                                        className="trio-bag-center"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                    <img
+                                        src="/assets/images/dark-roast.webp"
+                                        alt="Dark Roast"
+                                        className="trio-bag-right"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </div>
+
+                                <div className="home-trio-content">
+                                    <h3>Taste of Uganda Discovery Trio</h3>
+                                    <p className="home-trio-copy">
+                                        Experience our full roasted spectrum in
+                                        one set — Light, Medium, and Dark roasts
+                                        from Komurubuga Farm. Ideal for gifting
+                                        or finding your daily favorite.
+                                    </p>
+
+                                    <div
+                                        className="home-trio-size-row"
+                                        role="group"
+                                        aria-label="Discovery trio pack size"
+                                    >
+                                        {TRIO_SIZES.map((size) => {
+                                            const active = trioSize === size;
+                                            return (
+                                                <button
+                                                    key={size}
+                                                    type="button"
+                                                    aria-pressed={active}
+                                                    onClick={() =>
+                                                        setTrioSize(size)
+                                                    }
+                                                    className={`home-size-pill${active ? ' is-active' : ''}`}
+                                                >
+                                                    3 × {size}
+                                                </button>
+                                            );
+                                        })}
+                                        {trioTotalMinor !== null && (
+                                            <span className="home-trio-price">
+                                                {formatPrice(
+                                                    trioTotalMinor,
+                                                    currency,
+                                                )}
+                                            </span>
+                                        )}
+                                    </div>
+                                    {displayCurrency === 'USD' &&
+                                        trioTotalMinor !== null && (
+                                            <p className="home-roast-usd-note mb-3">
+                                                Est. USD · checkout in UGX
+                                            </p>
+                                        )}
+
+                                    <div className="home-trio-actions">
+                                        {trioReady ? (
+                                            <button
+                                                type="button"
+                                                disabled={
+                                                    trioState === 'adding'
+                                                }
+                                                onClick={handleAddTrio}
+                                                className={`button button-dark${trioState === 'added' ? ' is-added' : ''}`}
+                                            >
+                                                <span
+                                                    className={`btn-label-swap${trioState === 'adding' ? ' is-swapping' : ''}`}
+                                                >
+                                                    {trioState === 'adding'
+                                                        ? 'Adding Trio…'
+                                                        : trioState === 'added'
+                                                          ? 'Added 3 Packs ✓'
+                                                          : 'Add Trio to Cart'}
+                                                </span>
+                                                <svg
+                                                    className="arrow-icon"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    aria-hidden="true"
+                                                >
+                                                    <path d="M7 17 17 7M7 7h10v10" />
+                                                </svg>
+                                            </button>
+                                        ) : (
+                                            <a
+                                                href={trioWhatsAppUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="button button-dark"
+                                            >
+                                                Order Trio on WhatsApp
+                                                <svg
+                                                    className="arrow-icon"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    aria-hidden="true"
+                                                >
+                                                    <path d="M7 17 17 7M7 7h10v10" />
+                                                </svg>
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article
+                                className="home-corporate-card"
+                                data-reveal="scale"
+                                style={
+                                    {
+                                        '--reveal-delay': '85ms',
+                                        '--reveal-dur': '500ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <div className="home-corporate-art">
+                                    <img
+                                        src="/assets/illustrations/coffee-package.webp"
+                                        alt="3D illustration of Ugandan coffee gift pack, roasted beans, and espresso cup"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </div>
+                                <div className="home-corporate-content">
+                                    <h3>
+                                        Corporate, Café &amp; Export Gifting
+                                    </h3>
+                                    <p className="home-corporate-copy">
+                                        Curated Ugandan coffee gift boxes for
+                                        client appreciation and events,
+                                        recurring café and hospitality supply,
+                                        and export-grade raw Arabica &amp;
+                                        Robusta green beans.
+                                    </p>
+                                    <ul className="home-corporate-list">
+                                        <li>
+                                            Custom event &amp; corporate gift
+                                            packs
+                                        </li>
+                                        <li>
+                                            Hospitality &amp; office roast
+                                            supply
+                                        </li>
+                                        <li>
+                                            Uganda &amp; DRC green bean export
+                                        </li>
+                                    </ul>
+                                    <div className="home-pathway-actions">
+                                        <a
+                                            href={WHATSAPP_CORPORATE_URL}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="button button-amber"
+                                        >
+                                            Inquire on WhatsApp
+                                            <svg
+                                                className="arrow-icon"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="M7 17 17 7M7 7h10v10" />
+                                            </svg>
+                                        </a>
+                                        <Link
+                                            href="/contact#wholesale"
+                                            className="text-link"
+                                        >
+                                            Wholesale &amp; Export
+                                            <svg
+                                                className="arrow-icon arrow-right"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="M4 12h15m-6-6 6 6-6 6" />
+                                            </svg>
+                                        </Link>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                {/* 5. KOMURUBUGA FARM GALLERY */}
+                <section className="home-origin-gallery" id="farm-gallery">
+                    <div className="container">
+                        <div className="home-gallery-heading" data-reveal-group>
+                            <AfricanMotif
+                                name="rockart-zigzag"
+                                className="home-gallery-motif"
+                                dataReveal="fade"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                    } as React.CSSProperties
+                                }
+                            />
+                            <h2
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                        '--reveal-rise': '14px',
+                                        '--reveal-dur': '520ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                Grown with care at{' '}
+                                <span className="script-accent">origin.</span>
+                            </h2>
+                            <p
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '80ms',
+                                        '--reveal-rise': '10px',
+                                        '--reveal-dur': '460ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                Patient cultivation, hand-picking at peak
+                                ripeness, and lasting community partnerships
+                                across Western Uganda.
+                            </p>
+                        </div>
+
+                        <div className="home-bento-grid" data-reveal-group>
+                            <figure
+                                className="home-bento-tile is-wide"
+                                data-reveal="tile"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <img
+                                    src="/assets/images/redesign/harvest-branch.webp"
+                                    alt="Coffee branch heavy with green and ripening red cherries"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+
+                            <figure
+                                className="home-bento-tile is-narrow"
+                                data-reveal="tile"
+                                style={
+                                    {
+                                        '--reveal-delay': '70ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <img
+                                    src="/assets/images/redesign/harvest-cultivation.webp"
+                                    alt="Inspecting healthy coffee trees among lush highland rows"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+
+                            <figure
+                                className="home-bento-tile is-narrow"
+                                data-reveal="tile"
+                                style={
+                                    {
+                                        '--reveal-delay': '125ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <img
+                                    src="/assets/images/redesign/farm-walk.webp"
+                                    alt="Farmers and guests walking along the sunlit red-earth farm trail"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+
+                            <figure
+                                className="home-bento-tile is-wide"
+                                data-reveal="tile"
+                                style={
+                                    {
+                                        '--reveal-delay': '170ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <img
+                                    src="/assets/images/redesign/harvest-community.webp"
+                                    alt="Farmers and visitors gathered around a hillside coffee tree"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                {/* 5B. FOUNDER & WOMEN GROWERS SPOTLIGHT */}
+                <section className="home-people" id="people">
+                    <div
+                        className="home-people-grid container"
+                        data-reveal-group
+                    >
+                        <figure
+                            className="home-people-portrait"
+                            data-reveal="clip-up"
+                        >
+                            <img
+                                src="/assets/images/angellah.png"
+                                alt="Angella Nyakato, founder of Nganzi Coffee"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <figcaption>
+                                <strong>Angella Nyakato</strong>
+                                <span>Founder · Nganzi Coffee</span>
+                            </figcaption>
+                        </figure>
+
+                        <div className="home-people-copy">
+                            <h2
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                        '--reveal-rise': '14px',
+                                        '--reveal-dur': '520ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                Founded by Angella. Powered by{' '}
+                                <span className="script-accent">
+                                    women growers.
+                                </span>
+                            </h2>
+                            <p
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '75ms',
+                                        '--reveal-rise': '10px',
+                                        '--reveal-dur': '460ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                Since December 2020, Angella Nyakato has built
+                                Nganzi Coffee on a simple conviction: great
+                                Ugandan coffee should create lasting value for
+                                the rural communities who cultivate it.
+                            </p>
+                            <p
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '75ms',
+                                        '--reveal-rise': '10px',
+                                        '--reveal-dur': '460ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                We employ over 50 rural women and partner with
+                                contracted women outgrowers across Mubende and
+                                Kibaale districts—providing direct market access
+                                and practical training in cultivation and
+                                post-harvest handling.
+                            </p>
+
+                            <dl
+                                className="home-people-metrics"
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '135ms',
+                                        '--reveal-rise': '8px',
+                                        '--reveal-dur': '440ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <div>
+                                    <dt>50+</dt>
+                                    <dd>Rural women employed</dd>
+                                </div>
+                                <div>
+                                    <dt>Mubende &amp; Kibaale</dt>
+                                    <dd>Contracted outgrowers</dd>
+                                </div>
+                                <div>
+                                    <dt>Origin to Export</dt>
+                                    <dd>Direct farmer training</dd>
+                                </div>
+                            </dl>
+
+                            <Link
+                                href="/about#our-people"
+                                className="text-link"
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '180ms',
+                                        '--reveal-rise': '6px',
+                                        '--reveal-dur': '400ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                Read Our Story &amp; Impact
                                 <svg
                                     className="arrow-icon arrow-right"
                                     viewBox="0 0 24 24"
@@ -738,209 +1215,102 @@ export default function Welcome() {
                             </Link>
                         </div>
                     </div>
+                </section>
 
-                    <RoastFilterTabs
-                        items={ROAST_FILTERS}
-                        activeKey={activeFilter}
-                        onChange={setActiveFilter}
-                        ariaLabel="Filter featured coffees by roast profile"
-                    />
-
+                {/* 6. QUICK ORDERING PATHWAYS */}
+                <section className="home-order-cta" id="order-paths">
                     <div
-                        className={`home-roast-grid${visibleProducts.length === 1 ? ' is-single' : ''}`}
+                        className="home-order-grid container"
                         data-reveal-group
                     >
-                        {visibleProducts.map((product) => (
-                            <HomeFeaturedRoastCard
-                                key={product.id}
-                                product={product}
-                                meta={getRoastMeta(product)}
-                            />
-                        ))}
-                    </div>
-                </div>
-            </section>
+                        <div className="home-order-intro">
+                            <h2
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                        '--reveal-rise': '14px',
+                                        '--reveal-dur': '520ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                Find your kind of{' '}
+                                <span className="script-accent">coffee.</span>
+                            </h2>
+                            <p
+                                data-reveal="rise"
+                                style={
+                                    {
+                                        '--reveal-delay': '75ms',
+                                        '--reveal-rise': '10px',
+                                        '--reveal-dur': '460ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                Order online in seconds with no account
+                                required, or message our team directly on
+                                WhatsApp for quick delivery and wholesale green
+                                bean inquiries.
+                            </p>
 
-            {/* 4B. TASTE OF UGANDA DISCOVERY TRIO & GIFTING */}
-            <section className="home-gifting" id="gifting">
-                <div className="container">
-                    <div className="home-gifting-grid" data-reveal-group>
-                        <article
-                            className="home-trio-card"
-                            data-reveal="scale"
-                            style={
-                                {
-                                    '--reveal-delay': '0ms',
-                                    '--reveal-dur': '500ms',
-                                } as React.CSSProperties
-                            }
-                        >
                             <div
-                                className="home-trio-bags"
-                                aria-label="Nganzi Light, Medium, and Dark Roast discovery trio"
+                                className="home-bag-stack"
+                                aria-label="Nganzi Light, Medium, and Dark Roast bags"
+                                data-reveal="scale"
+                                style={
+                                    {
+                                        '--reveal-delay': '135ms',
+                                        '--reveal-dur': '500ms',
+                                    } as React.CSSProperties
+                                }
                             >
                                 <img
                                     src="/assets/images/light-roast.webp"
-                                    alt="Light Roast"
-                                    className="trio-bag-left"
+                                    alt="Nganzi Light Roast coffee bag"
+                                    className="bag-left"
                                     loading="lazy"
                                     decoding="async"
                                 />
                                 <img
                                     src="/assets/images/medium-roast.webp"
-                                    alt="Medium Roast"
-                                    className="trio-bag-center"
+                                    alt="Nganzi Medium Roast coffee bag"
+                                    className="bag-center"
                                     loading="lazy"
                                     decoding="async"
                                 />
                                 <img
                                     src="/assets/images/dark-roast.webp"
-                                    alt="Dark Roast"
-                                    className="trio-bag-right"
+                                    alt="Nganzi Dark Roast coffee bag"
+                                    className="bag-right"
                                     loading="lazy"
                                     decoding="async"
                                 />
                             </div>
+                        </div>
 
-                            <div className="home-trio-content">
-                                <h3>Taste of Uganda Discovery Trio</h3>
-                                <p className="home-trio-copy">
-                                    Experience our full roasted spectrum in one
-                                    set — Light, Medium, and Dark roasts from
-                                    Komurubuga Farm. Ideal for gifting or
-                                    finding your daily favorite.
+                        <div className="home-pathways">
+                            <article
+                                className="home-pathway-card"
+                                data-reveal="scale"
+                                style={
+                                    {
+                                        '--reveal-delay': '0ms',
+                                        '--reveal-dur': '500ms',
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <h3>Shop Online — No Account Needed</h3>
+                                <p>
+                                    Pick your roast and pack size (100g–1kg),
+                                    pay in UGX, and enjoy doorstep delivery
+                                    across Kampala and Uganda.
                                 </p>
-
-                                <div
-                                    className="home-trio-size-row"
-                                    role="group"
-                                    aria-label="Discovery trio pack size"
-                                >
-                                    {TRIO_SIZES.map((size) => {
-                                        const active = trioSize === size;
-                                        return (
-                                            <button
-                                                key={size}
-                                                type="button"
-                                                aria-pressed={active}
-                                                onClick={() =>
-                                                    setTrioSize(size)
-                                                }
-                                                className={`home-size-pill${active ? ' is-active' : ''}`}
-                                            >
-                                                3 × {size}
-                                            </button>
-                                        );
-                                    })}
-                                    {trioTotalMinor !== null && (
-                                        <span className="home-trio-price">
-                                            {formatPrice(
-                                                trioTotalMinor,
-                                                currency,
-                                            )}
-                                        </span>
-                                    )}
-                                </div>
-                                {displayCurrency === 'USD' &&
-                                    trioTotalMinor !== null && (
-                                        <p className="home-roast-usd-note mb-3">
-                                            Est. USD · checkout in UGX
-                                        </p>
-                                    )}
-
-                                <div className="home-trio-actions">
-                                    {trioReady ? (
-                                        <button
-                                            type="button"
-                                            disabled={trioState === 'adding'}
-                                            onClick={handleAddTrio}
-                                            className={`button button-dark${trioState === 'added' ? ' is-added' : ''}`}
-                                        >
-                                            <span
-                                                className={`btn-label-swap${trioState === 'adding' ? ' is-swapping' : ''}`}
-                                            >
-                                                {trioState === 'adding'
-                                                    ? 'Adding Trio…'
-                                                    : trioState === 'added'
-                                                      ? 'Added 3 Packs ✓'
-                                                      : 'Add Trio to Cart'}
-                                            </span>
-                                            <svg
-                                                className="arrow-icon"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                aria-hidden="true"
-                                            >
-                                                <path d="M7 17 17 7M7 7h10v10" />
-                                            </svg>
-                                        </button>
-                                    ) : (
-                                        <a
-                                            href={trioWhatsAppUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="button button-dark"
-                                        >
-                                            Order Trio on WhatsApp
-                                            <svg
-                                                className="arrow-icon"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                aria-hidden="true"
-                                            >
-                                                <path d="M7 17 17 7M7 7h10v10" />
-                                            </svg>
-                                        </a>
-                                    )}
-                                </div>
-                            </div>
-                        </article>
-
-                        <article
-                            className="home-corporate-card"
-                            data-reveal="scale"
-                            style={
-                                {
-                                    '--reveal-delay': '85ms',
-                                    '--reveal-dur': '500ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <div className="home-corporate-art">
-                                <img
-                                    src="/assets/illustrations/coffee-package.webp"
-                                    alt="3D illustration of Ugandan coffee gift pack, roasted beans, and espresso cup"
-                                    loading="lazy"
-                                    decoding="async"
-                                />
-                            </div>
-                            <div className="home-corporate-content">
-                                <h3>Corporate, Café &amp; Export Gifting</h3>
-                                <p className="home-corporate-copy">
-                                    Curated Ugandan coffee gift boxes for client
-                                    appreciation and events, recurring café and
-                                    hospitality supply, and export-grade raw
-                                    Arabica &amp; Robusta green beans.
-                                </p>
-                                <ul className="home-corporate-list">
-                                    <li>
-                                        Custom event &amp; corporate gift packs
-                                    </li>
-                                    <li>
-                                        Hospitality &amp; office roast supply
-                                    </li>
-                                    <li>
-                                        Uganda &amp; DRC green bean export
-                                    </li>
-                                </ul>
                                 <div className="home-pathway-actions">
-                                    <a
-                                        href={WHATSAPP_CORPORATE_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="button button-amber"
+                                    <Link
+                                        href="/shop"
+                                        className="button button-dark"
                                     >
-                                        Inquire on WhatsApp
+                                        Shop Coffee Online
                                         <svg
                                             className="arrow-icon"
                                             viewBox="0 0 24 24"
@@ -949,12 +1319,12 @@ export default function Welcome() {
                                         >
                                             <path d="M7 17 17 7M7 7h10v10" />
                                         </svg>
-                                    </a>
+                                    </Link>
                                     <Link
-                                        href="/contact#wholesale"
+                                        href="/delivery"
                                         className="text-link"
                                     >
-                                        Wholesale &amp; Export
+                                        Delivery Info
                                         <svg
                                             className="arrow-icon arrow-right"
                                             viewBox="0 0 24 24"
@@ -965,396 +1335,52 @@ export default function Welcome() {
                                         </svg>
                                     </Link>
                                 </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
+                            </article>
 
-            {/* 5. KOMURUBUGA FARM GALLERY */}
-            <section className="home-origin-gallery" id="farm-gallery">
-                <div className="container">
-                    <div className="home-gallery-heading" data-reveal-group>
-                        <AfricanMotif
-                            name="rockart-zigzag"
-                            className="home-gallery-motif"
-                            dataReveal="fade"
-                            style={{ '--reveal-delay': '0ms' } as React.CSSProperties}
-                        />
-                        <h2
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '0ms',
-                                    '--reveal-rise': '14px',
-                                    '--reveal-dur': '520ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            Grown with care at{' '}
-                            <span className="script-accent">origin.</span>
-                        </h2>
-                        <p
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '80ms',
-                                    '--reveal-rise': '10px',
-                                    '--reveal-dur': '460ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            Patient cultivation, hand-picking at peak ripeness,
-                            and lasting community partnerships across Western
-                            Uganda.
-                        </p>
-                    </div>
-
-                    <div className="home-bento-grid" data-reveal-group>
-                        <figure
-                            className="home-bento-tile is-wide"
-                            data-reveal="tile"
-                            style={
-                                {
-                                    '--reveal-delay': '0ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <img
-                                src="/assets/images/redesign/harvest-branch.webp"
-                                alt="Coffee branch heavy with green and ripening red cherries"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </figure>
-
-                        <figure
-                            className="home-bento-tile is-narrow"
-                            data-reveal="tile"
-                            style={
-                                {
-                                    '--reveal-delay': '70ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <img
-                                src="/assets/images/redesign/harvest-cultivation.webp"
-                                alt="Inspecting healthy coffee trees among lush highland rows"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </figure>
-
-                        <figure
-                            className="home-bento-tile is-narrow"
-                            data-reveal="tile"
-                            style={
-                                {
-                                    '--reveal-delay': '125ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <img
-                                src="/assets/images/redesign/farm-walk.webp"
-                                alt="Farmers and guests walking along the sunlit red-earth farm trail"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </figure>
-
-                        <figure
-                            className="home-bento-tile is-wide"
-                            data-reveal="tile"
-                            style={
-                                {
-                                    '--reveal-delay': '170ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <img
-                                src="/assets/images/redesign/harvest-community.webp"
-                                alt="Farmers and visitors gathered around a hillside coffee tree"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </figure>
-                    </div>
-                </div>
-            </section>
-
-            {/* 5B. FOUNDER & WOMEN GROWERS SPOTLIGHT */}
-            <section className="home-people" id="people">
-                <div className="home-people-grid container" data-reveal-group>
-                    <figure
-                        className="home-people-portrait"
-                        data-reveal="clip-up"
-                    >
-                        <img
-                            src="/assets/images/angellah.png"
-                            alt="Angella Nyakato, founder of Nganzi Coffee"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                        <figcaption>
-                            <strong>Angella Nyakato</strong>
-                            <span>Founder · Nganzi Coffee</span>
-                        </figcaption>
-                    </figure>
-
-                    <div className="home-people-copy">
-                        <h2
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '0ms',
-                                    '--reveal-rise': '14px',
-                                    '--reveal-dur': '520ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            Founded by Angella. Powered by{' '}
-                            <span className="script-accent">women growers.</span>
-                        </h2>
-                        <p
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '75ms',
-                                    '--reveal-rise': '10px',
-                                    '--reveal-dur': '460ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            Since December 2020, Angella Nyakato has built
-                            Nganzi Coffee on a simple conviction: great Ugandan
-                            coffee should create lasting value for the rural
-                            communities who cultivate it.
-                        </p>
-                        <p
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '75ms',
-                                    '--reveal-rise': '10px',
-                                    '--reveal-dur': '460ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            We employ over 50 rural women and partner with
-                            contracted women outgrowers across Mubende and
-                            Kibaale districts—providing direct market access and
-                            practical training in cultivation and post-harvest
-                            handling.
-                        </p>
-
-                        <dl
-                            className="home-people-metrics"
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '135ms',
-                                    '--reveal-rise': '8px',
-                                    '--reveal-dur': '440ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <div>
-                                <dt>50+</dt>
-                                <dd>Rural women employed</dd>
-                            </div>
-                            <div>
-                                <dt>Mubende &amp; Kibaale</dt>
-                                <dd>Contracted outgrowers</dd>
-                            </div>
-                            <div>
-                                <dt>Origin to Export</dt>
-                                <dd>Direct farmer training</dd>
-                            </div>
-                        </dl>
-
-                        <Link
-                            href="/about#our-people"
-                            className="text-link"
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '180ms',
-                                    '--reveal-rise': '6px',
-                                    '--reveal-dur': '400ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            Read Our Story &amp; Impact
-                            <svg
-                                className="arrow-icon arrow-right"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                aria-hidden="true"
+                            <article
+                                className="home-pathway-card is-espresso"
+                                data-reveal="scale"
+                                style={
+                                    {
+                                        '--reveal-delay': '85ms',
+                                        '--reveal-dur': '500ms',
+                                    } as React.CSSProperties
+                                }
                             >
-                                <path d="M4 12h15m-6-6 6 6-6 6" />
-                            </svg>
-                        </Link>
-                    </div>
-                </div>
-            </section>
-
-            {/* 6. QUICK ORDERING PATHWAYS */}
-            <section className="home-order-cta" id="order-paths">
-                <div className="home-order-grid container" data-reveal-group>
-                    <div className="home-order-intro">
-                        <h2
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '0ms',
-                                    '--reveal-rise': '14px',
-                                    '--reveal-dur': '520ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            Find your kind of{' '}
-                            <span className="script-accent">coffee.</span>
-                        </h2>
-                        <p
-                            data-reveal="rise"
-                            style={
-                                {
-                                    '--reveal-delay': '75ms',
-                                    '--reveal-rise': '10px',
-                                    '--reveal-dur': '460ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            Order online in seconds with no account required, or
-                            message our team directly on WhatsApp for quick
-                            delivery and wholesale green bean inquiries.
-                        </p>
-
-                        <div
-                            className="home-bag-stack"
-                            aria-label="Nganzi Light, Medium, and Dark Roast bags"
-                            data-reveal="scale"
-                            style={
-                                {
-                                    '--reveal-delay': '135ms',
-                                    '--reveal-dur': '500ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <img
-                                src="/assets/images/light-roast.webp"
-                                alt="Nganzi Light Roast coffee bag"
-                                className="bag-left"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                            <img
-                                src="/assets/images/medium-roast.webp"
-                                alt="Nganzi Medium Roast coffee bag"
-                                className="bag-center"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                            <img
-                                src="/assets/images/dark-roast.webp"
-                                alt="Nganzi Dark Roast coffee bag"
-                                className="bag-right"
-                                loading="lazy"
-                                decoding="async"
-                            />
+                                <h3>Order via WhatsApp</h3>
+                                <p>
+                                    Get quick roast recommendations, same-day
+                                    chat ordering, corporate gift packs, or bulk
+                                    green Arabica &amp; Robusta quotes.
+                                </p>
+                                <div className="home-pathway-actions">
+                                    <a
+                                        href={WHATSAPP_ORDER_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="button button-amber"
+                                    >
+                                        Chat on WhatsApp
+                                        <svg
+                                            className="arrow-icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M7 17 17 7M7 7h10v10" />
+                                        </svg>
+                                    </a>
+                                    <a
+                                        href="tel:+256772479456"
+                                        className="text-link"
+                                    >
+                                        +256 772 479456
+                                    </a>
+                                </div>
+                            </article>
                         </div>
                     </div>
-
-                    <div className="home-pathways">
-                        <article
-                            className="home-pathway-card"
-                            data-reveal="scale"
-                            style={
-                                {
-                                    '--reveal-delay': '0ms',
-                                    '--reveal-dur': '500ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <h3>Shop Online — No Account Needed</h3>
-                            <p>
-                                Pick your roast and pack size (100g–1kg), pay in
-                                UGX, and enjoy doorstep delivery across Kampala
-                                and Uganda.
-                            </p>
-                            <div className="home-pathway-actions">
-                                <Link
-                                    href="/shop"
-                                    className="button button-dark"
-                                >
-                                    Shop Coffee Online
-                                    <svg
-                                        className="arrow-icon"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M7 17 17 7M7 7h10v10" />
-                                    </svg>
-                                </Link>
-                                <Link href="/delivery" className="text-link">
-                                    Delivery Info
-                                    <svg
-                                        className="arrow-icon arrow-right"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M4 12h15m-6-6 6 6-6 6" />
-                                    </svg>
-                                </Link>
-                            </div>
-                        </article>
-
-                        <article
-                            className="home-pathway-card is-espresso"
-                            data-reveal="scale"
-                            style={
-                                {
-                                    '--reveal-delay': '85ms',
-                                    '--reveal-dur': '500ms',
-                                } as React.CSSProperties
-                            }
-                        >
-                            <h3>Order via WhatsApp</h3>
-                            <p>
-                                Get quick roast recommendations, same-day chat
-                                ordering, corporate gift packs, or bulk green
-                                Arabica &amp; Robusta quotes.
-                            </p>
-                            <div className="home-pathway-actions">
-                                <a
-                                    href={WHATSAPP_ORDER_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="button button-amber"
-                                >
-                                    Chat on WhatsApp
-                                    <svg
-                                        className="arrow-icon"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M7 17 17 7M7 7h10v10" />
-                                    </svg>
-                                </a>
-                                <a
-                                    href="tel:+256772479456"
-                                    className="text-link"
-                                >
-                                    +256 772 479456
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
+                </section>
             </div>
         </ShopLayout>
     );

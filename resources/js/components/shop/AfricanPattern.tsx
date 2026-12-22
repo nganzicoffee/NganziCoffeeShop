@@ -92,7 +92,13 @@ export function AfricanDivider({
     bg = 'paper',
     className = '',
 }: {
-    variant?: 'dots' | 'vine' | 'sun' | 'flower' | 'rockart-sun' | 'rockart-spiral';
+    variant?:
+        | 'dots'
+        | 'vine'
+        | 'sun'
+        | 'flower'
+        | 'rockart-sun'
+        | 'rockart-spiral';
     bg?: 'paper' | 'cream';
     className?: string;
 }) {

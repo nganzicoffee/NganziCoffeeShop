@@ -24,7 +24,8 @@ const FAQ_GROUPS: FaqGroup[] = [
             },
             {
                 id: 'currency-ugx-usd',
-                question: 'Can I view prices in USD? What currency am I charged in?',
+                question:
+                    'Can I view prices in USD? What currency am I charged in?',
                 answer: 'When an exchange rate is enabled in our store settings, you can switch between UGX and USD in the navigation menu to preview estimated USD prices. All orders and checkout totals are processed in Ugandan Shillings (UGX).',
             },
             {
@@ -84,12 +85,14 @@ const FAQ_GROUPS: FaqGroup[] = [
             },
             {
                 id: 'wholesale-export',
-                question: 'Do you supply cafés and international green bean buyers?',
+                question:
+                    'Do you supply cafés and international green bean buyers?',
                 answer: 'Yes. Nganzi Quality Investments Ltd supplies small-batch roasted coffee to cafés and hospitality teams and exports traceable Arabica and Robusta green beans sourced from Uganda and the Democratic Republic of Congo.',
             },
             {
                 id: 'women-growers',
-                question: 'How does Nganzi support women farmers and rural communities?',
+                question:
+                    'How does Nganzi support women farmers and rural communities?',
                 answer: 'We employ over 50 rural women and partner with contracted women outgrowers across Mubende and Kibaale districts, providing direct market access and hands-on training in cultivation and post-harvest handling.',
             },
         ],
@@ -116,14 +119,11 @@ export default function Faq() {
 
             <section className="faq-hero">
                 <div className="container">
-                    <h1
-                    >
+                    <h1>
                         Frequently Asked{' '}
                         <span className="script-accent">Questions.</span>
                     </h1>
-                    <p
-                        className="faq-hero-lead"
-                    >
+                    <p className="faq-hero-lead">
                         Everything you need to know about ordering, delivery,
                         roast profiles, corporate gifting, and wholesale supply.
                     </p>
@@ -131,7 +131,7 @@ export default function Faq() {
             </section>
 
             <section className="section-padding bg-cream">
-                <div className="container faq-container">
+                <div className="faq-container container">
                     {FAQ_GROUPS.map((group) => (
                         <div key={group.category} className="faq-group">
                             <h2 className="faq-group-title">

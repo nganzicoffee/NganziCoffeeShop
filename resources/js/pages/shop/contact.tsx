@@ -33,13 +33,10 @@ export default function Contact() {
             <div className="contact-page-main">
                 <section className="contact-hero contact-social-layout">
                     <div className="contact-intro">
-                        <h1
-                        >
+                        <h1>
                             Contact <span className="script-accent">us.</span>
                         </h1>
-                        <p
-                            className="contact-lead"
-                        >
+                        <p className="contact-lead">
                             We’re here to help with your coffee questions,
                             tasting enquiries, and custom orders.
                         </p>

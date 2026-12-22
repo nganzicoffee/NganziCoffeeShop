@@ -94,14 +94,11 @@ export default function ShopIndex() {
                 />
                 <div className="hero-overlay" />
                 <div className="shop-page-intro container">
-                    <h1
-                    >
+                    <h1>
                         Good coffee,{' '}
                         <span className="script-accent">from Uganda.</span>
                     </h1>
-                    <div
-                        className="shop-page-actions"
-                    >
+                    <div className="shop-page-actions">
                         <a className="button button-dark" href="#catalogue">
                             Order Online Below
                             <svg

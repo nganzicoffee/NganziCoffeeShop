@@ -39,16 +39,12 @@ export default function About() {
                 />
                 <div className="hero-overlay" />
                 <div className="about-story-hero-content container">
-                    <h1
-                    >
+                    <h1>
                         Rooted in Uganda.
                         <br />
                         Growing <span className="script-accent">together.</span>
                     </h1>
-                    <a
-                        className="button button-light"
-                        href="#our-roots"
-                    >
+                    <a className="button button-light" href="#our-roots">
                         Meet Nganzi
                         <svg
                             className="arrow-icon"

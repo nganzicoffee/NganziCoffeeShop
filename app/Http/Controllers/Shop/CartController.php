@@ -125,7 +125,7 @@ class CartController extends Controller
         if ($addedCount === 0) {
             return back()->with('toast', [
                 'type' => 'error',
-                'message' => $errors[0] ?? 'Selected items are currently unavailable.',
+                'message' => $errors[0],
             ]);
         }
 

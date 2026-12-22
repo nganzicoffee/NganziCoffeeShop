@@ -137,32 +137,50 @@ export default function ShopHeader() {
                     </div>
                     <Link
                         href="/about"
-                        className={pathname === '/about' ? 'is-active' : undefined}
-                        aria-current={pathname === '/about' ? 'page' : undefined}
+                        className={
+                            pathname === '/about' ? 'is-active' : undefined
+                        }
+                        aria-current={
+                            pathname === '/about' ? 'page' : undefined
+                        }
                         onClick={() => setOpen(false)}
                     >
                         About Us
                     </Link>
                     <Link
                         href="/coffee"
-                        className={pathname === '/coffee' ? 'is-active' : undefined}
-                        aria-current={pathname === '/coffee' ? 'page' : undefined}
+                        className={
+                            pathname === '/coffee' ? 'is-active' : undefined
+                        }
+                        aria-current={
+                            pathname === '/coffee' ? 'page' : undefined
+                        }
                         onClick={() => setOpen(false)}
                     >
                         Coffee
                     </Link>
                     <Link
                         href="/track-orders"
-                        className={pathname === '/track-orders' ? 'is-active' : undefined}
-                        aria-current={pathname === '/track-orders' ? 'page' : undefined}
+                        className={
+                            pathname === '/track-orders'
+                                ? 'is-active'
+                                : undefined
+                        }
+                        aria-current={
+                            pathname === '/track-orders' ? 'page' : undefined
+                        }
                         onClick={() => setOpen(false)}
                     >
                         Track orders
                     </Link>
                     <Link
                         href="/contact"
-                        className={pathname === '/contact' ? 'is-active' : undefined}
-                        aria-current={pathname === '/contact' ? 'page' : undefined}
+                        className={
+                            pathname === '/contact' ? 'is-active' : undefined
+                        }
+                        aria-current={
+                            pathname === '/contact' ? 'page' : undefined
+                        }
                         onClick={() => setOpen(false)}
                     >
                         Contact

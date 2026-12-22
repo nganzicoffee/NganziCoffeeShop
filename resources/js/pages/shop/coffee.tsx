@@ -41,13 +41,11 @@ export default function CoffeeGuide() {
                 />
                 <div className="hero-overlay" />
                 <div className="coffee-guide-intro container">
-                    <h1
-                    >
+                    <h1>
                         Roasted coffee and raw beans from{' '}
                         <span className="script-accent">Uganda.</span>
                     </h1>
-                    <p
-                    >
+                    <p>
                         Explore our Light, Medium, and Dark roasts, or ask us
                         about raw coffee beans available in Robusta and Arabica
                         varieties.

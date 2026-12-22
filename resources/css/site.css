@@ -607,7 +607,8 @@
     }
 
     .hero-stagger > [data-hero-fade] {
-        animation: nganzi-hero-fade var(--dur, 380ms) ease var(--delay, 0ms) both;
+        animation: nganzi-hero-fade var(--dur, 380ms) ease var(--delay, 0ms)
+            both;
     }
 
     @keyframes nganzi-hero-fade {
@@ -991,8 +992,6 @@
         overflow: hidden;
         background: #e9dfd1;
     }
-
-    
 
     .product-info {
         padding: 22px 2px 0;
@@ -1964,7 +1963,11 @@
 
         .footer-savanna-scene {
             height: 268px;
-            background: linear-gradient(to top, #1a1410 118px, transparent 118px);
+            background: linear-gradient(
+                to top,
+                #1a1410 118px,
+                transparent 118px
+            );
         }
 
         .nganzi-site .footer-savanna-artwork {
@@ -2487,8 +2490,6 @@
             transition: opacity 160ms ease;
         }
     }
-
-    
 
     .shop-roast-copy {
         display: flex;
@@ -3070,10 +3071,6 @@
         box-shadow: 0 10px 26px rgba(35, 22, 12, 0.08);
     }
 
-    
-
-    
-
     .farm-gallery-caption {
         position: absolute;
         inset: auto 0 0 0;
@@ -3158,8 +3155,6 @@
     .roaster-gallery img {
         height: clamp(220px, 24vw, 330px);
     }
-
-    
 
     .story-cta {
         min-height: 420px;
@@ -3940,7 +3935,6 @@
         background: #ffffff;
     }
 
-
     .nganzi-site .home-roast-pedestal img {
         width: auto;
         height: auto;
@@ -3952,8 +3946,6 @@
             scale(var(--bag-scale, 1));
         transition: transform 200ms var(--ease-out);
     }
-
-    
 
     .home-roast-body {
         display: flex;
@@ -4188,8 +4180,6 @@
         box-shadow: 0 20px 48px rgba(36, 23, 13, 0.12);
     }
 
-    
-
     .home-bento-tile.is-wide {
         grid-column: span 7;
         aspect-ratio: 3 / 2;
@@ -4273,8 +4263,6 @@
         z-index: 2;
         transform: rotate(10deg) translateY(6px);
     }
-
-    
 
     .home-pathways {
         display: grid;
@@ -4683,8 +4671,6 @@
         z-index: 2;
         transform: rotate(9deg);
     }
-
-    
 
     .home-trio-content h3,
     .home-corporate-card h3 {
