@@ -9,21 +9,43 @@
     }
 
     .nganzi-site h1,
-    .nganzi-site h2,
+    .nganzi-site h2 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+    }
+
     .nganzi-site h3 {
-        font-family: var(--font-heading);
-        font-weight: 700;
-        line-height: 1.15;
+        font-family: var(--font-card);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
     }
 
     .nganzi-site h1 {
-        font-size: clamp(3rem, 6vw, 5.7rem);
-        letter-spacing: -0.055em;
+        font-size: clamp(2.85rem, 6vw, 5.4rem);
+        line-height: 1.08;
+        padding-right: 0.06em;
     }
 
     .nganzi-site h2 {
-        font-size: clamp(2.1rem, 4vw, 3.6rem);
-        letter-spacing: -0.045em;
+        font-size: clamp(2.05rem, 4vw, 3.45rem);
+        line-height: 1.12;
+        padding-right: 0.05em;
+    }
+
+    .nganzi-site h2.font-heading {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        padding-right: 0;
+    }
+
+    .nganzi-site h3.font-heading {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        letter-spacing: -0.02em;
     }
 
     .nganzi-site h3 {
@@ -57,22 +79,260 @@
         --text: #332a25;
         --muted: #756c64;
         --border: #e4dbcf;
+        --font-display: 'Coffee Spark', 'DM Sans', sans-serif;
+        --font-card: 'Porky Bold', 'DM Sans', sans-serif;
         --font-heading: 'DM Sans', sans-serif;
         --font-body: 'Manrope', sans-serif;
-        --font-script: 'Caveat', cursive;
+        --font-script: 'Milkshake Creps', cursive;
         --container: 1200px;
         --radius: 0;
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+        --dur-fast: 150ms;
+        --dur-base: 200ms;
     }
 
     .script-accent {
         color: var(--orange);
         font-family: var(--font-script);
-        font-size: 1.3em;
-        font-weight: 700;
-        font-style: normal;
-        letter-spacing: -0.025em;
-        line-height: 0.9;
+        font-size: 1.1em;
+        font-weight: 400;
+        font-style: italic;
+        font-synthesis: style;
+        letter-spacing: 0.01em;
+        line-height: 1.04;
         white-space: nowrap;
+        padding-right: 0.14em;
+    }
+
+    h1 .script-accent,
+    h2 .script-accent,
+    h3 .script-accent {
+        font-family: var(--font-script);
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: 0.01em;
+        line-height: inherit;
+    }
+
+    /* =================================
+     2B. AFRICAN PATTERNS, TRIMS & DIVIDERS
+  ================================= */
+    .african-trim {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        flex-shrink: 0;
+        background-repeat: repeat-x;
+        background-position: center;
+        background-size: auto 100%;
+        pointer-events: none;
+    }
+
+    .african-trim-kente {
+        background-image: url('../../public/assets/patterns/african/pattern-kente-trim.svg');
+    }
+
+    .african-trim-polygonal {
+        background-image: url('../../public/assets/patterns/african/pattern-polygonal-trim.svg');
+    }
+
+    .african-trim-md {
+        height: 16px;
+    }
+
+    .african-trim-sm {
+        height: 11px;
+    }
+
+    .african-motif {
+        display: block;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .african-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(16px, 3vw, 28px);
+        padding: 18px min(32px, 5vw);
+        background: var(--paper);
+    }
+
+    .african-divider-cream {
+        background: var(--cream);
+    }
+
+    .african-divider-line {
+        flex: 1 1 0;
+        max-width: 240px;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(56, 38, 30, 0.22) 100%
+        );
+    }
+
+    .african-divider-line:last-child {
+        background: linear-gradient(
+            90deg,
+            rgba(56, 38, 30, 0.22) 0%,
+            transparent 100%
+        );
+    }
+
+    .nganzi-site .african-divider-motif {
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .african-divider-motif-dots {
+        max-width: 120px;
+        max-height: 14px;
+    }
+
+    .african-divider-motif-vine {
+        max-width: 140px;
+        max-height: 36px;
+    }
+
+    .african-divider-motif-sun,
+    .african-divider-motif-flower,
+    .african-divider-motif-rockart-sun,
+    .african-divider-motif-rockart-spiral {
+        max-width: 36px;
+        max-height: 36px;
+    }
+
+    .nganzi-site .about-emblem {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        opacity: 0.92;
+    }
+
+    .about-emblem-wrap {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .about-emblem-caption {
+        color: var(--brown-light);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .nganzi-site .midcentury-corner {
+        position: absolute;
+        z-index: 0;
+        right: -24px;
+        bottom: -24px;
+        width: clamp(220px, 28vw, 380px);
+        height: auto;
+        object-fit: contain;
+        opacity: 0.12;
+        pointer-events: none;
+    }
+
+    .nganzi-site .midcentury-corner-top {
+        top: -20px;
+        right: -30px;
+        bottom: auto;
+        opacity: 0.08;
+    }
+
+    .savanna-horizon-band {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background: var(--cream);
+        line-height: 0;
+    }
+
+    .nganzi-site .savanna-horizon {
+        display: block;
+        width: 100%;
+        height: clamp(140px, 22vw, 280px);
+        object-fit: cover;
+        object-position: center bottom;
+        opacity: 0.24;
+        pointer-events: none;
+    }
+
+    .nganzi-site .roast-motif {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 14px;
+        object-fit: contain;
+        opacity: 0.9;
+    }
+
+    .nganzi-site .catalogue-heading-motif {
+        display: inline-block;
+        width: 34px;
+        height: 34px;
+        margin-left: 10px;
+        vertical-align: middle;
+        object-fit: contain;
+        opacity: 0.92;
+    }
+
+    .nganzi-site .product-card-corner-motif {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 1;
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        opacity: 0.16;
+        pointer-events: none;
+    }
+
+    .nganzi-site .product-showcase-motif {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        width: 58px;
+        height: 84px;
+        object-fit: contain;
+        opacity: 0.12;
+        pointer-events: none;
+    }
+
+    .nganzi-site .farm-gallery-ornament {
+        width: 132px;
+        height: auto;
+        margin: 0 auto 18px;
+        object-fit: contain;
+        opacity: 0.85;
+    }
+
+    .nganzi-site .women-bloom-ornament {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 16px;
+        object-fit: contain;
+        opacity: 0.92;
+    }
+
+    .section-top-trim {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 2;
     }
 
     .container {
@@ -108,14 +368,15 @@
         font-size: 0.87rem;
         font-weight: 600;
         transition:
-            background 180ms ease,
-            color 180ms ease,
-            border-color 180ms ease,
-            transform 180ms ease;
+            background-color var(--dur-base) ease,
+            color var(--dur-base) ease,
+            border-color var(--dur-base) ease,
+            box-shadow var(--dur-base) ease,
+            transform var(--dur-fast) var(--ease-out);
     }
 
-    .button:hover {
-        transform: translateY(-2px);
+    .button:active {
+        transform: scale(0.97);
     }
 
     .arrow-icon {
@@ -126,6 +387,17 @@
         stroke-linecap: round;
         stroke-linejoin: round;
         stroke-width: 1.8;
+        transition: transform 180ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .button:hover .arrow-icon:not(.arrow-right) {
+            transform: translate(2px, -2px);
+        }
+
+        .button:hover .arrow-right {
+            transform: translateX(4px);
+        }
     }
 
     .arrow-right {
@@ -167,23 +439,33 @@
         border-bottom: 1px solid var(--terracotta);
         font-size: 0.87rem;
         font-weight: 600;
+        transition:
+            color var(--dur-base) ease,
+            border-color var(--dur-base) ease,
+            transform var(--dur-fast) var(--ease-out);
+    }
+
+    .text-link:active {
+        transform: scale(0.98);
     }
 
     .text-link .arrow-icon {
-        transition: transform 180ms ease;
+        transition: transform 180ms var(--ease-out);
     }
 
-    .text-link:hover .arrow-icon {
-        transform: translateX(4px);
+    @media (hover: hover) and (pointer: fine) {
+        .text-link:hover .arrow-icon {
+            transform: translateX(4px);
+        }
     }
 
     /* =================================
      4. HEADER
   ================================= */
     .site-header {
-        position: absolute;
-        z-index: 30;
-        top: 24px;
+        position: fixed;
+        z-index: 40;
+        top: 18px;
         left: 0;
         width: 100%;
     }
@@ -202,6 +484,17 @@
         background: var(--paper);
         box-shadow: 0 10px 35px rgba(35, 22, 12, 0.14);
         backdrop-filter: blur(12px);
+        transition:
+            background-color 180ms ease,
+            box-shadow 180ms ease,
+            border-color 180ms ease;
+    }
+
+    .site-header.is-scrolled .navbar {
+        background: rgba(255, 253, 249, 0.96);
+        border-color: rgba(56, 38, 30, 0.12);
+        box-shadow: 0 14px 40px rgba(24, 15, 10, 0.16);
+        backdrop-filter: blur(16px);
     }
 
     .brand {
@@ -240,8 +533,17 @@
         display: none;
     }
 
-    .nav-links > a:not(.button):hover {
+    .nav-links > a:not(.button) {
+        transition: color var(--dur-fast) ease;
+    }
+
+    .nav-links > a:not(.button):hover,
+    .nav-links > a:not(.button).is-active {
         color: var(--orange-hover);
+    }
+
+    .nav-links > a:not(.button).is-active {
+        font-weight: 700;
     }
 
     .menu-toggle {
@@ -291,32 +593,76 @@
         position: relative;
         z-index: 1;
         padding-block: 130px 145px;
-        animation: hero-content-enter 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation: nganzi-hero-rise 560ms var(--ease-out) both;
     }
 
     .hero-bottom {
-        animation: hero-fade-in 800ms 180ms ease both;
+        animation: nganzi-hero-fade 420ms 180ms ease both;
     }
 
-    @keyframes hero-fade-in {
+    /* Choreographed hero entrance (non-uniform wave, compositor-only) */
+    .hero-stagger > [data-hero-item] {
+        animation: nganzi-hero-rise var(--dur, 520ms) var(--ease-out)
+            var(--delay, 0ms) both;
+    }
+
+    .hero-stagger > [data-hero-fade] {
+        animation: nganzi-hero-fade var(--dur, 380ms) ease var(--delay, 0ms) both;
+    }
+
+    @keyframes nganzi-hero-fade {
         from {
             opacity: 0;
         }
+    }
 
-        to {
-            opacity: 1;
+    @keyframes nganzi-hero-rise {
+        from {
+            opacity: 0;
+            transform: translateY(var(--rise, 14px));
         }
     }
 
-    @keyframes hero-content-enter {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
+    /* Cart count pop feedback */
+    .cart-badge-pop {
+        animation: nganzi-badge-pop 180ms var(--ease-out) both;
+    }
 
+    @keyframes nganzi-badge-pop {
+        0% {
+            opacity: 0.6;
+            transform: scale(0.9);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* Button label blur crossfade */
+    .btn-label-swap {
+        display: inline-block;
+        transition:
+            opacity 180ms ease,
+            filter 180ms ease;
+    }
+
+    .btn-label-swap.is-swapping {
+        opacity: 0.72;
+        filter: blur(1.5px);
+    }
+
+    /* Product gallery image gentle swap */
+    .product-main-image-swap {
+        animation: nganzi-image-swap 200ms ease both;
+    }
+
+    @keyframes nganzi-image-swap {
+        from {
+            opacity: 0.35;
+        }
         to {
             opacity: 1;
-            transform: translateY(0);
         }
     }
 
@@ -326,7 +672,7 @@
     }
 
     .hero .script-accent {
-        font-size: 1.4em;
+        font-size: 1.08em;
     }
 
     .hero-description {
@@ -372,12 +718,17 @@
         color: white;
         transition:
             color 180ms ease,
-            transform 180ms ease;
+            transform 160ms var(--ease-out);
     }
 
-    .hero-social-links a:hover {
-        transform: translateY(-2px);
-        color: var(--orange);
+    @media (hover: hover) and (pointer: fine) {
+        .hero-social-links a:hover {
+            color: var(--orange);
+        }
+    }
+
+    .hero-social-links a:active {
+        transform: scale(0.94);
     }
 
     .hero-social-links a:focus-visible {
@@ -451,15 +802,15 @@
     .about-copy h2 {
         margin-bottom: 25px;
         color: var(--brown);
-        font-family: var(--font-heading);
-        font-size: clamp(2rem, 3vw, 3.35rem);
-        font-weight: 700;
-        letter-spacing: -0.045em;
-        line-height: 1.17;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 3.2vw, 3.25rem);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        line-height: 1.16;
     }
 
     .about-copy .script-accent {
-        font-size: 1.32em;
+        font-size: 1.05em;
     }
 
     .about-copy > p:not(.eyebrow) {
@@ -593,13 +944,18 @@
         cursor: pointer;
         transition:
             opacity 180ms ease,
-            transform 180ms ease,
-            background 180ms ease;
+            transform 160ms var(--ease-out),
+            background-color 180ms ease;
     }
 
-    .product-carousel-arrow:hover:not(:disabled) {
-        transform: scale(1.06);
-        background: var(--cream);
+    @media (hover: hover) and (pointer: fine) {
+        .product-carousel-arrow:hover:not(:disabled) {
+            background: var(--cream);
+        }
+    }
+
+    .product-carousel-arrow:active:not(:disabled) {
+        transform: scale(0.95);
     }
 
     .product-carousel-arrow:disabled {
@@ -636,13 +992,7 @@
         background: #e9dfd1;
     }
 
-    .product-image img {
-        transition: transform 450ms ease;
-    }
-
-    .product-card:hover .product-image img {
-        transform: scale(1.045);
-    }
+    
 
     .product-info {
         padding: 22px 2px 0;
@@ -681,13 +1031,6 @@
         background: var(--peach);
     }
 
-    .shop-cta::before {
-        inset: 0;
-        background: url('../../public/assets/patterns/60913917_abstract_pattern_design_background_2007 [Converted].svg')
-            center / cover no-repeat;
-        opacity: 0.2;
-    }
-
     .shop-cta-inner {
         position: relative;
         z-index: 1;
@@ -714,7 +1057,7 @@
     }
 
     .shop-cta h2 .script-accent {
-        font-size: 1.35em;
+        font-size: 1.06em;
     }
 
     .shop-cta-inner > p:not(.eyebrow) {
@@ -723,21 +1066,53 @@
     }
 
     /* =================================
-     9. FOOTER
+     9. FOOTER (Panoramic Sunset Savanna)
   ================================= */
     .site-footer {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
         margin-top: 36px;
-        padding-top: 80px;
-        background: var(--orange);
-        color: var(--footer-ink);
+        padding-top: 0;
+        background-color: #f29913;
+        color: #24170d;
+    }
+
+    .footer-savanna-scene {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        z-index: 0;
+        width: 100%;
+        height: clamp(340px, 35vw, 500px);
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .nganzi-site .footer-savanna-artwork {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .footer-content {
+        position: relative;
+        z-index: 10;
     }
 
     .footer-grid {
         display: grid;
         grid-template-columns: minmax(0, 1.5fr) minmax(180px, 0.6fr);
         align-items: start;
-        gap: clamp(60px, 12vw, 170px);
-        padding-bottom: 55px;
+        gap: clamp(48px, 10vw, 170px);
+        padding-top: clamp(64px, 5.5vw, 84px);
+        padding-bottom: clamp(165px, 17vw, 260px);
     }
 
     .footer-logo {
@@ -762,25 +1137,34 @@
         width: min(100%, 530px);
         height: 1px;
         margin-bottom: 22px;
-        background: rgba(56, 38, 30, 0.25);
+        background: rgba(36, 23, 13, 0.25);
+        opacity: 1;
     }
 
     .footer-story {
         max-width: 530px;
         margin-bottom: 22px;
-        color: var(--footer-ink);
-        font-size: 1.2rem;
+        color: #24170d;
+        font-size: 1.15rem;
         line-height: 1.7;
+    }
+
+    .nganzi-site .footer-story {
+        color: #24170d;
     }
 
     .footer-brand .button-light {
         min-width: 180px;
-        background: var(--paper);
-        color: var(--footer-ink);
+        background: #ffffff;
+        color: #24170d;
+        border-color: #ffffff;
+        box-shadow: 0 8px 24px rgba(36, 23, 13, 0.12);
     }
 
     .footer-brand .button-light:hover {
-        background: var(--cream);
+        background: #fdf3e3;
+        border-color: #fdf3e3;
+        color: #1a1410;
     }
 
     .social-links {
@@ -795,21 +1179,28 @@
         height: 44px;
         display: grid;
         place-items: center;
-        border: 1px solid rgba(56, 38, 30, 0.35);
+        border: 1px solid rgba(36, 23, 13, 0.36);
         border-radius: 50%;
-        color: var(--footer-ink);
+        background: rgba(242, 153, 19, 0.35);
+        backdrop-filter: blur(2px);
+        color: #24170d;
         transition:
-            background 180ms ease,
+            background-color 180ms ease,
             color 180ms ease,
             border-color 180ms ease,
-            transform 180ms ease;
+            transform 160ms var(--ease-out);
     }
 
-    .social-links a:hover {
-        transform: translateY(-3px);
-        border-color: var(--footer-ink);
-        background: var(--footer-ink);
-        color: var(--paper);
+    @media (hover: hover) and (pointer: fine) {
+        .social-links a:hover {
+            border-color: #24170d;
+            background: #24170d;
+            color: #fdf3e3;
+        }
+    }
+
+    .social-links a:active {
+        transform: scale(0.95);
     }
 
     .social-links svg {
@@ -830,18 +1221,18 @@
     }
 
     .social-links .social-icon-cutout {
-        fill: var(--orange);
+        fill: #f09712;
     }
 
     .social-links a:hover .social-icon-cutout {
-        fill: var(--footer-ink);
+        fill: #24170d;
     }
 
     .footer-nav {
         display: flex;
         flex-direction: column;
         align-items: flex-end;
-        gap: 22px;
+        gap: 14px;
         padding-top: 2px;
     }
 
@@ -849,33 +1240,48 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        color: var(--footer-ink);
+        color: #24170d;
         font-size: 1rem;
         font-weight: 600;
         transition: color 180ms ease;
     }
 
     .footer-nav a:hover {
-        color: var(--paper);
+        color: #ffffff;
     }
 
     .footer-bottom {
-        min-height: 80px;
+        min-height: 64px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 20px;
-        border-top: 1px solid rgba(56, 38, 30, 0.25);
+        border-top: 1px solid rgba(253, 243, 227, 0.16);
     }
 
+    .nganzi-site .footer-bottom p,
     .footer-bottom p,
-    .footer-bottom a {
-        color: rgba(56, 38, 30, 0.8);
-        font-size: 0.82rem;
+    .footer-bottom a,
+    .footer-bottom span {
+        color: #fdf3e3;
+        font-size: 0.84rem;
+        opacity: 0.94;
     }
 
     .footer-bottom a:hover {
-        color: var(--orange);
+        color: #f29913;
+        opacity: 1;
+    }
+
+    .footer-bottom-meta {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .footer-bottom-sep {
+        opacity: 0.55;
     }
 
     /* =================================
@@ -910,7 +1316,18 @@
         }
 
         .footer-grid {
-            gap: 50px;
+            gap: 48px;
+            padding-bottom: 180px;
+        }
+
+        .footer-savanna-scene {
+            height: 340px;
+            background: linear-gradient(to top, #1a1410 34px, transparent 34px);
+        }
+
+        .nganzi-site .footer-savanna-artwork {
+            bottom: 28px;
+            height: calc(100% - 28px);
         }
     }
 
@@ -980,15 +1397,15 @@
     .contact-intro h1 {
         margin-bottom: 14px;
         color: var(--brown);
-        font-size: clamp(3.2rem, 6vw, 6.3rem);
-        letter-spacing: -0.06em;
-        font-family: var(--font-heading);
-        font-weight: 700;
-        line-height: 0.96;
+        font-size: clamp(3rem, 5.8vw, 5.6rem);
+        letter-spacing: 0.01em;
+        font-family: var(--font-display);
+        font-weight: 400;
+        line-height: 1.06;
     }
 
     .contact-intro h1 .script-accent {
-        font-size: 1.08em;
+        font-size: 1.04em;
     }
 
     .contact-lead {
@@ -1053,10 +1470,11 @@
     .contact-social-panel h2 {
         margin-bottom: 18px;
         color: var(--brown);
-        font-size: clamp(2.1rem, 3vw, 3.1rem);
-        font-family: var(--font-heading);
-        letter-spacing: -0.04em;
-        line-height: 1.1;
+        font-size: clamp(2rem, 3vw, 2.9rem);
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        line-height: 1.12;
     }
 
     .social-link-list {
@@ -1074,10 +1492,19 @@
         color: var(--brown);
         font-size: 1.08rem;
         font-weight: 500;
+        transition:
+            color var(--dur-fast) ease,
+            transform var(--dur-fast) var(--ease-out);
     }
 
-    .social-link-list a:hover {
-        color: var(--orange-hover);
+    @media (hover: hover) and (pointer: fine) {
+        .social-link-list a:hover {
+            color: var(--orange-hover);
+        }
+
+        .social-link-list a:hover .social-arrow {
+            transform: translate(3px, -3px);
+        }
     }
 
     .social-arrow {
@@ -1088,6 +1515,7 @@
         stroke-linejoin: round;
         stroke-width: 1.8;
         flex: none;
+        transition: transform 180ms var(--ease-out);
     }
 
     .support-grid {
@@ -1097,25 +1525,15 @@
     .location-section {
         position: relative;
         isolation: isolate;
+        overflow: hidden;
         display: grid;
         grid-template-columns: 1.08fr 0.92fr;
         gap: 30px;
         align-items: center;
         width: 100%;
         margin: 64px auto 0;
-        padding: 64px max(32px, calc((100% - 840px) / 2));
+        padding: 74px max(32px, calc((100% - 840px) / 2)) 64px;
         background: var(--cream);
-    }
-
-    .location-section::before {
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        background: url('../../public/assets/patterns/60913917_abstract_pattern_design_background_2007 [Converted].svg')
-            center / cover no-repeat;
-        content: '';
-        opacity: 0.12;
-        pointer-events: none;
     }
 
     .map-card {
@@ -1153,23 +1571,24 @@
     .location-copy h2 {
         margin-bottom: 14px;
         color: var(--brown);
-        font-size: clamp(3.2rem, 6vw, 6.3rem);
-        font-family: var(--font-heading);
-        font-weight: 700;
-        letter-spacing: -0.06em;
-        line-height: 0.96;
+        font-size: clamp(2.8rem, 5.2vw, 4.8rem);
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        line-height: 1.06;
     }
 
     .location-copy h2 .script-accent {
-        font-size: 1.08em;
+        font-size: 1.04em;
     }
 
     .location-copy h3 {
         margin-bottom: 18px;
         color: var(--brown);
         font-size: clamp(1.2rem, 1.8vw, 1.6rem);
-        font-family: var(--font-heading);
-        letter-spacing: -0.03em;
+        font-family: var(--font-card);
+        font-weight: 400;
+        letter-spacing: 0.01em;
         line-height: 1.2;
     }
 
@@ -1233,9 +1652,14 @@
             padding: 0;
             border-radius: 50%;
             transition:
-                background 180ms ease,
+                background-color 180ms ease,
                 opacity 160ms ease,
+                transform 150ms var(--ease-out),
                 visibility 0s linear;
+        }
+
+        .menu-toggle:active {
+            transform: scale(0.95);
         }
 
         .menu-toggle[aria-expanded='true'] {
@@ -1275,12 +1699,12 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transform: translateY(-10px) scale(0.98);
-            transform-origin: top center;
+            transform: translateY(-8px) scale(0.96);
+            transform-origin: top right;
             transition:
-                opacity 180ms ease,
-                transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
-                visibility 0s linear 220ms;
+                opacity 150ms ease,
+                transform 160ms var(--ease-out),
+                visibility 0s linear 160ms;
         }
 
         .nav-links.is-open {
@@ -1288,7 +1712,10 @@
             visibility: visible;
             pointer-events: auto;
             transform: translateY(0) scale(1);
-            transition-delay: 0s;
+            transition:
+                opacity 180ms ease,
+                transform 220ms var(--ease-out),
+                visibility 0s linear 0s;
         }
 
         .nav-links-header {
@@ -1315,14 +1742,22 @@
             color: var(--brown);
             cursor: pointer;
             transition:
-                background 180ms ease,
-                transform 180ms ease;
+                background-color 180ms ease,
+                transform 160ms var(--ease-out);
         }
 
-        .nav-close:hover,
+        @media (hover: hover) and (pointer: fine) {
+            .nav-close:hover {
+                background: var(--peach);
+            }
+        }
+
         .nav-close:focus-visible {
             background: var(--peach);
-            transform: rotate(90deg);
+        }
+
+        .nav-close:active {
+            transform: scale(0.94);
         }
 
         .nav-close svg {
@@ -1361,8 +1796,30 @@
             padding-block: 120px 150px;
         }
 
+        .script-accent {
+            white-space: normal;
+        }
+
         .hero .script-accent {
-            font-size: 1.28em;
+            font-size: 1.06em;
+        }
+
+        .african-trim-md {
+            height: 11px;
+        }
+
+        .african-trim-sm {
+            height: 8px;
+        }
+
+        .nganzi-site .about-emblem {
+            width: 56px;
+            height: 56px;
+        }
+
+        .nganzi-site .midcentury-corner {
+            width: 190px;
+            opacity: 0.09;
         }
 
         .hero-description {
@@ -1420,7 +1877,7 @@
         }
 
         .about-copy .script-accent {
-            font-size: 1.2em;
+            font-size: 1.04em;
         }
 
         .about-image-label {
@@ -1492,12 +1949,6 @@
             gap: 16px;
         }
 
-        .shop-cta::before {
-            background-position: center;
-            background-size: cover;
-            opacity: 0.24;
-        }
-
         .shop-cta-illustration {
             width: min(100%, 440px);
             justify-self: center;
@@ -1506,8 +1957,19 @@
 
         .footer-grid {
             grid-template-columns: 1fr;
-            gap: 42px;
-            padding-bottom: 38px;
+            gap: 38px;
+            padding-top: 60px;
+            padding-bottom: 185px;
+        }
+
+        .footer-savanna-scene {
+            height: 268px;
+            background: linear-gradient(to top, #1a1410 118px, transparent 118px);
+        }
+
+        .nganzi-site .footer-savanna-artwork {
+            bottom: 102px;
+            height: 158px;
         }
 
         .footer-brand {
@@ -1534,8 +1996,15 @@
             align-items: flex-start;
             flex-direction: column;
             justify-content: center;
-            gap: 5px;
-            padding-block: 20px;
+            gap: 6px;
+            padding-block: 16px;
+        }
+
+        .nganzi-site .footer-bottom p,
+        .footer-bottom p,
+        .footer-bottom a,
+        .footer-bottom span {
+            line-height: 1.45;
         }
     }
 
@@ -1648,6 +2117,16 @@
         background: var(--paper);
     }
 
+    .roast-profile-medium,
+    .roast-profile-raw {
+        background: var(--cream);
+    }
+
+    .roast-profile-medium .roast-image,
+    .roast-profile-raw .roast-image {
+        background: transparent;
+    }
+
     .roast-profile-inner {
         display: grid;
         grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -1702,7 +2181,9 @@
     .tasting-notes h3 {
         margin-bottom: 12px;
         color: var(--brown);
+        font-family: var(--font-heading);
         font-size: 0.75rem;
+        font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
     }
@@ -1724,6 +2205,7 @@
     }
 
     .roast-cta {
+        position: relative;
         min-height: 560px;
         padding-block: 150px;
         border-top: 1px solid var(--border);
@@ -1952,7 +2434,8 @@
         height: 100%;
         min-width: 0;
         border: 1px solid var(--border);
-        background: var(--paper);
+        background: #ffffff;
+        box-shadow: 0 12px 32px rgba(36, 23, 13, 0.06);
     }
 
     .shop-roast-image {
@@ -1971,8 +2454,8 @@
         object-fit: contain;
         mix-blend-mode: multiply;
         transition:
-            transform 450ms ease,
-            opacity 250ms ease;
+            transform 260ms var(--ease-out),
+            opacity 220ms ease;
     }
 
     .shop-roast-image .product-hover-image {
@@ -2001,13 +2484,11 @@
 
     @media (prefers-reduced-motion: reduce) {
         .shop-roast-image img {
-            transition: none;
+            transition: opacity 160ms ease;
         }
     }
 
-    .shop-roast-card:hover .shop-roast-image img {
-        transform: scale(1.035);
-    }
+    
 
     .shop-roast-copy {
         display: flex;
@@ -2056,16 +2537,6 @@
         overflow: hidden;
         padding-block: 80px;
         background: var(--peach);
-    }
-
-    .shop-order-options::before {
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        background: url('../../public/assets/patterns/60913917_abstract_pattern_design_background_2007 [Converted].svg')
-            center / 360px;
-        content: '';
-        opacity: 0.18;
     }
 
     .shop-order-grid {
@@ -2348,7 +2819,15 @@
     }
 
     .story-export {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
         background: var(--paper);
+    }
+
+    .story-export > .container {
+        position: relative;
+        z-index: 1;
     }
 
     .story-export-heading {
@@ -2368,7 +2847,8 @@
     }
 
     .story-export-heading .script-accent {
-        font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+        font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+        white-space: normal;
     }
 
     .story-export-heading > p {
@@ -2448,8 +2928,10 @@
 
     .story-vision {
         margin-top: 28px;
-        padding: 0 0 0 18px;
-        border-left: 2px solid var(--orange);
+        padding: 20px 24px;
+        border: 1px solid rgba(56, 38, 30, 0.1);
+        background: #ffffff;
+        box-shadow: 0 12px 32px rgba(36, 23, 13, 0.06);
     }
 
     .story-vision .eyebrow {
@@ -2493,6 +2975,47 @@
         margin-left: auto;
     }
 
+    .story-women-illustrations {
+        position: relative;
+        width: min(100%, 480px);
+        margin-left: auto;
+        padding-bottom: 64px;
+        padding-left: 44px;
+    }
+
+    .story-women-art-main {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--cream);
+        box-shadow: 0 22px 52px rgba(36, 23, 13, 0.12);
+    }
+
+    .story-women-art-inset {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        z-index: 2;
+        width: 54%;
+        margin: 0;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border: 6px solid #ffffff;
+        background: var(--cream);
+        box-shadow: 0 18px 40px rgba(36, 23, 13, 0.16);
+    }
+
+    .nganzi-site .story-women-art-main img,
+    .nganzi-site .story-women-art-inset img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
     .story-women-image img {
         height: clamp(360px, 45vw, 580px);
         object-position: center;
@@ -2524,35 +3047,32 @@
 
     .founder-image figcaption strong {
         color: var(--orange);
-        font-family: var(--font-script);
-        font-size: 2rem;
-        line-height: 1;
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: 1.9rem;
+        line-height: 1.05;
     }
 
     .farm-gallery {
-        background: var(--paper);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: var(--cream);
+    }
+
+    .farm-gallery > .container {
+        position: relative;
+        z-index: 1;
     }
 
     .farm-gallery-grid figure {
         border-radius: 4px;
         box-shadow: 0 10px 26px rgba(35, 22, 12, 0.08);
-        transition:
-            transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-            box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .farm-gallery-grid figure:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 18px 36px rgba(35, 22, 12, 0.16);
-    }
+    
 
-    .farm-gallery-grid img {
-        transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .farm-gallery-grid figure:hover img {
-        transform: scale(1.06);
-    }
+    
 
     .farm-gallery-caption {
         position: absolute;
@@ -2573,8 +3093,8 @@
         opacity: 0;
         transform: translateY(8px);
         transition:
-            opacity 280ms ease,
-            transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+            opacity 220ms ease,
+            transform 240ms var(--ease-out);
         pointer-events: none;
     }
 
@@ -2584,46 +3104,16 @@
         transform: translateY(0);
     }
 
-    [data-reveal] {
-        opacity: 0;
-        transform: translateY(24px);
-        transition:
-            opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
-            transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: opacity, transform;
-    }
-
-    [data-reveal].is-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    [data-reveal-delay='1'] {
-        transition-delay: 80ms;
-    }
-
-    [data-reveal-delay='2'] {
-        transition-delay: 160ms;
-    }
-
-    [data-reveal-delay='3'] {
-        transition-delay: 240ms;
-    }
-
-    [data-reveal-delay='4'] {
-        transition-delay: 320ms;
-    }
-
     @media (prefers-reduced-motion: reduce) {
-        [data-reveal] {
-            opacity: 1;
-            transform: none;
-            transition: none;
-        }
-
         .farm-gallery-grid figure,
         .farm-gallery-grid img,
-        .farm-gallery-caption {
+        .farm-gallery-caption,
+        .home-roast-pedestal img,
+        .arrow-icon,
+        .button,
+        .home-filter-pill,
+        .home-size-pill,
+        .home-roast-wa {
             transition: none;
         }
     }
@@ -2634,17 +3124,6 @@
         overflow: hidden;
         scroll-margin-top: 24px;
         background: var(--cream);
-    }
-
-    .story-processing::before {
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        background: url('../../public/assets/patterns/60913917_abstract_pattern_design_background_2007 [Converted].svg')
-            center / cover no-repeat;
-        content: '';
-        opacity: 0.12;
-        pointer-events: none;
     }
 
     .story-processing-heading {
@@ -2678,12 +3157,9 @@
 
     .roaster-gallery img {
         height: clamp(220px, 24vw, 330px);
-        transition: transform 300ms ease;
     }
 
-    .roaster-gallery figure:hover img {
-        transform: scale(1.04);
-    }
+    
 
     .story-cta {
         min-height: 420px;
@@ -2755,6 +3231,13 @@
 
         .story-women-image {
             width: 100%;
+        }
+
+        .story-women-illustrations {
+            width: min(100%, 440px);
+            margin-inline: 0;
+            padding-left: 32px;
+            padding-bottom: 52px;
         }
 
         .roaster-gallery {
@@ -2843,6 +3326,16 @@
             max-height: 540px;
         }
 
+        .story-women-illustrations {
+            padding-left: 24px;
+            padding-bottom: 48px;
+        }
+
+        .story-women-art-inset {
+            width: 56%;
+            border-width: 4px;
+        }
+
         .roaster-gallery {
             gap: 12px;
         }
@@ -2859,6 +3352,2134 @@
         .story-cta-inner {
             align-items: flex-start;
             flex-direction: column;
+        }
+    }
+
+    /* =================================
+     12. LANDING PAGE (Restrained, Seamless Organic Flow)
+  ================================= */
+    .nganzi-home {
+        background: #ffffff;
+    }
+
+    .nganzi-home .site-footer {
+        margin-top: 0;
+    }
+
+    .section-curve {
+        position: relative;
+        z-index: 3;
+        display: block;
+        width: 100%;
+        height: clamp(44px, 5.5vw, 90px);
+        margin-bottom: -1px;
+        pointer-events: none;
+    }
+
+    .section-curve-hero {
+        position: absolute;
+        right: 0;
+        bottom: -1px;
+        left: 0;
+        height: clamp(46px, 6vw, 96px);
+    }
+
+    .button-amber {
+        background: var(--orange);
+        color: #24170d;
+        border-color: var(--orange);
+        border-radius: 0;
+        box-shadow: 0 10px 26px rgba(242, 149, 32, 0.24);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .button-amber:hover {
+            background: var(--orange-hover);
+            border-color: var(--orange-hover);
+            color: #1a1410;
+        }
+    }
+
+    .button-glass {
+        background: rgba(255, 248, 238, 0.14);
+        border-color: rgba(255, 248, 238, 0.42);
+        border-radius: 0;
+        color: #fff8ee;
+        backdrop-filter: blur(10px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .button-glass:hover {
+            background: rgba(255, 248, 238, 0.24);
+            border-color: rgba(255, 248, 238, 0.72);
+            color: #ffffff;
+        }
+    }
+
+    /* ── 1. Hero ── */
+    .home-hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: min(92svh, 860px);
+        overflow: hidden;
+        background: #1c130e;
+        color: #fff8ee;
+    }
+
+    .nganzi-site .home-hero-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 35% 50%;
+        transform: scaleX(-1);
+    }
+
+    .home-hero-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: rgba(22, 13, 8, 0.56);
+    }
+
+    .home-hero-inner {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: clamp(144px, 14vw, 184px);
+        padding-bottom: clamp(120px, 11vw, 156px);
+    }
+
+    .home-hero h1 {
+        max-width: 760px;
+        color: #ffffff;
+        font-size: clamp(3rem, 6.2vw, 5.6rem);
+        line-height: 1.05;
+    }
+
+    .home-hero .script-accent {
+        color: var(--orange);
+        font-size: 1.08em;
+    }
+
+    .nganzi-site .home-hero-lead {
+        max-width: 540px;
+        margin-block: 24px 32px;
+        color: rgba(255, 248, 238, 0.88);
+        font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+        line-height: 1.72;
+    }
+
+    .home-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .home-hero-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        margin-top: clamp(44px, 5vw, 68px);
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 248, 238, 0.18);
+    }
+
+    /* ── Continuous Seamless Editorial Flow ── */
+    .home-flow {
+        position: relative;
+        background: #ffffff;
+    }
+
+    /* ── 2. Origin Story ── */
+    .home-origin,
+    .home-craft,
+    .home-coffees,
+    .home-origin-gallery,
+    .home-order-cta {
+        scroll-margin-top: 108px;
+    }
+
+    .home-origin {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: transparent;
+        padding-top: clamp(42px, 5vw, 68px);
+        padding-bottom: clamp(42px, 5vw, 68px);
+    }
+
+    .home-origin::before {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: url('../../public/assets/patterns/african/pattern-african-rockart.svg')
+            center / 300px repeat;
+        opacity: 0.026;
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 22%,
+            black 78%,
+            transparent 100%
+        );
+        mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 22%,
+            black 78%,
+            transparent 100%
+        );
+        pointer-events: none;
+        content: '';
+    }
+
+    .home-origin > .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .nganzi-site .home-origin-motif {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 14px;
+        object-fit: contain;
+        opacity: 0.92;
+    }
+
+    .african-heritage-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 18px 10px 10px;
+        border: 1px solid var(--border);
+        background: var(--cream);
+        margin-bottom: 22px;
+    }
+
+    .nganzi-site .african-heritage-badge img {
+        width: 68px;
+        height: 68px;
+        flex-shrink: 0;
+        object-fit: cover;
+        border: 1px solid rgba(56, 38, 30, 0.12);
+    }
+
+    .african-heritage-badge-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .african-heritage-badge-copy strong {
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .african-heritage-badge-copy span {
+        color: var(--brown-light);
+        font-size: 0.78rem;
+        line-height: 1.3;
+    }
+
+    .nganzi-site .location-drummer-motif {
+        width: 36px;
+        height: auto;
+        margin-bottom: 12px;
+        object-fit: contain;
+        opacity: 0.85;
+    }
+
+    .nganzi-site .home-gallery-motif {
+        width: 44px;
+        height: auto;
+        margin-bottom: 12px;
+        object-fit: contain;
+        opacity: 0.92;
+    }
+
+    .nganzi-site .roast-cta-seal {
+        width: clamp(92px, 10vw, 128px);
+        height: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.25));
+    }
+
+    .home-origin-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(42px, 6vw, 88px);
+    }
+
+    .home-origin-copy h2 {
+        margin-bottom: 22px;
+        color: var(--brown);
+        font-size: clamp(2.15rem, 3.8vw, 3.55rem);
+        line-height: 1.12;
+    }
+
+    .home-origin-copy > p {
+        max-width: 540px;
+        margin-bottom: 18px;
+        color: var(--brown-light);
+        font-size: 1.08rem;
+        line-height: 1.76;
+    }
+
+    .home-origin-copy strong {
+        color: var(--brown);
+        font-weight: 700;
+    }
+
+    .home-origin-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-block: 30px 32px;
+        padding: 0;
+    }
+
+    .home-origin-stats > div {
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+    }
+
+    .home-origin-stats dt {
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+        font-weight: 700;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .home-origin-stats dd {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+
+    .home-origin-diptych {
+        position: relative;
+        padding-bottom: 62px;
+        padding-left: 36px;
+    }
+
+    .home-diptych-main {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        aspect-ratio: 3 / 2;
+        overflow: hidden;
+        border-radius: 0;
+        background: #dfd1bf;
+        box-shadow: 0 24px 56px rgba(36, 23, 13, 0.14);
+    }
+
+    .home-diptych-inset {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        z-index: 2;
+        width: 52%;
+        margin: 0;
+        aspect-ratio: 3 / 2;
+        overflow: hidden;
+        border: 6px solid #ffffff;
+        border-radius: 0;
+        background: #dfd1bf;
+        box-shadow: 0 18px 42px rgba(36, 23, 13, 0.18);
+    }
+
+    .home-diptych-inset img {
+        object-position: center 22%;
+    }
+
+    /* ── 3. Craft & Distinction (Editorial Columns, Seamless Wash) ── */
+    .home-craft {
+        position: relative;
+        padding-top: clamp(42px, 5vw, 68px);
+        padding-bottom: clamp(42px, 5vw, 68px);
+        background: transparent;
+    }
+
+    .home-highland-panorama {
+        position: relative;
+        margin: 0 0 clamp(48px, 6vw, 76px);
+        aspect-ratio: 16 / 7;
+        overflow: hidden;
+        border-radius: 0;
+        background: #2f2a1f;
+        box-shadow: 0 26px 64px rgba(36, 23, 13, 0.14);
+    }
+
+    .home-highland-panorama img {
+        object-position: center 48%;
+    }
+
+    .home-craft-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 28px;
+        margin-bottom: 36px;
+    }
+
+    .home-craft-header {
+        max-width: 620px;
+        margin-bottom: 0;
+    }
+
+    .home-craft-emblem {
+        margin: 0;
+    }
+
+    .nganzi-site .home-craft-emblem img {
+        width: clamp(160px, 18vw, 230px);
+        height: auto;
+        object-fit: contain;
+    }
+
+    .home-craft-header h2 {
+        color: var(--brown);
+        font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+    }
+
+    .home-pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(28px, 4vw, 48px);
+    }
+
+    .home-pillar-card {
+        padding: 24px 0 0;
+        border-top: 1px solid rgba(56, 38, 30, 0.16);
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .nganzi-site .home-pillar-motif {
+        width: 28px;
+        height: 28px;
+        margin-bottom: 14px;
+        object-fit: contain;
+        opacity: 0.88;
+    }
+
+    .home-pillar-card h3 {
+        margin-bottom: 10px;
+        color: var(--brown);
+        font-size: 1.24rem;
+    }
+
+    .home-pillar-card p {
+        margin: 0;
+        color: var(--brown-light);
+        font-size: 0.98rem;
+        line-height: 1.68;
+    }
+
+    /* ── 4. Featured Coffees & Interactive Showcase ── */
+    .home-coffees {
+        position: relative;
+        padding-top: clamp(42px, 5vw, 68px);
+        padding-bottom: 0;
+        background: transparent;
+    }
+
+    .home-coffees > .container {
+        padding-bottom: clamp(42px, 5vw, 68px);
+    }
+
+    .home-coffees-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+    }
+
+    .home-coffees-heading h2 {
+        margin-bottom: 10px;
+        color: var(--brown);
+        font-size: clamp(2.15rem, 3.8vw, 3.45rem);
+    }
+
+    .home-coffees-subtitle {
+        max-width: 520px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.02rem;
+    }
+
+    .home-coffees-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px;
+        padding-bottom: 6px;
+    }
+
+    .home-roast-filters {
+        margin-bottom: 34px;
+    }
+
+    .home-roast-filters-track {
+        position: relative;
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .home-roast-filters-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        pointer-events: none;
+        opacity: 0;
+        transition: clip-path 240ms var(--ease-in-out);
+    }
+
+    .home-roast-filters-overlay.is-ready {
+        opacity: 1;
+    }
+
+    .home-filter-pill {
+        padding: 9px 18px;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        background: #ffffff;
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+            background-color var(--dur-fast) ease,
+            border-color var(--dur-fast) ease,
+            color var(--dur-fast) ease,
+            transform var(--dur-fast) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .home-filter-pill:hover {
+            border-color: var(--orange);
+            background: #ffffff;
+            color: var(--brown);
+        }
+    }
+
+    .home-filter-pill:active {
+        transform: scale(0.97);
+    }
+
+    .home-filter-pill.is-active {
+        border-color: var(--border);
+        background: #ffffff;
+        color: var(--brown);
+    }
+
+    .home-filter-pill-overlay {
+        border-color: var(--orange);
+        background: var(--orange);
+        color: #24170d;
+        cursor: default;
+    }
+
+    .home-roast-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+        align-items: stretch;
+    }
+
+    .home-roast-grid.is-single {
+        grid-template-columns: minmax(0, 560px);
+        justify-content: center;
+    }
+
+    .home-roast-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        background: #ffffff;
+        box-shadow: 0 12px 32px rgba(36, 23, 13, 0.06);
+    }
+
+    .home-roast-pedestal {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 248px;
+        padding: 18px;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+        background: #ffffff;
+    }
+
+
+    .nganzi-site .home-roast-pedestal img {
+        width: auto;
+        height: auto;
+        max-width: 86%;
+        max-height: 212px;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        transform: translateY(var(--bag-offset-y, 0px))
+            scale(var(--bag-scale, 1));
+        transition: transform 200ms var(--ease-out);
+    }
+
+    
+
+    .home-roast-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 20px 18px 18px;
+    }
+
+    .home-roast-body h3 {
+        margin: 0 0 8px;
+        color: var(--brown);
+        font-size: 1.18rem;
+        line-height: 1.25;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .home-roast-body h3 a:hover {
+            color: var(--orange-hover);
+        }
+    }
+
+    .nganzi-site .home-roast-desc {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.55;
+    }
+
+    .nganzi-site .home-roast-notes-line {
+        margin: 0 0 16px;
+        color: var(--brown-light);
+        font-size: 0.78rem;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0.01em;
+    }
+
+    .home-roast-sizes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+    }
+
+    .home-size-pill {
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        background: #ffffff;
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+            background-color var(--dur-fast) ease,
+            border-color var(--dur-fast) ease,
+            color var(--dur-fast) ease,
+            transform var(--dur-fast) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .home-size-pill:hover:not(:disabled) {
+            border-color: var(--orange);
+        }
+    }
+
+    .home-size-pill:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+
+    .home-size-pill.is-active {
+        border-color: var(--orange);
+        background: var(--orange);
+        color: #24170d;
+    }
+
+    .home-size-pill:disabled {
+        opacity: 0.45;
+        text-decoration: line-through;
+        cursor: not-allowed;
+    }
+
+    .home-roast-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid rgba(56, 38, 30, 0.08);
+    }
+
+    .home-roast-price-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 10px;
+        margin-bottom: 12px;
+    }
+
+    .home-roast-price {
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: 1.08rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .home-roast-stock {
+        color: var(--muted);
+        font-size: 0.72rem;
+    }
+
+    .home-roast-usd-note {
+        width: 100%;
+        color: var(--muted);
+        font-size: 0.68rem;
+    }
+
+    .home-roast-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .home-roast-add {
+        flex: 1 1 auto;
+        min-height: 42px;
+        padding: 9px 14px;
+        border-radius: 0;
+        background: #24170d;
+        color: #fff8ee;
+        font-size: 0.82rem;
+        cursor: pointer;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .home-roast-add:hover:not(:disabled) {
+            background: #38261e;
+        }
+    }
+
+    .home-roast-add.is-added {
+        background: #2e6b43;
+        color: #ffffff;
+    }
+
+    .home-roast-add:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .home-roast-wa {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        background: #ffffff;
+        color: var(--brown);
+        transition:
+            background-color var(--dur-fast) ease,
+            border-color var(--dur-fast) ease,
+            color var(--dur-fast) ease,
+            transform var(--dur-fast) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .home-roast-wa:hover {
+            border-color: var(--orange);
+            background: var(--orange);
+            color: #24170d;
+        }
+    }
+
+    .home-roast-wa:active {
+        transform: scale(0.95);
+    }
+
+    .home-roast-wa svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* ── 5. Komurubuga Farm Bento Gallery ── */
+    .home-origin-gallery {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding-top: clamp(42px, 5vw, 68px);
+        padding-bottom: 0;
+        background: transparent;
+        color: var(--brown);
+    }
+
+    .home-origin-gallery > .container {
+        position: relative;
+        z-index: 1;
+        padding-bottom: clamp(42px, 5vw, 68px);
+    }
+
+    .home-gallery-heading {
+        max-width: 640px;
+        margin-bottom: 42px;
+    }
+
+    .home-gallery-heading h2 {
+        margin-bottom: 14px;
+        color: var(--brown);
+        font-size: clamp(2.15rem, 3.8vw, 3.5rem);
+    }
+
+    .nganzi-site .home-gallery-heading p {
+        margin: 0;
+        color: var(--brown-light);
+        font-size: 1.06rem;
+        line-height: 1.72;
+    }
+
+    .home-bento-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .home-bento-tile {
+        position: relative;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 0;
+        background: #dfd1bf;
+        box-shadow: 0 20px 48px rgba(36, 23, 13, 0.12);
+    }
+
+    
+
+    .home-bento-tile.is-wide {
+        grid-column: span 7;
+        aspect-ratio: 3 / 2;
+    }
+
+    .home-bento-tile.is-narrow {
+        grid-column: span 5;
+        aspect-ratio: 4 / 3;
+    }
+
+    /* ── 6. Quick Ordering Pathways ── */
+    .home-order-cta {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding-top: clamp(42px, 5vw, 68px);
+        padding-bottom: 0;
+        background: transparent;
+    }
+
+    .home-order-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        align-items: center;
+        gap: clamp(40px, 6vw, 80px);
+        padding-bottom: clamp(72px, 8vw, 116px);
+    }
+
+    .home-order-intro h2 {
+        margin-bottom: 16px;
+        color: #24170d;
+        font-size: clamp(2.2rem, 3.8vw, 3.55rem);
+    }
+
+    .nganzi-site .home-order-intro > p {
+        max-width: 480px;
+        margin: 0 0 28px;
+        color: #4f3628;
+        font-size: 1.06rem;
+        line-height: 1.72;
+    }
+
+    .home-bag-stack {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        height: clamp(220px, 24vw, 290px);
+        max-width: 440px;
+        margin-top: 10px;
+    }
+
+    .nganzi-site .home-bag-stack img {
+        position: absolute;
+        bottom: 0;
+        width: auto;
+        height: 88%;
+        object-fit: contain;
+        filter: drop-shadow(0 20px 26px rgba(36, 23, 13, 0.22));
+    }
+
+    .nganzi-site .home-bag-stack .bag-left {
+        left: -2%;
+        bottom: -14%;
+        height: 118%;
+        z-index: 1;
+        transform: rotate(-10deg) translateY(6px);
+    }
+
+    .nganzi-site .home-bag-stack .bag-center {
+        z-index: 3;
+        height: 98%;
+        transform: translateY(-4px);
+    }
+
+    .nganzi-site .home-bag-stack .bag-right {
+        right: 6%;
+        height: 82%;
+        z-index: 2;
+        transform: rotate(10deg) translateY(6px);
+    }
+
+    
+
+    .home-pathways {
+        display: grid;
+        gap: 20px;
+    }
+
+    .home-pathway-card {
+        padding: clamp(26px, 3.2vw, 36px);
+        border: 1px solid var(--border);
+        border-radius: 0;
+        background: #ffffff;
+        box-shadow: 0 14px 36px rgba(36, 23, 13, 0.08);
+    }
+
+    .home-pathway-card.is-espresso {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #24170d;
+        border-color: rgba(255, 248, 238, 0.1);
+        color: #fdf3e3;
+    }
+
+    .home-pathway-card.is-espresso::before {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: url('../../public/assets/patterns/african/pattern-bogolan-chalk.svg')
+            center / 540px auto repeat;
+        opacity: 0.055;
+        pointer-events: none;
+        content: '';
+    }
+
+    .home-pathway-card.is-espresso > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .home-pathway-card h3 {
+        margin-bottom: 10px;
+        color: var(--brown);
+        font-size: 1.38rem;
+    }
+
+    .home-pathway-card.is-espresso h3 {
+        color: #fdf3e3;
+    }
+
+    .nganzi-site .home-pathway-card p {
+        margin: 0 0 22px;
+        color: var(--brown-light);
+        font-size: 0.96rem;
+        line-height: 1.65;
+    }
+
+    .nganzi-site .home-pathway-card.is-espresso p {
+        color: rgba(253, 243, 227, 0.8);
+    }
+
+    .home-pathway-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .home-pathway-card .button {
+        border-radius: 0;
+        min-height: 48px;
+        padding: 11px 22px;
+    }
+
+    .home-pathway-card.is-espresso .text-link {
+        color: #fdf3e3;
+        border-bottom-color: rgba(242, 149, 32, 0.75);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1100px) {
+        .home-roast-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 900px) {
+        .home-origin-grid,
+        .home-order-grid {
+            grid-template-columns: 1fr;
+            gap: 44px;
+        }
+
+        .home-origin-diptych {
+            max-width: 620px;
+        }
+
+        .home-pillars-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .home-highland-panorama {
+            aspect-ratio: 16 / 9;
+        }
+
+        .home-bento-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .home-bento-tile.is-wide,
+        .home-bento-tile.is-narrow {
+            grid-column: span 1;
+            aspect-ratio: 3 / 2;
+        }
+
+        .home-bag-stack {
+            margin-inline: auto;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .home-hero {
+            min-height: 88svh;
+        }
+
+        .nganzi-site .home-hero-image {
+            object-position: 34% 48%;
+        }
+
+        .home-hero-inner {
+            padding-top: 128px;
+            padding-bottom: 92px;
+        }
+
+        .home-hero h1 {
+            font-size: clamp(2.65rem, 11vw, 3.6rem);
+        }
+
+        .home-hero-actions .button {
+            width: 100%;
+        }
+
+        .home-hero-footer {
+            margin-top: 34px;
+        }
+
+        .home-origin-stats {
+            gap: 12px;
+        }
+
+        .home-origin-stats > div {
+            padding-top: 10px;
+        }
+
+        .home-origin-stats dt {
+            font-size: 1.15rem;
+        }
+
+        .home-origin-diptych {
+            padding-left: 22px;
+            padding-bottom: 48px;
+        }
+
+        .home-diptych-inset {
+            width: 58%;
+            border-width: 4px;
+        }
+
+        .home-highland-panorama {
+            aspect-ratio: 3 / 2;
+        }
+
+        .home-craft-top {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .home-roast-filters {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .home-roast-filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .home-roast-filters-track,
+        .home-roast-filters-overlay {
+            flex-wrap: nowrap;
+        }
+
+        .home-filter-pill {
+            white-space: nowrap;
+            flex: 0 0 auto;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+        }
+
+        .home-roast-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .home-bento-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .home-bag-stack {
+            height: 205px;
+        }
+
+        .home-pathway-actions .button {
+            width: 100%;
+        }
+    }
+    /* =================================
+     13. PRODUCT SPECS, GIFTING, PEOPLE, WHOLESALE & FAQ
+  ================================= */
+    .product-spec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 20px;
+        padding: 18px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .product-spec-item dt {
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .product-spec-item dd {
+        margin: 0;
+        color: var(--brown);
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1.45;
+    }
+
+    .roast-meter-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .roast-meter {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .roast-meter-dot {
+        width: 9px;
+        height: 9px;
+        border: 1px solid rgba(56, 38, 30, 0.35);
+        border-radius: 999px;
+        background: transparent;
+    }
+
+    .roast-meter-dot.is-filled {
+        border-color: var(--brown);
+        background: var(--brown);
+    }
+
+    .roast-meter-label {
+        color: var(--brown);
+        font-size: 0.86rem;
+        font-weight: 600;
+    }
+
+    .product-spec-notes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .product-spec-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border: 1px solid var(--border);
+        background: var(--cream);
+        color: var(--brown);
+        font-size: 0.76rem;
+        font-weight: 600;
+    }
+
+    .product-trust-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 40px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(56, 38, 30, 0.14);
+    }
+
+    .product-trust-item h3 {
+        margin-bottom: 6px;
+        color: var(--brown);
+        font-size: 0.96rem;
+        line-height: 1.3;
+    }
+
+    .nganzi-site .product-trust-item p {
+        margin: 0;
+        color: var(--brown-light);
+        font-size: 0.84rem;
+        line-height: 1.5;
+    }
+
+    /* ── Homepage Kicker Helper ── */
+    .nganzi-site .home-kicker,
+    .nganzi-site .shop-trio-kicker {
+        margin: 0 0 10px;
+        color: var(--orange-hover);
+        font-family: var(--font-heading);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    /* ── 4B. Homepage Taste of Uganda Trio & Corporate Gifting ── */
+    .home-gifting {
+        position: relative;
+        padding-block: clamp(42px, 5vw, 68px);
+        background: transparent;
+        scroll-margin-top: 108px;
+    }
+
+    .home-gifting-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: stretch;
+    }
+
+    .home-trio-card,
+    .home-corporate-card {
+        display: grid;
+        grid-template-columns: minmax(165px, 0.72fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(20px, 2.5vw, 32px);
+        padding: clamp(24px, 2.8vw, 34px);
+        border: 1px solid rgba(56, 38, 30, 0.1);
+        background: #ffffff;
+        box-shadow: 0 18px 44px rgba(36, 23, 13, 0.08);
+    }
+
+    .home-corporate-art {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 220px;
+    }
+
+    .nganzi-site .home-corporate-art img {
+        width: 100%;
+        height: 100%;
+        max-width: 240px;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+    }
+
+    .home-trio-bags {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        height: 220px;
+    }
+
+    .nganzi-site .home-trio-bags img {
+        position: absolute;
+        bottom: 0;
+        width: auto;
+        height: 82%;
+        object-fit: contain;
+        filter: drop-shadow(0 16px 20px rgba(36, 23, 13, 0.18));
+    }
+
+    .nganzi-site .home-trio-bags .trio-bag-left {
+        left: -6%;
+        bottom: -8%;
+        height: 106%;
+        z-index: 1;
+        transform: rotate(-9deg);
+    }
+
+    .nganzi-site .home-trio-bags .trio-bag-center {
+        z-index: 3;
+        height: 92%;
+        transform: translateY(-4px);
+    }
+
+    .nganzi-site .home-trio-bags .trio-bag-right {
+        right: -2%;
+        height: 78%;
+        z-index: 2;
+        transform: rotate(9deg);
+    }
+
+    
+
+    .home-trio-content h3,
+    .home-corporate-card h3 {
+        margin: 0 0 10px;
+        color: var(--brown);
+        font-size: clamp(1.32rem, 2vw, 1.62rem);
+        line-height: 1.2;
+    }
+
+    .nganzi-site .home-trio-copy,
+    .nganzi-site .home-corporate-copy {
+        margin: 0 0 18px;
+        color: var(--brown-light);
+        font-size: 0.94rem;
+        line-height: 1.65;
+    }
+
+    .home-trio-size-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .home-trio-price {
+        margin-left: 6px;
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: 1.12rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .home-trio-actions .button {
+        border-radius: 0;
+        min-height: 46px;
+        padding: 11px 22px;
+        cursor: pointer;
+    }
+
+    .home-trio-actions .button.is-added {
+        background: #2e6b43;
+        border-color: #2e6b43;
+        color: #ffffff;
+    }
+
+    .home-corporate-list {
+        list-style: none;
+        display: grid;
+        gap: 7px;
+        margin: 0 0 24px;
+        padding: 0;
+        color: var(--brown);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .home-corporate-list li {
+        position: relative;
+        padding-left: 16px;
+    }
+
+    .home-corporate-list li::before {
+        position: absolute;
+        top: 0.62em;
+        left: 0;
+        width: 6px;
+        height: 6px;
+        background: var(--orange);
+        content: '';
+    }
+
+    /* ── 5B. Homepage Founder & Women Growers Spotlight ── */
+    .home-people {
+        position: relative;
+        padding-block: clamp(42px, 5vw, 68px);
+        background: transparent;
+        scroll-margin-top: 108px;
+    }
+
+    .home-people-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        align-items: center;
+        gap: clamp(36px, 6vw, 84px);
+    }
+
+    .home-people-portrait {
+        position: relative;
+        margin: 0;
+        overflow: hidden;
+        background: #dfd1bf;
+        box-shadow: 0 22px 52px rgba(36, 23, 13, 0.14);
+    }
+
+    .nganzi-site .home-people-portrait img {
+        width: 100%;
+        height: clamp(340px, 38vw, 480px);
+        object-fit: cover;
+        object-position: center 20%;
+    }
+
+    .home-people-portrait figcaption {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 14px;
+        padding: 16px 20px;
+        background: rgba(36, 23, 13, 0.88);
+        color: #fff8ee;
+    }
+
+    .home-people-portrait figcaption strong {
+        color: var(--orange);
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 400;
+        line-height: 1.05;
+    }
+
+    .home-people-portrait figcaption span {
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.9;
+    }
+
+    .home-people-copy h2 {
+        margin-bottom: 20px;
+        color: var(--brown);
+        font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+        line-height: 1.12;
+    }
+
+    .home-people-copy > p:not(.home-kicker) {
+        max-width: 560px;
+        margin-bottom: 16px;
+        color: var(--brown-light);
+        font-size: 1.04rem;
+        line-height: 1.72;
+    }
+
+    .home-people-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-block: 26px 30px;
+        padding: 0;
+    }
+
+    .home-people-metrics > div {
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+    }
+
+    .home-people-metrics dt {
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .home-people-metrics dd {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    /* ── About Page Impact Grid ── */
+    .story-impact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 22px;
+        margin-block: 24px 28px;
+    }
+
+    .story-impact-grid > div {
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+    }
+
+    .story-impact-grid dt {
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .story-impact-grid dd {
+        margin: 4px 0 0;
+        color: var(--brown-light);
+        font-size: 0.86rem;
+        line-height: 1.5;
+    }
+
+    /* ── Shop Page Trio & Wholesale Strip ── */
+    .shop-trio-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px 40px;
+        margin-top: 48px;
+        padding: clamp(24px, 3vw, 34px);
+        border: 1px solid rgba(56, 38, 30, 0.1);
+        background: #ffffff;
+        box-shadow: 0 14px 36px rgba(36, 23, 13, 0.08);
+    }
+
+    .shop-trio-strip > div:first-child {
+        max-width: 600px;
+    }
+
+    .shop-trio-strip h3 {
+        margin: 0 0 6px;
+        color: var(--brown);
+        font-size: clamp(1.2rem, 2vw, 1.45rem);
+    }
+
+    .nganzi-site .shop-trio-strip p:not(.shop-trio-kicker) {
+        margin: 0;
+        color: var(--brown-light);
+        font-size: 0.94rem;
+        line-height: 1.6;
+    }
+
+    .shop-trio-strip-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* ── Contact Page Wholesale & Export ── */
+    .contact-wholesale {
+        margin-top: 64px;
+        padding-block: clamp(56px, 6vw, 88px);
+        background: var(--peach);
+    }
+
+    .contact-wholesale-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        align-items: center;
+        gap: clamp(36px, 6vw, 76px);
+    }
+
+    .contact-wholesale-copy h2 {
+        margin-bottom: 16px;
+        color: var(--brown);
+        font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+    }
+
+    .nganzi-site .contact-wholesale-copy > p:not(.eyebrow) {
+        max-width: 540px;
+        margin-bottom: 26px;
+        color: var(--brown-light);
+        font-size: 1.02rem;
+        line-height: 1.7;
+    }
+
+    .contact-wholesale-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .contact-wholesale-pillars {
+        display: grid;
+        gap: 18px;
+        margin: 0;
+    }
+
+    .contact-wholesale-pillars > div {
+        padding: 18px 22px;
+        border: 1px solid rgba(56, 38, 30, 0.1);
+        background: #ffffff;
+        box-shadow: 0 14px 36px rgba(36, 23, 13, 0.08);
+    }
+
+    .contact-wholesale-pillars dt {
+        color: var(--brown);
+        font-family: var(--font-card);
+        font-size: 1.12rem;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        margin-bottom: 4px;
+    }
+
+    .contact-wholesale-pillars dd {
+        margin: 0;
+        color: var(--brown-light);
+        font-size: 0.9rem;
+        line-height: 1.55;
+    }
+
+    /* ── FAQ Page ── */
+    .faq-hero {
+        background: var(--brown);
+        padding-top: 148px;
+        padding-bottom: clamp(48px, 6vw, 76px);
+    }
+
+    .faq-hero h1 {
+        color: var(--cream);
+        margin-bottom: 16px;
+    }
+
+    .nganzi-site .faq-hero-lead {
+        max-width: 600px;
+        margin: 0;
+        color: rgba(255, 248, 238, 0.84);
+        font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+        line-height: 1.65;
+    }
+
+    .faq-container {
+        max-width: 860px;
+    }
+
+    .faq-group {
+        margin-bottom: 44px;
+    }
+
+    .faq-group-title {
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(56, 38, 30, 0.16);
+        color: var(--brown);
+        font-family: var(--font-card);
+        font-size: 1.32rem;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+    }
+
+    .faq-list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .faq-item {
+        border: 1px solid var(--border);
+        background: #ffffff;
+        box-shadow: 0 8px 24px rgba(36, 23, 13, 0.05);
+    }
+
+    .faq-trigger {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 18px 22px;
+        border: 0;
+        background: transparent;
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: 1.02rem;
+        font-weight: 700;
+        line-height: 1.35;
+        text-align: left;
+        cursor: pointer;
+        transition:
+            color var(--dur-fast) ease,
+            background-color var(--dur-fast) ease,
+            transform var(--dur-fast) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .faq-trigger:hover {
+            color: var(--orange-hover);
+            background: rgba(255, 248, 238, 0.6);
+        }
+    }
+
+    .faq-trigger:active {
+        transform: scale(0.99);
+    }
+
+    .faq-chevron {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+        color: var(--orange-hover);
+        transition: transform 200ms var(--ease-out);
+    }
+
+    .faq-item.is-open .faq-chevron {
+        transform: rotate(45deg);
+    }
+
+    .faq-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition:
+            grid-template-rows 220ms var(--ease-out),
+            opacity 180ms ease;
+    }
+
+    .faq-item.is-open .faq-panel {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    .faq-panel-inner {
+        overflow: hidden;
+    }
+
+    .nganzi-site .faq-panel-inner p {
+        margin: 0;
+        padding: 0 22px 20px;
+        color: var(--brown-light);
+        font-size: 0.96rem;
+        line-height: 1.7;
+    }
+
+    .faq-cta-card {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 24px;
+        padding: clamp(24px, 3vw, 34px);
+        border: 1px solid var(--border);
+        background: #ffffff;
+        box-shadow: 0 14px 36px rgba(36, 23, 13, 0.08);
+    }
+
+    .faq-cta-card h3 {
+        margin: 0 0 4px;
+        color: var(--brown);
+        font-size: 1.25rem;
+    }
+
+    .nganzi-site .faq-cta-card p {
+        margin: 0;
+        color: var(--brown-light);
+        font-size: 0.94rem;
+    }
+
+    @media (max-width: 1100px) {
+        .home-gifting-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 960px) {
+        .home-people-grid,
+        .contact-wholesale-inner {
+            grid-template-columns: 1fr;
+        }
+
+        .product-trust-strip {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .home-people-portrait {
+            max-width: 460px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .product-spec-grid,
+        .product-trust-strip,
+        .story-impact-grid,
+        .home-people-metrics {
+            grid-template-columns: 1fr;
+        }
+
+        .home-trio-card,
+        .home-corporate-card {
+            grid-template-columns: 1fr;
+        }
+
+        .home-trio-bags,
+        .home-corporate-art {
+            height: 185px;
+            max-width: 260px;
+            margin-inline: auto;
+        }
+
+        .home-trio-actions .button,
+        .contact-wholesale-actions .button {
+            width: 100%;
+        }
+
+        .faq-trigger {
+            padding: 16px 18px;
+            font-size: 0.96rem;
+        }
+
+        .nganzi-site .faq-panel-inner p {
+            padding: 0 18px 18px;
+        }
+    }
+
+    /* ── Landing Page Motion & Scroll Choreography ── */
+    .nganzi-site .home-hero-image {
+        animation: nganzi-hero-image-settle 900ms var(--ease-out) both;
+    }
+
+    @keyframes nganzi-hero-image-settle {
+        from {
+            transform: scale(1.04);
+        }
+        to {
+            transform: scale(1);
+        }
+    }
+
+    /* Highland panorama: inwards-to-outwards scroll expansion */
+    @keyframes nganzi-panorama-outward {
+        from {
+            clip-path: inset(4% 18% 4% 18%);
+            transform: scale(0.95);
+        }
+        to {
+            clip-path: inset(0% 0% 0% 0%);
+            transform: scale(1);
+        }
+    }
+
+    @keyframes nganzi-panorama-img-settle {
+        from {
+            transform: scale(1.12);
+        }
+        to {
+            transform: scale(1);
+        }
+    }
+
+    @supports (animation-timeline: view()) {
+        .home-highland-panorama {
+            animation: nganzi-panorama-outward linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 46%;
+        }
+
+        .nganzi-site .home-highland-panorama img {
+            animation: nganzi-panorama-img-settle linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 46%;
+        }
+    }
+
+    @supports not (animation-timeline: view()) {
+        .home-flow[data-reveal-ready='true'] .home-highland-panorama {
+            transition:
+                clip-path 760ms var(--ease-in-out),
+                transform 760ms var(--ease-out),
+                opacity 520ms var(--ease-out);
+        }
+
+        .home-flow[data-reveal-ready='true'] .home-highland-panorama img {
+            transition: transform 820ms var(--ease-out);
+        }
+
+        .home-flow[data-reveal-ready='true']
+            .home-highland-panorama:not([data-visible='true']) {
+            clip-path: inset(4% 18% 4% 18%);
+            transform: scale(0.95);
+            opacity: 0.72;
+        }
+
+        .home-flow[data-reveal-ready='true']
+            .home-highland-panorama:not([data-visible='true'])
+            img {
+            transform: scale(1.12);
+        }
+    }
+
+    /* Progressive-enhancement scroll reveals (scoped to landing page) */
+    .home-flow[data-reveal-ready='true'] [data-reveal='rise'] {
+        transition:
+            opacity var(--reveal-dur, 480ms) var(--ease-out)
+                var(--reveal-delay, 0ms),
+            transform var(--reveal-dur, 480ms) var(--ease-out)
+                var(--reveal-delay, 0ms);
+    }
+
+    .home-flow[data-reveal-ready='true']
+        [data-reveal-group]:not([data-visible='true'])
+        [data-reveal='rise'] {
+        opacity: 0;
+        transform: translateY(var(--reveal-rise, 12px));
+    }
+
+    .home-flow[data-reveal-ready='true'] [data-reveal='fade'] {
+        transition: opacity var(--reveal-dur, 380ms) ease
+            var(--reveal-delay, 0ms);
+    }
+
+    .home-flow[data-reveal-ready='true']
+        [data-reveal-group]:not([data-visible='true'])
+        [data-reveal='fade'] {
+        opacity: 0;
+    }
+
+    .home-flow[data-reveal-ready='true'] [data-reveal='scale'] {
+        transition:
+            opacity var(--reveal-dur, 500ms) var(--ease-out)
+                var(--reveal-delay, 0ms),
+            transform var(--reveal-dur, 500ms) var(--ease-out)
+                var(--reveal-delay, 0ms);
+    }
+
+    .home-flow[data-reveal-ready='true']
+        [data-reveal-group]:not([data-visible='true'])
+        [data-reveal='scale'] {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+    }
+
+    .home-flow[data-reveal-ready='true'] [data-reveal='clip-up'] {
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 650ms var(--ease-in-out) var(--reveal-delay, 0ms);
+    }
+
+    .home-flow[data-reveal-ready='true'] [data-reveal='clip-up'] img {
+        transition: transform 720ms var(--ease-out) var(--reveal-delay, 0ms);
+    }
+
+    .home-flow[data-reveal-ready='true']
+        [data-reveal-group]:not([data-visible='true'])
+        [data-reveal='clip-up'] {
+        clip-path: inset(0 0 100% 0);
+    }
+
+    .home-flow[data-reveal-ready='true']
+        [data-reveal-group]:not([data-visible='true'])
+        [data-reveal='clip-up']
+        img {
+        transform: scale(1.06);
+    }
+
+    .home-flow[data-reveal-ready='true'] [data-reveal='tile'] {
+        clip-path: inset(0 0 0 0);
+        transition:
+            opacity 540ms var(--ease-out) var(--reveal-delay, 0ms),
+            transform 540ms var(--ease-out) var(--reveal-delay, 0ms),
+            clip-path 580ms var(--ease-out) var(--reveal-delay, 0ms);
+    }
+
+    .home-flow[data-reveal-ready='true']
+        [data-reveal-group]:not([data-visible='true'])
+        [data-reveal='tile'] {
+        opacity: 0;
+        clip-path: inset(0 0 12% 0);
+        transform: translateY(14px);
+    }
+
+    /* Featured roast cards: reveal once on first scroll-in only */
+    .home-flow[data-reveal-ready='true']
+        .home-roast-grid[data-reveal-group]
+        .home-roast-card {
+        transition:
+            opacity 420ms var(--ease-out),
+            transform 420ms var(--ease-out);
+    }
+
+    .home-flow[data-reveal-ready='true']
+        .home-roast-grid[data-reveal-group]
+        .home-roast-card:nth-child(2) {
+        transition-delay: 60ms;
+    }
+
+    .home-flow[data-reveal-ready='true']
+        .home-roast-grid[data-reveal-group]
+        .home-roast-card:nth-child(3) {
+        transition-delay: 110ms;
+    }
+
+    .home-flow[data-reveal-ready='true']
+        .home-roast-grid[data-reveal-group]
+        .home-roast-card:nth-child(4) {
+        transition-delay: 150ms;
+    }
+
+    .home-flow[data-reveal-ready='true']
+        .home-roast-grid[data-reveal-group]:not([data-visible='true'])
+        .home-roast-card {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    /* Subtle pointer-gated hover motion on landing page visuals */
+    .home-bento-tile img {
+        transition: transform 320ms var(--ease-out);
+    }
+
+    .home-corporate-art img {
+        transition: transform 240ms var(--ease-out);
+    }
+
+    .home-trio-bags {
+        transition: transform 240ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .home-roast-card:hover .home-roast-pedestal img {
+            transform: translateY(var(--bag-offset-y, 0px))
+                scale(calc(var(--bag-scale, 1) * 1.035));
+        }
+
+        .home-bento-tile:hover img {
+            transform: scale(1.035);
+        }
+
+        .home-corporate-card:hover .home-corporate-art img {
+            transform: scale(1.03);
+        }
+
+        .home-trio-card:hover .home-trio-bags {
+            transform: scale(1.025);
+        }
+    }
+
+    /* Reduced motion: opacity cues only, no movement */
+    @media (prefers-reduced-motion: reduce) {
+        .nganzi-site .home-hero-image,
+        .home-highland-panorama,
+        .nganzi-site .home-highland-panorama img {
+            animation: none;
+            clip-path: none;
+            transform: none;
+        }
+
+        .home-flow[data-reveal-ready='true'] [data-reveal],
+        .home-flow[data-reveal-ready='true'] [data-reveal='clip-up'] img,
+        .home-flow[data-reveal-ready='true'] .home-roast-card,
+        .home-flow[data-reveal-ready='true']
+            .home-roast-grid[data-reveal-group]
+            .home-roast-card:nth-child(n) {
+            clip-path: none;
+            transform: none;
+            transition: opacity 160ms ease;
+            transition-delay: 0ms;
+        }
+
+        .home-roast-card:hover .home-roast-pedestal img {
+            transform: translateY(var(--bag-offset-y, 0px))
+                scale(var(--bag-scale, 1));
+        }
+
+        .home-bento-tile:hover img,
+        .home-corporate-card:hover .home-corporate-art img,
+        .home-trio-card:hover .home-trio-bags {
+            transform: none;
+        }
+
+        .hero-content,
+        .hero-bottom,
+        .hero-stagger > [data-hero-item],
+        .hero-stagger > [data-hero-fade],
+        .cart-badge-pop,
+        .product-main-image-swap {
+            animation: nganzi-hero-fade 160ms ease both;
+            animation-delay: 0ms;
+        }
+
+        .home-roast-filters-overlay {
+            transition-duration: 0ms;
+        }
+
+        .faq-panel {
+            transition: opacity 160ms ease;
+        }
+
+        .faq-chevron {
+            transition: none;
+        }
+
+        .button:active,
+        .btn:active,
+        .text-link:active,
+        .home-filter-pill:active,
+        .home-size-pill:active,
+        .home-roast-wa:active,
+        .menu-toggle:active,
+        .nav-close:active,
+        .faq-trigger:active {
+            transform: none;
         }
     }
 }

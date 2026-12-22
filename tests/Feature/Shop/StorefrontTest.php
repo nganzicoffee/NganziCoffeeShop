@@ -203,6 +203,10 @@ test('delivery page loads', function () {
     $this->get('/delivery')->assertOk();
 });
 
+test('faq page loads', function () {
+    $this->get('/faq')->assertOk();
+});
+
 test('privacy page loads', function () {
     $this->get('/privacy')->assertOk();
     $this->get('/policies/privacy-policy')->assertOk();
@@ -220,4 +224,5 @@ test('sitemap xml endpoint returns valid xml with published products', function 
     $this->assertStringContainsString('<?xml version="1.0" encoding="UTF-8"?>', $response->getContent());
     $this->assertStringContainsString('<loc>', $response->getContent());
     $this->assertStringContainsString('/shop', $response->getContent());
+    $this->assertStringContainsString('/faq', $response->getContent());
 });

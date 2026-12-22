@@ -52,7 +52,7 @@ export default function Cart() {
                     )}
 
                     {!hasItems ? (
-                        <div className="border border-border bg-white p-12 py-16 text-center">
+                        <div className="border border-border bg-white p-12 py-16 text-center shadow-[0_14px_36px_rgba(36,23,13,0.08)]">
                             <ShoppingCart
                                 size={48}
                                 className="mx-auto mb-4 text-muted"
@@ -94,7 +94,7 @@ export default function Cart() {
 
                             {/* Summary sidebar */}
                             <div className="lg:sticky lg:top-[140px] lg:self-start">
-                                <div className="rounded-none border border-border bg-white p-6">
+                                <div className="rounded-none border border-border bg-white p-6 shadow-[0_14px_36px_rgba(36,23,13,0.08)]">
                                     <h2 className="mb-4 font-heading text-xl font-bold text-brown">
                                         Order summary
                                     </h2>

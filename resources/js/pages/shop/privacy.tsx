@@ -75,7 +75,7 @@ export default function Privacy() {
                                 nganzicoffeeug@gmail.com
                             </a>{' '}
                             or call{' '}
-                            <a href="tel:+256786707449">+256 786 707449</a>.
+                            <a href="tel:+256772479456">+256 772 479456</a>.
                         </p>
                     </div>
                 </div>

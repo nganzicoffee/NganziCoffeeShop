@@ -39,12 +39,16 @@ export default function About() {
                 />
                 <div className="hero-overlay" />
                 <div className="about-story-hero-content container">
-                    <h1>
+                    <h1
+                    >
                         Rooted in Uganda.
                         <br />
                         Growing <span className="script-accent">together.</span>
                     </h1>
-                    <a className="button button-light" href="#our-roots">
+                    <a
+                        className="button button-light"
+                        href="#our-roots"
+                    >
                         Meet Nganzi
                         <svg
                             className="arrow-icon"
@@ -286,6 +290,36 @@ export default function About() {
                             people participate in and benefit from the coffee
                             value chain.
                         </p>
+                        <dl className="story-impact-grid">
+                            <div>
+                                <dt>50+ Rural Women</dt>
+                                <dd>
+                                    Direct employment strengthening household
+                                    livelihoods.
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Contracted Outgrowers</dt>
+                                <dd>
+                                    Women growers integrated into our
+                                    direct-trade network.
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Agronomic Training</dt>
+                                <dd>
+                                    Hands-on support in cultivation and
+                                    post-harvest handling.
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>50-Acre Komurubuga Farm</dt>
+                                <dd>
+                                    Cultivating Arabica &amp; Robusta across
+                                    Mubende &amp; Kibaale since 2020.
+                                </dd>
+                            </div>
+                        </dl>
                         <Link className="text-link" href="/contact">
                             Start a conversation
                             <svg
@@ -298,13 +332,24 @@ export default function About() {
                             </svg>
                         </Link>
                     </div>
-                    <figure className="story-women-image">
-                        <img
-                            src="/assets/images/woman-in-coffee-farm.webp"
-                            alt="A woman farmer pruning coffee plants at Nganzi Coffee farm"
-                            loading="lazy"
-                        />
-                    </figure>
+                    <div className="story-women-illustrations">
+                        <figure className="story-women-art-main">
+                            <img
+                                src="/assets/illustrations/african-woman-vessel.svg"
+                                alt="Illustrated African woman carrying a traditional vessel"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </figure>
+                        <figure className="story-women-art-inset">
+                            <img
+                                src="/assets/illustrations/african-heritage-portrait.svg"
+                                alt="Illustrated portrait of an African woman in warm terracotta tones"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </figure>
+                    </div>
                 </div>
             </section>
 

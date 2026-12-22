@@ -33,6 +33,7 @@ Route::get('/shop/{slug}', [ShopProductController::class, 'show'])->name('shop.p
 
 Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
 Route::post('/cart', [CartController::class, 'add'])->name('cart.add');
+Route::post('/cart/batch', [CartController::class, 'addBatch'])->name('cart.add-batch');
 Route::patch('/cart/{cartItem}', [CartController::class, 'update'])->name('cart.update');
 Route::delete('/cart/{cartItem}', [CartController::class, 'remove'])->name('cart.remove');
 Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
@@ -48,6 +49,7 @@ Route::get('/about', [StaticPageController::class, 'about'])->name('about');
 Route::get('/coffee', [StaticPageController::class, 'coffee'])->name('coffee');
 Route::get('/contact', [StaticPageController::class, 'contact'])->name('contact');
 Route::get('/delivery', [StaticPageController::class, 'delivery'])->name('delivery');
+Route::get('/faq', [StaticPageController::class, 'faq'])->name('faq');
 Route::get('/privacy', [StaticPageController::class, 'privacy'])->name('privacy');
 Route::get('/policies/privacy-policy', [StaticPageController::class, 'privacy'])->name('policies.privacy');
 Route::get('/terms', [StaticPageController::class, 'terms'])->name('terms');

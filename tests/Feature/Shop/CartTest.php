@@ -86,6 +86,52 @@ test('non-integer quantity is rejected with 422', function () {
         ->assertStatus(422);
 });
 
+/* ── Batch add to cart ────────────────────────────────────────────── */
+
+test('can add multiple published active variants in one batch', function () {
+    $first = publishedVariant(stock: 5);
+    $second = publishedVariant(stock: 5);
+    $third = publishedVariant(stock: 5);
+
+    $this->post('/cart/batch', [
+        'items' => [
+            ['variant_id' => $first->id, 'quantity' => 1],
+            ['variant_id' => $second->id, 'quantity' => 1],
+            ['variant_id' => $third->id, 'quantity' => 2],
+        ],
+    ])->assertRedirect();
+
+    expect((int) CartItem::where('variant_id', $first->id)->sum('quantity'))->toBe(1);
+    expect((int) CartItem::where('variant_id', $second->id)->sum('quantity'))->toBe(1);
+    expect((int) CartItem::where('variant_id', $third->id)->sum('quantity'))->toBe(2);
+});
+
+test('batch add caps stock and skips out of stock variants gracefully', function () {
+    $inStock = publishedVariant(stock: 2);
+    $outOfStock = publishedVariant(stock: 0);
+
+    $this->post('/cart/batch', [
+        'items' => [
+            ['variant_id' => $inStock->id, 'quantity' => 5],
+            ['variant_id' => $outOfStock->id, 'quantity' => 1],
+        ],
+    ])
+        ->assertRedirect()
+        ->assertSessionHas('toast.type', 'warning');
+
+    expect((int) CartItem::where('variant_id', $inStock->id)->value('quantity'))->toBe(2);
+    expect(CartItem::where('variant_id', $outOfStock->id)->count())->toBe(0);
+});
+
+test('batch add rejects empty or invalid payloads with 422', function () {
+    $this->post('/cart/batch', ['items' => []])->assertStatus(422);
+    $this->post('/cart/batch', [
+        'items' => [
+            ['variant_id' => 99999, 'quantity' => 1],
+        ],
+    ])->assertStatus(422);
+});
+
 /* ── Update cart item ─────────────────────────────────────────────── */
 
 test('can update cart item quantity', function () {

@@ -20,6 +20,7 @@ class SitemapController extends Controller
             ['loc' => $baseUrl.'/about', 'changefreq' => 'monthly', 'priority' => '0.8', 'lastmod' => date('Y-m-d')],
             ['loc' => $baseUrl.'/contact', 'changefreq' => 'monthly', 'priority' => '0.7', 'lastmod' => date('Y-m-d')],
             ['loc' => $baseUrl.'/delivery', 'changefreq' => 'monthly', 'priority' => '0.6', 'lastmod' => date('Y-m-d')],
+            ['loc' => $baseUrl.'/faq', 'changefreq' => 'monthly', 'priority' => '0.7', 'lastmod' => date('Y-m-d')],
             ['loc' => $baseUrl.'/privacy', 'changefreq' => 'yearly', 'priority' => '0.4', 'lastmod' => date('Y-m-d')],
             ['loc' => $baseUrl.'/terms', 'changefreq' => 'yearly', 'priority' => '0.4', 'lastmod' => date('Y-m-d')],
         ];

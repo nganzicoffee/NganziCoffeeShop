@@ -5,9 +5,21 @@ import { useShopCurrency } from '@/hooks/use-shop-currency';
 export default function ShopHeader() {
     const display = useShopCurrency();
     const [open, setOpen] = useState(false);
-    const { cartCount } = usePage<{ cartCount?: number }>().props;
+    const [scrolled, setScrolled] = useState(false);
+    const { url, props } = usePage<{ cartCount?: number }>();
+    const { cartCount } = props;
+    const pathname = url.split('?')[0];
     const toggleRef = useRef<HTMLButtonElement>(null);
     const linksRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        function handleScroll() {
+            setScrolled(window.scrollY > 48);
+        }
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     useEffect(() => {
         function handleKeyDown(event: KeyboardEvent) {
@@ -43,7 +55,7 @@ export default function ShopHeader() {
     }, []);
 
     return (
-        <header className="site-header">
+        <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
             <nav className="navbar container" aria-label="Main navigation">
                 <Link
                     href="/"
@@ -56,7 +68,7 @@ export default function ShopHeader() {
                 <div className="flex items-center gap-2 sm:hidden">
                     <Link
                         href="/cart"
-                        className="relative flex items-center justify-center p-2 text-brown transition-colors hover:text-orange"
+                        className="relative flex items-center justify-center p-2 text-brown transition-[color,transform] duration-150 ease-out hover:text-orange active:scale-[0.94]"
                         aria-label={`Cart${cartCount ? ` (${cartCount} items)` : ''}`}
                     >
                         <svg
@@ -74,7 +86,10 @@ export default function ShopHeader() {
                             <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
                         {typeof cartCount === 'number' && cartCount > 0 && (
-                            <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-orange px-1 text-[10px] leading-none font-bold text-brown">
+                            <span
+                                key={cartCount}
+                                className="cart-badge-pop absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-orange px-1 text-[10px] leading-none font-bold text-brown"
+                            >
                                 {cartCount}
                             </span>
                         )}
@@ -120,16 +135,36 @@ export default function ShopHeader() {
                             </svg>
                         </button>
                     </div>
-                    <Link href="/about" onClick={() => setOpen(false)}>
+                    <Link
+                        href="/about"
+                        className={pathname === '/about' ? 'is-active' : undefined}
+                        aria-current={pathname === '/about' ? 'page' : undefined}
+                        onClick={() => setOpen(false)}
+                    >
                         About Us
                     </Link>
-                    <Link href="/coffee" onClick={() => setOpen(false)}>
+                    <Link
+                        href="/coffee"
+                        className={pathname === '/coffee' ? 'is-active' : undefined}
+                        aria-current={pathname === '/coffee' ? 'page' : undefined}
+                        onClick={() => setOpen(false)}
+                    >
                         Coffee
                     </Link>
-                    <Link href="/track-orders" onClick={() => setOpen(false)}>
+                    <Link
+                        href="/track-orders"
+                        className={pathname === '/track-orders' ? 'is-active' : undefined}
+                        aria-current={pathname === '/track-orders' ? 'page' : undefined}
+                        onClick={() => setOpen(false)}
+                    >
                         Track orders
                     </Link>
-                    <Link href="/contact" onClick={() => setOpen(false)}>
+                    <Link
+                        href="/contact"
+                        className={pathname === '/contact' ? 'is-active' : undefined}
+                        aria-current={pathname === '/contact' ? 'page' : undefined}
+                        onClick={() => setOpen(false)}
+                    >
                         Contact
                     </Link>
                     <label className="flex items-center gap-1 text-xs text-brown">
@@ -156,7 +191,7 @@ export default function ShopHeader() {
                     <Link
                         href="/cart"
                         onClick={() => setOpen(false)}
-                        className="relative hidden items-center justify-center p-2 text-brown transition-colors hover:text-orange sm:inline-flex"
+                        className="relative hidden items-center justify-center p-2 text-brown transition-[color,transform] duration-150 ease-out hover:text-orange active:scale-[0.94] sm:inline-flex"
                         aria-label={`Cart${cartCount ? ` (${cartCount} items)` : ''}`}
                         title="Shopping Cart"
                     >
@@ -175,7 +210,10 @@ export default function ShopHeader() {
                             <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
                         {typeof cartCount === 'number' && cartCount > 0 && (
-                            <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-orange px-1 text-[10px] leading-none font-bold text-brown">
+                            <span
+                                key={cartCount}
+                                className="cart-badge-pop absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-orange px-1 text-[10px] leading-none font-bold text-brown"
+                            >
                                 {cartCount}
                             </span>
                         )}

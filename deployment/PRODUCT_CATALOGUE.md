@@ -20,7 +20,7 @@
   to be supported on product/pack creation and now records inventory movements.
 - Cards keep the established four-column layout, cream image panels, descriptions,
   pack selectors and shopping controls. The Call to order link is a normal
-  `tel:+256786707449` anchor. It opens the device's configured telephone handler;
+  `tel:+256772479456` anchor. It opens the device's configured telephone handler;
   the visitor confirms the call. Desktop computers need a telephone-capable app.
 
 ## Owner-set USD display

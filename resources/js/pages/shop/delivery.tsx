@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import ShopLayout from '@/layouts/shop/ShopLayout';
 
 export default function Delivery() {
@@ -51,10 +51,10 @@ export default function Delivery() {
                     <p className="text-muted">
                         Phone:{' '}
                         <a
-                            href="tel:+256786707449"
+                            href="tel:+256772479456"
                             className="underline hover:text-orange-hover"
                         >
-                            +256 786 707449
+                            +256 772 479456
                         </a>
                         <br />
                         Email:{' '}
@@ -65,6 +65,20 @@ export default function Delivery() {
                             nganzicoffeeug@gmail.com
                         </a>
                     </p>
+
+                    <div className="mt-10 border-t border-border pt-6">
+                        <Link href="/faq" className="text-link">
+                            Have questions? Browse our FAQ
+                            <svg
+                                className="arrow-icon arrow-right"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true"
+                            >
+                                <path d="M4 12h15m-6-6 6 6-6 6" />
+                            </svg>
+                        </Link>
+                    </div>
                 </div>
             </section>
         </ShopLayout>

@@ -122,7 +122,7 @@ export default function ProductCard({ product }: Props) {
                                                 e.stopPropagation();
                                                 setSelectedVariantId(v.id);
                                             }}
-                                            className={`rounded-none border px-3 py-1.5 text-xs font-bold transition-all ${
+                                            className={`rounded-none border px-3 py-1.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
                                                 selected
                                                     ? 'border-orange bg-orange text-brown'
                                                     : outOfStock
@@ -170,9 +170,9 @@ export default function ProductCard({ product }: Props) {
 
             <div className="mt-auto px-5 pt-0 pb-5">
                 <a
-                    href="tel:+256786707449"
+                    href="tel:+256772479456"
                     className="text-link mb-3 inline-flex items-center gap-3 border-b border-orange pb-1 text-sm"
-                    aria-label={`Call +256 786 707449 to order ${product.name}`}
+                    aria-label={`Call +256 772 479456 to order ${product.name}`}
                 >
                     Call to order <span aria-hidden="true">→</span>
                 </a>
@@ -199,7 +199,7 @@ export default function ProductCard({ product }: Props) {
                     </button>
                     <Link
                         href={`/shop/${product.slug}`}
-                        className="inline-flex h-[40px] shrink-0 items-center justify-center rounded-none border border-border px-3 text-xs font-bold text-brown transition-colors hover:border-orange hover:bg-peach"
+                        className="inline-flex h-[40px] shrink-0 items-center justify-center rounded-none border border-border px-3 text-xs font-bold text-brown transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-orange hover:bg-peach active:scale-[0.97]"
                         aria-label={`View details for ${product.name}`}
                     >
                         Details

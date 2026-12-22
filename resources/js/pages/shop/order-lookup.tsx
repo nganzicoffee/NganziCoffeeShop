@@ -122,9 +122,6 @@ export default function OrderLookup() {
 
             <section className="border-b border-border bg-cream/40 pt-[140px] pb-12">
                 <div className="container max-w-5xl">
-                    <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-orange uppercase">
-                        Guest order access
-                    </p>
                     <h1 className="mb-4 text-brown">
                         Track your{' '}
                         <span className="script-accent">orders.</span>
@@ -141,14 +138,14 @@ export default function OrderLookup() {
                     {notice && (
                         <div
                             role="status"
-                            className="mb-6 border border-border bg-cream/40 px-5 py-4 text-sm text-brown"
+                            className="mb-6 border border-border bg-white px-5 py-4 text-sm text-brown shadow-[0_8px_24px_rgba(36,23,13,0.06)]"
                         >
                             {notice}
                         </div>
                     )}
 
                     {step === 'email' && (
-                        <div className="grid gap-10 rounded-none border border-border p-6 sm:grid-cols-[1fr_0.8fr] sm:p-10">
+                        <div className="grid gap-10 rounded-none border border-border bg-white p-6 shadow-[0_14px_36px_rgba(36,23,13,0.08)] sm:grid-cols-[1fr_0.8fr] sm:p-10">
                             <div>
                                 <p className="mb-2 text-xs font-semibold tracking-wider text-muted uppercase">
                                     Step 1 of 2
@@ -234,7 +231,7 @@ export default function OrderLookup() {
                     )}
 
                     {step === 'code' && (
-                        <div className="mx-auto max-w-xl rounded-none border border-border p-6 sm:p-10">
+                        <div className="mx-auto max-w-xl rounded-none border border-border bg-white p-6 shadow-[0_14px_36px_rgba(36,23,13,0.08)] sm:p-10">
                             <p className="mb-2 text-xs font-semibold tracking-wider text-muted uppercase">
                                 Step 2 of 2
                             </p>
@@ -411,7 +408,7 @@ export default function OrderLookup() {
                             </div>
 
                             {visibleOrders.length === 0 ? (
-                                <div className="border border-border px-6 py-12 text-center">
+                                <div className="border border-border bg-white px-6 py-12 text-center shadow-[0_14px_36px_rgba(36,23,13,0.08)]">
                                     <h3 className="mb-2 font-heading text-xl font-bold text-brown">
                                         {orders.length === 0
                                             ? 'No orders found for this email'
@@ -433,7 +430,7 @@ export default function OrderLookup() {
                                     {visibleOrders.map((order) => (
                                         <article
                                             key={order.reference}
-                                            className="border border-border p-5 sm:p-7"
+                                            className="border border-border bg-white p-5 shadow-[0_14px_36px_rgba(36,23,13,0.08)] sm:p-7"
                                         >
                                             <div className="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
                                                 <div>

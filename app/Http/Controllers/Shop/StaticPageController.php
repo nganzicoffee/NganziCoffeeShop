@@ -28,6 +28,11 @@ class StaticPageController extends Controller
         return Inertia::render('shop/delivery');
     }
 
+    public function faq(): Response
+    {
+        return Inertia::render('shop/faq');
+    }
+
     public function privacy(): Response
     {
         return Inertia::render('shop/privacy');

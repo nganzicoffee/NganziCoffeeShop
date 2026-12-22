@@ -3,7 +3,17 @@ import { Link } from '@inertiajs/react';
 export default function ShopFooter() {
     return (
         <footer className="site-footer" id="contact">
-            <div className="footer-grid container">
+            <div className="footer-savanna-scene" aria-hidden="true">
+                <img
+                    src="/assets/illustrations/footer-savanna-sunset.svg"
+                    alt=""
+                    className="footer-savanna-artwork"
+                    decoding="async"
+                />
+            </div>
+
+            <div className="footer-content">
+                <div className="footer-grid container">
                 <div className="footer-brand">
                     <Link href="/" className="footer-logo">
                         <img
@@ -107,9 +117,12 @@ export default function ShopFooter() {
                     <Link href="/about">About Us</Link>
                     <Link href="/coffee">Coffee</Link>
                     <Link href="/shop">Shop</Link>
-                    <a href="tel:+256786707449">+256 786 707449</a>
+                    <Link href="/delivery">Delivery</Link>
+                    <Link href="/faq">FAQ</Link>
+                    <Link href="/contact#wholesale">Wholesale &amp; Export</Link>
+                    <a href="tel:+256772479456">+256 772 479456</a>
                     <a
-                        href="https://wa.me/256786707449"
+                        href="https://wa.me/256772479456"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
@@ -137,14 +150,21 @@ export default function ShopFooter() {
                     © 2026 Nganzi Coffee. All rights reserved. Fresh from
                     Uganda.
                 </p>
-                <a
-                    href="https://wa.me/256786979981?text=Hello%20Joshtek%2C%20I%27m%20interested%20in%20working%20with%20you.%20Please%20share%20your%20services%20and%20how%20to%20get%20started."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Contact Joshtek on WhatsApp"
-                >
-                    Powered by Joshtek
-                </a>
+                <div className="footer-bottom-meta">
+                    <Link href="/policies/privacy-policy">Privacy Policy</Link>
+                    <span className="footer-bottom-sep" aria-hidden="true">
+                        ·
+                    </span>
+                    <a
+                        href="https://wa.me/256786979981?text=Hello%20Joshtek%2C%20I%27m%20interested%20in%20working%20with%20you.%20Please%20share%20your%20services%20and%20how%20to%20get%20started."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Contact Joshtek on WhatsApp"
+                    >
+                        Powered by Joshtek
+                    </a>
+                </div>
+            </div>
             </div>
         </footer>
     );

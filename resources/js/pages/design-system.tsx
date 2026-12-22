@@ -1,4 +1,9 @@
 import { Head } from '@inertiajs/react';
+import {
+    AfricanDivider,
+    AfricanMotif,
+    AfricanTrim,
+} from '@/components/shop/AfricanPattern';
 
 /**
  * Design-system reference page — development only.
@@ -21,9 +26,15 @@ export default function DesignSystem() {
 
                 {/* ── Typography ─────────────────────────────────── */}
                 <Section title="Typography">
-                    <h1>Heading 1 — DM Sans Bold</h1>
-                    <h2>Heading 2 — DM Sans Bold</h2>
-                    <h3>Heading 3 — DM Sans Bold</h3>
+                    <h1 className="font-display font-normal text-brown">
+                        Heading 1 — Coffee Spark (Display)
+                    </h1>
+                    <h2 className="font-display font-normal text-brown">
+                        Heading 2 — Coffee Spark (Display)
+                    </h2>
+                    <h3 className="font-card font-normal text-brown">
+                        Heading 3 — Porky Bold (Card Titles)
+                    </h3>
                     <p className="mt-4 text-[1.125rem] text-text">
                         Body text — Manrope 400. The quick brown fox jumps over
                         the lazy dog.
@@ -32,8 +43,59 @@ export default function DesignSystem() {
                         Muted text — used for secondary copy and captions.
                     </p>
                     <p className="script-accent mt-4 text-[2rem]">
-                        Script accent — Caveat
+                        Display accent — Milkshake Creps in brand orange
                     </p>
+                </Section>
+
+                {/* ── African patterns & motifs ──────────────────── */}
+                <Section title="African Patterns & Motifs">
+                    <div className="space-y-6">
+                        <div className="space-y-2">
+                            <p className="text-xs font-semibold tracking-wider text-muted uppercase">
+                                Kente trim ribbon
+                            </p>
+                            <AfricanTrim variant="kente" size="md" />
+                        </div>
+                        <div className="space-y-2">
+                            <p className="text-xs font-semibold tracking-wider text-muted uppercase">
+                                Polygonal trim ribbon
+                            </p>
+                            <AfricanTrim variant="polygonal" size="md" />
+                        </div>
+                        <div className="space-y-2">
+                            <p className="text-xs font-semibold tracking-wider text-muted uppercase">
+                                Editorial dividers
+                            </p>
+                            <AfricanDivider variant="dots" bg="cream" />
+                            <AfricanDivider variant="vine" bg="cream" />
+                        </div>
+                        <div className="grid grid-cols-3 gap-4 sm:grid-cols-7">
+                            {(
+                                [
+                                    'sun',
+                                    'flower',
+                                    'target',
+                                    'dots-row',
+                                    'leaf-vine',
+                                    'leaf-sprig',
+                                    'bloom',
+                                ] as const
+                            ).map((name) => (
+                                <div
+                                    key={name}
+                                    className="flex flex-col items-center justify-center gap-2 border border-border bg-paper p-3"
+                                >
+                                    <AfricanMotif
+                                        name={name}
+                                        className="h-10 w-10 object-contain"
+                                    />
+                                    <span className="text-[0.65rem] text-muted">
+                                        {name}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                 </Section>
 
                 {/* ── Colour palette ─────────────────────────────── */}

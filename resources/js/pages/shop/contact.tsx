@@ -33,10 +33,13 @@ export default function Contact() {
             <div className="contact-page-main">
                 <section className="contact-hero contact-social-layout">
                     <div className="contact-intro">
-                        <h1>
+                        <h1
+                        >
                             Contact <span className="script-accent">us.</span>
                         </h1>
-                        <p className="contact-lead">
+                        <p
+                            className="contact-lead"
+                        >
                             We’re here to help with your coffee questions,
                             tasting enquiries, and custom orders.
                         </p>
@@ -52,15 +55,15 @@ export default function Contact() {
                                 >
                                     ☎
                                 </span>
-                                <a href="tel:+256786707449">+256 786 707449</a>
+                                <a href="tel:+256772479456">+256 772 479456</a>
                             </li>
                             <li>
                                 <a
-                                    href="https://wa.me/256786707449"
+                                    href="https://wa.me/256772479456"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    WhatsApp: +256 786 707449
+                                    WhatsApp: +256 772 479456
                                 </a>
                             </li>
                             <li>
@@ -152,6 +155,87 @@ export default function Contact() {
                     </div>
                 </section>
             </div>
+
+            <section
+                className="contact-wholesale"
+                id="wholesale"
+                aria-labelledby="wholesale-heading"
+            >
+                <div className="contact-wholesale-inner container">
+                    <div className="contact-wholesale-copy">
+                        <h2 id="wholesale-heading">
+                            Wholesale, Hospitality &amp;{' '}
+                            <span className="script-accent">Export.</span>
+                        </h2>
+                        <p>
+                            Partner with Nganzi Coffee for consistent
+                            single-origin Ugandan coffee—roasted fresh in
+                            Kampala or supplied as export-grade raw Arabica and
+                            Robusta green beans sourced across Uganda and the
+                            Democratic Republic of Congo.
+                        </p>
+                        <div className="contact-wholesale-actions">
+                            <a
+                                href="https://wa.me/256772479456?text=Hello%20Nganzi%20Coffee%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20or%20export%20supply."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="button button-dark"
+                            >
+                                Trade Inquiry on WhatsApp
+                                <svg
+                                    className="arrow-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M7 17 17 7M7 7h10v10" />
+                                </svg>
+                            </a>
+                            <a
+                                href="mailto:nganzicoffeeug@gmail.com?subject=Wholesale%20%26%20Export%20Inquiry"
+                                className="text-link"
+                            >
+                                Email trade desk
+                                <svg
+                                    className="arrow-icon arrow-right"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M4 12h15m-6-6 6 6-6 6" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <dl className="contact-wholesale-pillars">
+                        <div>
+                            <dt>Cafés &amp; Hospitality</dt>
+                            <dd>
+                                Reliable small-batch Light, Medium, and Dark
+                                roast supply tailored to your menu and brew
+                                equipment.
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Corporate &amp; Event Gifting</dt>
+                            <dd>
+                                Curated Ugandan coffee gift sets and discovery
+                                packs for teams, conferences, and client
+                                appreciation.
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Raw Green Bean Export</dt>
+                            <dd>
+                                Traceable Arabica and Robusta green beans with
+                                quality assurance, aggregation, and export
+                                logistics support.
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
 
             <section
                 className="location-section"

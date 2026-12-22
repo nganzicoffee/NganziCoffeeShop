@@ -95,7 +95,7 @@ export default function Checkout() {
                         }}
                         className="grid gap-8 lg:grid-cols-[1fr_340px]"
                     >
-                        <div className="space-y-6 rounded-none border border-border bg-white p-6 sm:p-8">
+                        <div className="space-y-6 rounded-none border border-border bg-white p-6 shadow-[0_14px_36px_rgba(36,23,13,0.08)] sm:p-8">
                             <div>
                                 <h2 className="mb-4 font-heading text-xl font-bold text-brown">
                                     Contact details
@@ -348,7 +348,7 @@ export default function Checkout() {
                         </div>
 
                         <aside className="lg:sticky lg:top-[140px] lg:self-start">
-                            <div className="rounded-none border border-border bg-white p-6">
+                            <div className="rounded-none border border-border bg-white p-6 shadow-[0_14px_36px_rgba(36,23,13,0.08)]">
                                 <h2 className="mb-4 font-heading text-xl font-bold text-brown">
                                     Order summary
                                 </h2>

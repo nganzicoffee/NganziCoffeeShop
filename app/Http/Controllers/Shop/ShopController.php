@@ -12,7 +12,11 @@ class ShopController extends Controller
 {
     public function home(): Response
     {
-        $featured = Product::with(['variants' => fn ($q) => $q->where('active', true)->orderBy('price_minor'), 'images'])
+        $featured = Product::with([
+            'variants' => fn ($q) => $q->where('active', true)->orderBy('price_minor'),
+            'images',
+            'category',
+        ])
             ->published()
             ->featured()
             ->latest()

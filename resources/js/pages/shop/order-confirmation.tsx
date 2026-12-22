@@ -51,8 +51,8 @@ export default function OrderConfirmation() {
 
             <section className="section-padding bg-white">
                 <div className="container max-w-[800px]">
-                    <div className="rounded-none border border-border bg-white p-6 sm:p-10">
-                        <div className="mb-6 rounded-none border border-border bg-cream/40 p-5">
+                    <div className="rounded-none border border-border bg-white p-6 shadow-[0_14px_36px_rgba(36,23,13,0.08)] sm:p-10">
+                        <div className="mb-6 rounded-none border border-border bg-white p-5">
                             <p className="text-xs font-semibold tracking-wider text-muted uppercase">
                                 Order reference
                             </p>

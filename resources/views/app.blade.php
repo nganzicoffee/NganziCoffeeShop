@@ -7,7 +7,7 @@
         {{-- Nganzi brand fonts --}}
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Manrope:wght@400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 
         {{-- SEO Meta Defaults --}}
         <meta name="description" content="Discover Nganzi Coffee — single-origin Ugandan Arabica and Robusta coffee grown in the high-altitude volcanic soils of Western Uganda. Artisanal Light, Medium, Dark roasts and raw green beans.">

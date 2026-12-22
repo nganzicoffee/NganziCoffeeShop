@@ -94,11 +94,14 @@ export default function ShopIndex() {
                 />
                 <div className="hero-overlay" />
                 <div className="shop-page-intro container">
-                    <h1>
+                    <h1
+                    >
                         Good coffee,{' '}
                         <span className="script-accent">from Uganda.</span>
                     </h1>
-                    <div className="shop-page-actions">
+                    <div
+                        className="shop-page-actions"
+                    >
                         <a className="button button-dark" href="#catalogue">
                             Order Online Below
                             <svg
@@ -112,9 +115,9 @@ export default function ShopIndex() {
                         </a>
                         <a
                             className="button button-light"
-                            href="tel:+256786707449"
+                            href="tel:+256772479456"
                         >
-                            Call to order: +256 786 707449
+                            Call to order: +256 772 479456
                         </a>
                         <a
                             className="shop-marketplace-logo"
@@ -175,7 +178,7 @@ export default function ShopIndex() {
                         >
                             <Link
                                 href="/shop"
-                                className={`rounded-none border px-4 py-2 text-sm font-semibold transition-all ${
+                                className={`rounded-none border px-4 py-2 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
                                     !activeCategory
                                         ? 'border-orange bg-orange text-brown'
                                         : 'border-border bg-white text-brown hover:border-orange hover:bg-cream'
@@ -191,7 +194,7 @@ export default function ShopIndex() {
                                     <Link
                                         key={cat.id}
                                         href={`/shop?category=${cat.slug}`}
-                                        className={`rounded-none border px-4 py-2 text-sm font-semibold transition-all ${
+                                        className={`rounded-none border px-4 py-2 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
                                             activeCategory === cat.slug
                                                 ? 'border-orange bg-orange text-brown'
                                                 : 'border-border bg-white text-brown hover:border-orange hover:bg-cream'
@@ -275,6 +278,51 @@ export default function ShopIndex() {
                             </Link>
                         </div>
                     )}
+
+                    {/* Discovery Trio & Wholesale Callout */}
+                    <div className="shop-trio-strip">
+                        <div>
+                            <h3>
+                                Taste of Uganda Discovery Set &amp; Wholesale
+                                Orders
+                            </h3>
+                            <p>
+                                Explore our Light, Medium, and Dark roast trio,
+                                or reach out for corporate gifting, café supply,
+                                and raw green bean exports.
+                            </p>
+                        </div>
+                        <div className="shop-trio-strip-actions">
+                            <Link
+                                href="/#gifting"
+                                className="button button-dark !min-h-[44px] rounded-none !px-5 !py-2.5 !text-sm"
+                            >
+                                Build a Trio
+                                <svg
+                                    className="arrow-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M7 17 17 7M7 7h10v10" />
+                                </svg>
+                            </Link>
+                            <Link
+                                href="/contact#wholesale"
+                                className="text-link"
+                            >
+                                Wholesale &amp; Export
+                                <svg
+                                    className="arrow-icon arrow-right"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M4 12h15m-6-6 6 6-6 6" />
+                                </svg>
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -331,8 +379,8 @@ export default function ShopIndex() {
                                     <path d="M7 17 17 7M7 7h10v10" />
                                 </svg>
                             </a>
-                            <a className="text-link" href="tel:+256786707449">
-                                Call +256 786 707449
+                            <a className="text-link" href="tel:+256772479456">
+                                Call +256 772 479456
                             </a>
                         </div>
                     </article>
@@ -396,7 +444,7 @@ export default function ShopIndex() {
                 <div className="fixed right-6 bottom-6 z-40">
                     <Link
                         href="/cart"
-                        className="button button-dark flex items-center gap-3 rounded-none border border-brown/20 shadow-2xl transition-transform hover:scale-105"
+                        className="button button-dark flex items-center gap-3 rounded-none border border-brown/20 shadow-2xl"
                     >
                         <span>Cart</span>
                         <span className="flex h-6 min-w-[24px] items-center justify-center rounded-none bg-white px-1.5 text-xs font-bold text-brown">

@@ -73,6 +73,78 @@ class CartController extends Controller
     }
 
     /**
+     * Add multiple variants (e.g. a discovery trio) to the cart in one request.
+     */
+    public function addBatch(Request $request): RedirectResponse
+    {
+        $items = $request->input('items');
+        if (! is_array($items) || count($items) < 1 || count($items) > 10) {
+            abort(422, 'Please provide between 1 and 10 items to add.');
+        }
+
+        $validatedItems = [];
+        foreach ($items as $item) {
+            if (! is_array($item)) {
+                abort(422, 'Each item must be an object with variant_id and quantity.');
+            }
+
+            $variantId = $item['variant_id'] ?? null;
+            if (! is_numeric($variantId) || ! ProductVariant::whereKey((int) $variantId)->exists()) {
+                abort(422, 'One or more selected variant ids are invalid.');
+            }
+
+            $quantity = $this->validateQuantity($item['quantity'] ?? 1, minimum: 1);
+            $validatedItems[] = [
+                'variant_id' => (int) $variantId,
+                'quantity' => $quantity,
+            ];
+        }
+
+        $cart = $this->cartService->resolveCart($request);
+
+        $addedCount = 0;
+        $warnings = [];
+        $errors = [];
+
+        foreach ($validatedItems as $entry) {
+            try {
+                $result = $this->cartService->addItem(
+                    $cart,
+                    $entry['variant_id'],
+                    $entry['quantity'],
+                );
+                $addedCount++;
+                if (! empty($result['warnings'])) {
+                    $warnings = array_merge($warnings, $result['warnings']);
+                }
+            } catch (\DomainException $e) {
+                $errors[] = $e->getMessage();
+            }
+        }
+
+        if ($addedCount === 0) {
+            return back()->with('toast', [
+                'type' => 'error',
+                'message' => $errors[0] ?? 'Selected items are currently unavailable.',
+            ]);
+        }
+
+        $label = $addedCount === 1 ? '1 item' : "{$addedCount} items";
+        $message = "Added {$label} to cart.";
+        if (! empty($warnings)) {
+            $message .= ' '.implode(' ', array_unique($warnings));
+        }
+        if (! empty($errors)) {
+            $message .= ' '.count($errors).' unavailable item skipped.';
+        }
+
+        return back()->with('toast', [
+            'type' => empty($warnings) && empty($errors) ? 'success' : 'warning',
+            'message' => $message,
+        ]);
+    }
+
+    /**
      * Update the quantity of a cart item.
      */
     public function update(Request $request, CartItem $cartItem): RedirectResponse
