@@ -7,6 +7,12 @@ Disallow: /orders/
 Disallow: /dashboard
 Disallow: /settings
 Disallow: /webhooks/
+Disallow: /staff-invitations/
+Disallow: /track-orders
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
 
 # Sitemaps
 Sitemap: https://nganzicoffee.com/sitemap.xml

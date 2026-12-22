@@ -9,30 +9,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 
-        {{-- SEO Meta Defaults --}}
-        <meta name="description" content="Discover Nganzi Coffee — single-origin Ugandan Arabica and Robusta coffee grown in the high-altitude volcanic soils of Western Uganda. Artisanal Light, Medium, Dark roasts and raw green beans.">
-        <meta name="keywords" content="ugandan coffee, single origin coffee, african coffee, specialty coffee uganda, arabica coffee beans, robusta coffee, raw green coffee beans, kampala coffee roasters, buy coffee online uganda, nganzi coffee, komurubuga farm">
-        <meta name="author" content="Nganzi Quality Investments Ltd">
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
         <meta name="theme-color" content="#FFF8EE">
-        <link rel="canonical" href="{{ url()->current() }}">
-
-        {{-- Open Graph / Social Sharing --}}
-        <meta property="og:site_name" content="Nganzi Coffee">
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="Nganzi Coffee — Single-Origin Ugandan Coffee & Artisanal Roasts">
-        <meta property="og:description" content="Discover bold, aromatic single-origin coffee from Uganda's volcanic highlands. Hand-picked at Komurubuga Farm and roasted fresh in Kampala.">
-        <meta property="og:image" content="{{ asset('assets/images/coffee-bag.webp') }}">
-        <meta property="og:url" content="{{ url()->current() }}">
-        <meta property="og:locale" content="en_US">
-
-        {{-- Twitter Card --}}
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:site" content="@nganzicoffee">
-        <meta name="twitter:creator" content="@nganzicoffee">
-        <meta name="twitter:title" content="Nganzi Coffee — From Africa, With Aroma">
-        <meta name="twitter:description" content="Discover bold, aromatic single-origin coffee from Uganda's volcanic highlands. Hand-picked at Komurubuga Farm and roasted fresh in Kampala.">
-        <meta name="twitter:image" content="{{ asset('assets/images/coffee-bag.webp') }}">
 
         {{-- Geo Location Tags --}}
         <meta name="geo.region" content="UG">
@@ -43,21 +20,21 @@
         {{-- Organization & WebSite JSON-LD Schema --}}
         <script type="application/ld+json">
         {!! json_encode([
-            '@context' => 'https://schema.org',
-            '@graph' => [
+            '@@context' => 'https://schema.org',
+            '@@graph' => [
                 [
-                    '@type' => 'Organization',
-                    '@id' => url('/#organization'),
+                    '@@type' => 'Organization',
+                    '@@id' => url('/#organization'),
                     'name' => 'Nganzi Coffee',
                     'legalName' => 'Nganzi Quality Investments Ltd',
                     'url' => url('/'),
                     'logo' => [
-                        '@type' => 'ImageObject',
+                        '@@type' => 'ImageObject',
                         'url' => asset('assets/images/logo.svg'),
                     ],
                     'foundingDate' => '2020-12',
                     'address' => [
-                        '@type' => 'PostalAddress',
+                        '@@type' => 'PostalAddress',
                         'addressLocality' => 'Kampala',
                         'addressCountry' => 'UG',
                     ],
@@ -70,17 +47,17 @@
                     ],
                 ],
                 [
-                    '@type' => 'WebSite',
-                    '@id' => url('/#website'),
+                    '@@type' => 'WebSite',
+                    '@@id' => url('/#website'),
                     'url' => url('/'),
                     'name' => 'Nganzi Coffee',
                     'publisher' => [
-                        '@id' => url('/#organization'),
+                        '@@id' => url('/#organization'),
                     ],
                     'potentialAction' => [
-                        '@type' => 'SearchAction',
+                        '@@type' => 'SearchAction',
                         'target' => [
-                            '@type' => 'EntryPoint',
+                            '@@type' => 'EntryPoint',
                             'urlTemplate' => url('/shop').'?search={search_term_string}',
                         ],
                         'query-input' => 'required name=search_term_string',
@@ -89,6 +66,32 @@
             ],
         ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
         </script>
+
+        @php
+            $ssrResponse = app(\Inertia\Ssr\SsrState::class)->dispatch();
+            $seoProps = data_get($page, 'props.seo', []);
+            $privateRoute = request()->routeIs(
+                'admin.*',
+                'cart.*',
+                'checkout.*',
+                'dashboard',
+                'orders.*',
+                'profile.*',
+                'settings.*',
+                'staff-invitations.*',
+                'user-password.*',
+                'verification.*',
+            );
+            $seoData = new \RalphJSmit\Laravel\SEO\Support\SEOData(
+                title: $seoProps['title'] ?? (request()->routeIs('home') ? config('seo.title.homepage_title') : null),
+                description: $seoProps['description'] ?? null,
+                image: $seoProps['image'] ?? null,
+                url: $seoProps['url'] ?? null,
+                canonical_url: $seoProps['canonical_url'] ?? null,
+                type: $seoProps['type'] ?? 'website',
+                robots: $privateRoute ? 'noindex, nofollow' : ($seoProps['robots'] ?? null),
+            );
+        @endphp
 
         {{-- Favicon --}}
         <link rel="icon" href="/images/brand/favicon-large.png" type="image/png">
@@ -112,8 +115,11 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Nganzi Coffee') }}</title>
+            {!! seo($seoData) !!}
         </x-inertia::head>
+        @if ($ssrResponse)
+            {!! \RalphJSmit\Laravel\SEO\Tags\RobotsTag::initialize($seoData)->render() !!}
+        @endif
 
         @if (config('shop.analytics.script_src') && config('shop.analytics.site_id') && ! request()->is('admin', 'admin/*', 'settings', 'settings/*'))
             <script

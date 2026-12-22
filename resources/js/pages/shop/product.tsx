@@ -30,6 +30,11 @@ export default function ProductShow() {
     const mainImage = product.images?.[0];
     const [activeImage, setActiveImage] = useState(mainImage);
     const profile = getCoffeeProfile(product);
+    const seoTitle = product.seo_title || `${product.name} — Nganzi Coffee`;
+    const seoDescription =
+        product.seo_description ||
+        product.description?.slice(0, 160) ||
+        'Single-origin Ugandan coffee by Nganzi Coffee.';
 
     const productJsonLd = {
         '@context': 'https://schema.org',
@@ -65,29 +70,12 @@ export default function ProductShow() {
     return (
         <ShopLayout>
             <Head>
-                <title>
-                    {product.seo_title ?? product.name} — Nganzi Coffee
-                </title>
-                {product.seo_description && (
-                    <meta
-                        name="description"
-                        content={product.seo_description}
-                    />
-                )}
+                <title>{seoTitle}</title>
+                <meta name="description" content={seoDescription} />
                 <link rel="canonical" href={`/shop/${product.slug}`} />
                 <meta property="og:type" content="product" />
-                <meta
-                    property="og:title"
-                    content={`${product.seo_title ?? product.name} — Nganzi Coffee`}
-                />
-                <meta
-                    property="og:description"
-                    content={
-                        product.seo_description ||
-                        product.description?.slice(0, 160) ||
-                        'Single-origin Ugandan coffee.'
-                    }
-                />
+                <meta property="og:title" content={seoTitle} />
+                <meta property="og:description" content={seoDescription} />
                 {mainImage && (
                     <meta
                         property="og:image"
