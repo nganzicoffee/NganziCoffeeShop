@@ -171,8 +171,7 @@ export default function Welcome() {
 
     const products = rawProducts.filter(
         (p) =>
-            p.slug !== 'raw-coffee-beans' &&
-            p.category?.slug !== 'raw-beans',
+            p.slug !== 'raw-coffee-beans' && p.category?.slug !== 'raw-beans',
     );
 
     const filteredProducts =
