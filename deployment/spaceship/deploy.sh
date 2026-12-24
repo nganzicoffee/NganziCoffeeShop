@@ -89,6 +89,26 @@ rsync -a --exclude '/.env' --exclude '/storage/' --exclude '/public/' --exclude 
 rm -f "$app/bootstrap/cache/packages.php" "$app/bootstrap/cache/services.php" "$app/bootstrap/cache/config.php"
 nganzi_php artisan package:discover
 nganzi_php artisan migrate --force
+# Temporary one-time update: set SHOP_CURRENCY=EUR (remove after deploy)
+nganzi_php -r '
+    $path = $argv[1];
+    $content = file_get_contents($path);
+    if ($content === false) { fwrite(STDERR, "Failed to read .env\n"); exit(1); }
+    if (preg_match("/^SHOP_CURRENCY=.*/m", $content)) {
+        $updated = preg_replace("/^SHOP_CURRENCY=.*/m", "SHOP_CURRENCY=EUR", $content, 1);
+    } else {
+        $updated = rtrim($content, "\r\n") . "\nSHOP_CURRENCY=EUR\n";
+    }
+    if ($updated === null || file_put_contents($path . ".tmp", $updated) === false) {
+        fwrite(STDERR, "Failed to write .env\n");
+        exit(1);
+    }
+    chmod($path . ".tmp", 0600);
+    if (! rename($path . ".tmp", $path)) {
+        fwrite(STDERR, "Failed to replace .env\n");
+        exit(1);
+    }
+' "$app/.env"
 nganzi_php artisan config:clear
 nganzi_php artisan route:clear
 nganzi_php artisan view:clear
