@@ -129,7 +129,7 @@ export default function Checkout() {
                                         className="block space-y-1.5 text-sm font-medium text-brown"
                                         htmlFor="phone"
                                     >
-                                        Phone number / WhatsApp *
+                                        Phone number *
                                         <Input
                                             id="phone"
                                             type="tel"
@@ -406,13 +406,12 @@ export default function Checkout() {
                                         quote.total_minor,
                                         currency,
                                     )}
-                                    . USD displays are estimates; this order is
-                                    recorded and payable in {currency}.
+                                    . All orders are recorded in {currency}.
                                 </p>
                                 <p className="mt-4 text-xs leading-relaxed text-muted">
                                     Prices and stock are verified at order
-                                    placement. Payment will be coordinated
-                                    directly upon order confirmation.
+                                    placement. We will follow up by email with
+                                    payment and shipping confirmation.
                                 </p>
                                 <button
                                     type="submit"

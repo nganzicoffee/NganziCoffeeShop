@@ -109,11 +109,11 @@ const CRAFT_PILLARS: { title: string; copy: string; motif: MotifName }[] = [
     },
 ];
 
-const WHATSAPP_ORDER_URL =
-    'https://wa.me/256772479456?text=Hello%20Nganzi%20Coffee%2C%20I%20would%20like%20to%20place%20an%20order.';
+const EMAIL_ORDER_URL =
+    'mailto:nganzicoffeeug@gmail.com?subject=Nganzi%20Coffee%20Order%20Inquiry&body=Hello%20Nganzi%20Coffee%2C%0A%0AI%20would%20like%20to%20place%20an%20order.';
 
-const WHATSAPP_CORPORATE_URL =
-    'https://wa.me/256772479456?text=Hello%20Nganzi%20Coffee%2C%20I%20would%20like%20to%20inquire%20about%20corporate%20gifting%20or%20wholesale%20orders.';
+const EMAIL_CORPORATE_URL =
+    'mailto:nganzicoffeeug@gmail.com?subject=Corporate%20Gifting%20%26%20Wholesale%20Inquiry&body=Hello%20Nganzi%20Coffee%2C%0A%0AI%20would%20like%20to%20inquire%20about%20corporate%20gifting%20or%20wholesale%20orders.';
 
 const TRIO_SLUGS = ['light-roast', 'medium-roast', 'dark-roast'] as const;
 const TRIO_SIZES = ['100g', '250g'] as const;
@@ -141,10 +141,10 @@ function getFilterSlug(product: Product): string {
 export default function Welcome() {
     const { featuredProducts } = usePage<{ featuredProducts?: Product[] }>()
         .props;
-    const { formatPrice, currency: displayCurrency } = useShopCurrency();
+    const { formatPrice } = useShopCurrency();
     const { shop } = usePage<{ props: ShopSharedProps }>()
         .props as unknown as ShopSharedProps;
-    const currency = shop?.currency ?? 'UGX';
+    const currency = shop?.currency ?? 'EUR';
 
     const [activeFilter, setActiveFilter] = useState<string>('all');
     const [trioSize, setTrioSize] = useState<TrioSize>('250g');
@@ -203,7 +203,7 @@ export default function Welcome() {
     const trioTotalMinor = trioReady
         ? trioVariants.reduce((sum, v) => sum + v.price_minor, 0)
         : null;
-    const trioWhatsAppUrl = `https://wa.me/256772479456?text=${encodeURIComponent(`Hello Nganzi Coffee, I would like to order the Taste of Uganda Discovery Trio (3 x ${trioSize}: Light, Medium & Dark Roast).`)}`;
+    const trioEmailUrl = `mailto:nganzicoffeeug@gmail.com?subject=${encodeURIComponent(`Order Inquiry: Taste of Uganda Discovery Trio (3 x ${trioSize})`)}&body=${encodeURIComponent(`Hello Nganzi Coffee,\n\nI would like to order the Taste of Uganda Discovery Trio (3 x ${trioSize}: Light, Medium & Dark Roast).`)}`;
 
     const handleAddTrio = () => {
         if (!trioReady || trioState === 'adding') return;
@@ -330,12 +330,10 @@ export default function Welcome() {
                             </svg>
                         </Link>
                         <a
-                            href={WHATSAPP_ORDER_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={EMAIL_ORDER_URL}
                             className="button button-glass"
                         >
-                            Order on WhatsApp
+                            Order via Email
                             <svg
                                 className="arrow-icon"
                                 viewBox="0 0 24 24"
@@ -681,7 +679,7 @@ export default function Welcome() {
                                 </h2>
                                 <p className="home-coffees-subtitle">
                                     Pick a pack size, add straight to cart, or
-                                    order directly via WhatsApp.
+                                    order directly via email.
                                 </p>
                             </div>
 
@@ -823,13 +821,6 @@ export default function Welcome() {
                                             </span>
                                         )}
                                     </div>
-                                    {displayCurrency === 'USD' &&
-                                        trioTotalMinor !== null && (
-                                            <p className="home-roast-usd-note mb-3">
-                                                Est. USD · checkout in UGX
-                                            </p>
-                                        )}
-
                                     <div className="home-trio-actions">
                                         {trioReady ? (
                                             <button
@@ -860,12 +851,10 @@ export default function Welcome() {
                                             </button>
                                         ) : (
                                             <a
-                                                href={trioWhatsAppUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
+                                                href={trioEmailUrl}
                                                 className="button button-dark"
                                             >
-                                                Order Trio on WhatsApp
+                                                Order Trio via Email
                                                 <svg
                                                     className="arrow-icon"
                                                     viewBox="0 0 24 24"
@@ -924,12 +913,10 @@ export default function Welcome() {
                                     </ul>
                                     <div className="home-pathway-actions">
                                         <a
-                                            href={WHATSAPP_CORPORATE_URL}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                            href={EMAIL_CORPORATE_URL}
                                             className="button button-amber"
                                         >
-                                            Inquire on WhatsApp
+                                            Inquire via Email
                                             <svg
                                                 className="arrow-icon"
                                                 viewBox="0 0 24 24"
@@ -1227,9 +1214,9 @@ export default function Welcome() {
                                 }
                             >
                                 Order online in seconds with no account
-                                required, or message our team directly on
-                                WhatsApp for quick delivery and wholesale green
-                                bean inquiries.
+                                required, or email our team directly for
+                                international shipping and wholesale green bean
+                                inquiries.
                             </p>
 
                             <div
@@ -1281,8 +1268,8 @@ export default function Welcome() {
                                 <h3>Shop Online — No Account Needed</h3>
                                 <p>
                                     Pick your roast and pack size (100g–1kg),
-                                    pay in UGX, and enjoy doorstep delivery
-                                    across Kampala and Uganda.
+                                    order in EUR, and receive international
+                                    shipping confirmation by email.
                                 </p>
                                 <div className="home-pathway-actions">
                                     <Link
@@ -1326,20 +1313,19 @@ export default function Welcome() {
                                     } as React.CSSProperties
                                 }
                             >
-                                <h3>Order via WhatsApp</h3>
+                                <h3>Order via Email</h3>
                                 <p>
-                                    Get quick roast recommendations, same-day
-                                    chat ordering, corporate gift packs, or bulk
-                                    green Arabica &amp; Robusta quotes.
+                                    Get quick roast recommendations, direct
+                                    international order coordination, corporate
+                                    gift packs, or bulk green Arabica &amp;
+                                    Robusta quotes.
                                 </p>
                                 <div className="home-pathway-actions">
                                     <a
-                                        href={WHATSAPP_ORDER_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        href={EMAIL_ORDER_URL}
                                         className="button button-amber"
                                     >
-                                        Chat on WhatsApp
+                                        Email Our Team
                                         <svg
                                             className="arrow-icon"
                                             viewBox="0 0 24 24"
@@ -1350,10 +1336,10 @@ export default function Welcome() {
                                         </svg>
                                     </a>
                                     <a
-                                        href="tel:+256772479456"
+                                        href="mailto:nganzicoffeeug@gmail.com"
                                         className="text-link"
                                     >
-                                        +256 772 479456
+                                        nganzicoffeeug@gmail.com
                                     </a>
                                 </div>
                             </article>

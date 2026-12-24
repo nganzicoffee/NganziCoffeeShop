@@ -25,7 +25,7 @@ export default function ProductsIndex({
     categories,
     filters,
     lowStockThreshold,
-    currency = 'UGX',
+    currency = 'EUR',
 }: Props) {
     const [search, setSearch] = useState(filters.search ?? '');
 

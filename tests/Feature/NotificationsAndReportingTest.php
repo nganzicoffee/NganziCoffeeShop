@@ -4,6 +4,7 @@ use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\ProductStatus;
 use App\Jobs\SendOrderNotification;
+use App\Mail\AdminNewOrderMail;
 use App\Mail\OrderUpdateMail;
 use App\Models\Cart;
 use App\Models\CartItem;
@@ -441,4 +442,33 @@ test('privacy-conscious analytics script loads on storefront when configured and
     $this->actingAs($staff)->get('/admin')
         ->assertOk()
         ->assertDontSee('https://plausible.io/js/script.js', false);
+});
+
+test('new order sends email alert to configured admin roles and is idempotent', function () {
+    Mail::fake();
+
+    $owner = User::factory()->owner()->create(['email' => 'owner@nganzi.test']);
+    $orderManager = User::factory()->orderManager()->create(['email' => 'orders@nganzi.test']);
+    $inventoryManager = User::factory()->inventoryManager()->create(['email' => 'inventory@nganzi.test']);
+    $reporting = User::factory()->reporting()->create(['email' => 'reporting@nganzi.test']);
+    $customer = User::factory()->create(['email' => 'regular@nganzi.test', 'role' => null]);
+
+    $order = createOrderWithItem([
+        'currency' => 'EUR',
+        'subtotal_minor' => 1900,
+        'delivery_fee_minor' => 500,
+        'total_minor' => 2400,
+    ]);
+
+    $service = app(OrderNotificationService::class);
+    $service->sendOrderReceived($order);
+    // Calling again is a no-op
+    $service->sendOrderReceived($order);
+
+    Mail::assertSent(AdminNewOrderMail::class, 2);
+    Mail::assertSent(AdminNewOrderMail::class, fn (AdminNewOrderMail $mail) => $mail->hasTo($owner->email));
+    Mail::assertSent(AdminNewOrderMail::class, fn (AdminNewOrderMail $mail) => $mail->hasTo($orderManager->email));
+    Mail::assertNotSent(AdminNewOrderMail::class, fn (AdminNewOrderMail $mail) => $mail->hasTo($inventoryManager->email));
+    Mail::assertNotSent(AdminNewOrderMail::class, fn (AdminNewOrderMail $mail) => $mail->hasTo($reporting->email));
+    Mail::assertNotSent(AdminNewOrderMail::class, fn (AdminNewOrderMail $mail) => $mail->hasTo($customer->email));
 });

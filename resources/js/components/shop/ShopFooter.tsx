@@ -122,17 +122,10 @@ export default function ShopFooter() {
                         <Link href="/contact#wholesale">
                             Wholesale &amp; Export
                         </Link>
-                        <a href="tel:+256772479456">+256 772 479456</a>
-                        <a
-                            href="https://wa.me/256772479456"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            WhatsApp orders
-                        </a>
                         <a href="mailto:nganzicoffeeug@gmail.com">
                             nganzicoffeeug@gmail.com
                         </a>
+                        <a href="tel:+256772479456">+256 772 479456</a>
                         <Link href="/contact">
                             Contact Us
                             <svg

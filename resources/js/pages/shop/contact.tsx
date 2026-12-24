@@ -50,17 +50,10 @@ export default function Contact() {
                                     className="contact-icon"
                                     aria-hidden="true"
                                 >
-                                    ☎
+                                    ✉
                                 </span>
-                                <a href="tel:+256772479456">+256 772 479456</a>
-                            </li>
-                            <li>
-                                <a
-                                    href="https://wa.me/256772479456"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    WhatsApp: +256 772 479456
+                                <a href="mailto:nganzicoffeeug@gmail.com">
+                                    nganzicoffeeug@gmail.com
                                 </a>
                             </li>
                             <li>
@@ -68,11 +61,9 @@ export default function Contact() {
                                     className="contact-icon"
                                     aria-hidden="true"
                                 >
-                                    ✉
+                                    ☎
                                 </span>
-                                <a href="mailto:nganzicoffeeug@gmail.com">
-                                    nganzicoffeeug@gmail.com
-                                </a>
+                                <a href="tel:+256772479456">+256 772 479456</a>
                             </li>
                         </ul>
 
@@ -173,12 +164,10 @@ export default function Contact() {
                         </p>
                         <div className="contact-wholesale-actions">
                             <a
-                                href="https://wa.me/256772479456?text=Hello%20Nganzi%20Coffee%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20or%20export%20supply."
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                href="mailto:nganzicoffeeug@gmail.com?subject=Wholesale%20%26%20Export%20Inquiry&body=Hello%20Nganzi%20Coffee%2C%0A%0AI%20would%20like%20to%20inquire%20about%20wholesale%20or%20export%20supply."
                                 className="button button-dark"
                             >
-                                Trade Inquiry on WhatsApp
+                                Email Trade Desk
                                 <svg
                                     className="arrow-icon"
                                     viewBox="0 0 24 24"
@@ -188,11 +177,8 @@ export default function Contact() {
                                     <path d="M7 17 17 7M7 7h10v10" />
                                 </svg>
                             </a>
-                            <a
-                                href="mailto:nganzicoffeeug@gmail.com?subject=Wholesale%20%26%20Export%20Inquiry"
-                                className="text-link"
-                            >
-                                Email trade desk
+                            <a href="tel:+256772479456" className="text-link">
+                                Call +256 772 479456
                                 <svg
                                     className="arrow-icon arrow-right"
                                     viewBox="0 0 24 24"

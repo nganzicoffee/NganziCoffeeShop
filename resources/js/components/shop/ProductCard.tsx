@@ -8,10 +8,10 @@ type Props = {
 };
 
 export default function ProductCard({ product }: Props) {
-    const { formatPrice, currency: displayCurrency } = useShopCurrency();
+    const { formatPrice } = useShopCurrency();
     const { shop } = usePage<{ props: ShopSharedProps }>()
         .props as unknown as ShopSharedProps;
-    const currency = shop?.currency ?? 'UGX';
+    const currency = shop?.currency ?? 'EUR';
 
     const activeVariants = product.variants.filter((v) => v.active);
     const inStock = activeVariants.some((v) => v.stock > 0);
@@ -157,11 +157,6 @@ export default function ProductCard({ product }: Props) {
                                 {currentVariant.stock > 0
                                     ? `${currentVariant.stock} packs in stock`
                                     : 'Out of stock'}
-                            </p>
-                        )}
-                        {displayCurrency === 'USD' && (
-                            <p className="mt-1 text-xs text-muted">
-                                Estimated USD price · checkout in UGX
                             </p>
                         )}
                     </div>

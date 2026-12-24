@@ -20,18 +20,17 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'guest-checkout',
                 question: 'Do I need an account to place an order?',
-                answer: 'No account is required. You can add coffee packs to your cart, enter your contact and delivery details at checkout, and receive an order reference straight away. You can also place quick orders via WhatsApp or phone.',
+                answer: 'No account is required. You can add coffee packs to your cart, enter your contact and delivery details at checkout, and receive an order reference by email straight away.',
             },
             {
-                id: 'currency-ugx-usd',
-                question:
-                    'Can I view prices in USD? What currency am I charged in?',
-                answer: 'When an exchange rate is enabled in our store settings, you can switch between UGX and USD in the navigation menu to preview estimated USD prices. All orders and checkout totals are processed in Ugandan Shillings (UGX).',
+                id: 'currency-eur',
+                question: 'What currency are prices listed in?',
+                answer: 'All coffee prices and orders are listed and recorded in Euros (EUR) for straightforward international ordering.',
             },
             {
-                id: 'whatsapp-orders',
-                question: 'Can I order directly on WhatsApp or by phone?',
-                answer: 'Yes. Message us on WhatsApp or call +256 772 479456 for same-day chat ordering, roast recommendations, custom gift packs, or bulk quotes.',
+                id: 'email-orders',
+                question: 'Can I place an order or ask questions by email?',
+                answer: 'Yes. Email us at nganzicoffeeug@gmail.com for direct international orders, roast recommendations, custom gift packs, or bulk quotes.',
             },
         ],
     },
@@ -41,7 +40,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'local-delivery',
                 question: 'Where do you deliver in Uganda?',
-                answer: 'We coordinate deliveries across Kampala and other towns in Uganda. Share your delivery location at checkout or on WhatsApp and our team will confirm timelines and fees before dispatch.',
+                answer: 'We coordinate deliveries across Kampala and other towns in Uganda. Share your delivery location at checkout or by email and our team will confirm timelines and fees before dispatch.',
             },
             {
                 id: 'international-shipping',
@@ -71,7 +70,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'grind-options',
                 question: 'Can I request whole bean or ground coffee?',
-                answer: 'Yes. Leave your preferred grind (whole bean, espresso, pour-over, or French press) in the checkout notes or send us a quick WhatsApp message with your order reference.',
+                answer: 'Yes. Leave your preferred grind (whole bean, espresso, pour-over, or French press) in the checkout notes or email nganzicoffeeug@gmail.com with your order reference.',
             },
         ],
     },
@@ -81,7 +80,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'corporate-gifting',
                 question: 'Do you offer corporate gift packs or event favours?',
-                answer: 'We prepare curated Ugandan coffee gift packs and discovery trios for teams, hospitality partners, and special events. Reach out on WhatsApp or email nganzicoffeeug@gmail.com to plan quantities and timelines.',
+                answer: 'We prepare curated Ugandan coffee gift packs and discovery trios for teams, hospitality partners, and special events. Email nganzicoffeeug@gmail.com to plan quantities and timelines.',
             },
             {
                 id: 'wholesale-export',
@@ -112,7 +111,7 @@ export default function Faq() {
                 <title>Frequently Asked Questions | Nganzi Coffee</title>
                 <meta
                     name="description"
-                    content="Answers to common questions about ordering Nganzi Coffee online, UGX/USD pricing, Kampala and international delivery, roast profiles, grind requests, gifting, and wholesale exports."
+                    content="Answers to common questions about ordering Nganzi Coffee online, EUR pricing, international and Uganda delivery, roast profiles, grind requests, gifting, and wholesale exports."
                 />
                 <link rel="canonical" href="/faq" />
             </Head>

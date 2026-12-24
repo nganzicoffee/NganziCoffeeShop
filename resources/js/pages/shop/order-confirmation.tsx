@@ -119,8 +119,7 @@ export default function OrderConfirmation() {
                         </div>
                         <p className="mt-4 text-sm text-muted">
                             Recorded order total:{' '}
-                            {formatBasePrice(order.total, order.currency)}. USD
-                            displays are estimates.
+                            {formatBasePrice(order.total, order.currency)}.
                         </p>
                         <Link
                             href="/shop"

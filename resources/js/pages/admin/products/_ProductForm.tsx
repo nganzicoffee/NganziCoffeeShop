@@ -257,7 +257,7 @@ export default function ProductForm({
                                             {field === 'label'
                                                 ? 'Pack size'
                                                 : field === 'price_minor'
-                                                  ? 'Price per pack (UGX)'
+                                                  ? 'Price per pack (EUR cents)'
                                                   : 'Packs in stock'}
                                             <input
                                                 className="nganzi-input h-9 w-full text-xs font-normal"

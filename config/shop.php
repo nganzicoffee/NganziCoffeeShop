@@ -13,8 +13,8 @@ return [
     |
     */
 
-    // Currency code shown to customers. UNCONFIRMED — awaiting business input.
-    'currency' => env('SHOP_CURRENCY', 'UGX'),
+    // Currency code shown to customers (default EUR).
+    'currency' => env('SHOP_CURRENCY', 'EUR'),
 
     // Units below which a variant is flagged as low stock in the admin.
     'low_stock_threshold' => (int) env('SHOP_LOW_STOCK_THRESHOLD', 5),
@@ -63,6 +63,8 @@ return [
         'sms_enabled' => (bool) env('NOTIFY_SMS_ENABLED', false),
         'sms_driver' => env('NOTIFY_SMS_DRIVER', 'log'),
         'queue' => env('NOTIFY_QUEUE', 'default'),
+        // Staff roles that receive new-order email notifications.
+        'admin_roles' => ['owner', 'order_manager'],
     ],
 
     /*

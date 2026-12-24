@@ -4,10 +4,12 @@ namespace App\Services\Notifications;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Enums\StaffRole;
 use App\Jobs\SendOrderNotification;
 use App\Models\Order;
 use App\Models\OrderNotification;
 use App\Models\Payment;
+use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 
 class OrderNotificationService
@@ -28,6 +30,8 @@ class OrderNotificationService
                 'currency' => $order->currency,
             ],
         );
+
+        $this->notifyAdminsOfNewOrder($order);
     }
 
     /**
@@ -137,5 +141,67 @@ class OrderNotificationService
         }
 
         return $channels;
+    }
+
+    /**
+     * Queue a new-order alert email for every staff user in the configured admin roles.
+     * Idempotent per (order, admin_user).
+     */
+    private function notifyAdminsOfNewOrder(Order $order): void
+    {
+        if (! config('shop.notifications.mail_enabled', true)) {
+            return;
+        }
+
+        /** @var list<string> $roles */
+        $roles = config('shop.notifications.admin_roles', [
+            StaffRole::Owner->value,
+            StaffRole::OrderManager->value,
+        ]);
+
+        if ($roles === []) {
+            return;
+        }
+
+        $admins = User::query()
+            ->whereIn('role', $roles)
+            ->whereNotNull('email')
+            ->where('email', '!=', '')
+            ->get();
+
+        foreach ($admins as $admin) {
+            $dedupeKey = "order:{$order->id}:admin_received:mail:{$admin->id}";
+
+            $existing = OrderNotification::query()
+                ->where('dedupe_key', $dedupeKey)
+                ->first();
+
+            if ($existing) {
+                continue;
+            }
+
+            try {
+                $record = OrderNotification::create([
+                    'order_id' => $order->id,
+                    'type' => OrderNotification::TYPE_ADMIN_ORDER_RECEIVED,
+                    'channel' => OrderNotification::CHANNEL_EMAIL,
+                    'dedupe_key' => $dedupeKey,
+                    'recipient_hint' => NotificationRedactor::maskEmail($admin->email),
+                    'context' => [
+                        'admin_user_id' => $admin->id,
+                        'role' => $admin->role?->value,
+                        'reference' => $order->reference,
+                        'total_minor' => $order->total_minor,
+                        'currency' => $order->currency,
+                    ],
+                    'status' => OrderNotification::STATUS_QUEUED,
+                    'attempts' => 0,
+                ]);
+            } catch (UniqueConstraintViolationException) {
+                continue;
+            }
+
+            SendOrderNotification::dispatch($record->id)->afterCommit();
+        }
     }
 }

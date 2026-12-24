@@ -23,7 +23,7 @@ use Illuminate\Support\Str;
  * @property string $customer_name
  * @property string|null $customer_email
  * @property string $customer_phone
- * @property string $delivery_address JSON snapshot of delivery details.
+ * @property array<string, mixed>|null $delivery_address JSON snapshot of delivery details.
  * @property string|null $delivery_notes
  * @property string|null $customer_notes
  * @property string|null $internal_notes

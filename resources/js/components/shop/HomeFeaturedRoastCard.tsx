@@ -17,10 +17,10 @@ type Props = {
 };
 
 export default function HomeFeaturedRoastCard({ product, meta }: Props) {
-    const { formatPrice, currency: displayCurrency } = useShopCurrency();
+    const { formatPrice } = useShopCurrency();
     const { shop } = usePage<{ props: ShopSharedProps }>()
         .props as unknown as ShopSharedProps;
-    const currency = shop?.currency ?? 'UGX';
+    const currency = shop?.currency ?? 'EUR';
 
     const activeVariants = (product.variants ?? []).filter((v) => v.active);
     const [selectedVariantId, setSelectedVariantId] = useState<number>(
@@ -56,10 +56,13 @@ export default function HomeFeaturedRoastCard({ product, meta }: Props) {
         ? (image.url ?? `/storage/${image.path}`)
         : meta.fallbackImage;
 
-    const whatsappText = currentVariant
-        ? `Hello Nganzi Coffee, I would like to order ${product.name} (${currentVariant.label}).`
-        : `Hello Nganzi Coffee, I would like to inquire about ${product.name}.`;
-    const whatsappHref = `https://wa.me/256772479456?text=${encodeURIComponent(whatsappText)}`;
+    const emailSubject = currentVariant
+        ? `Order Inquiry: ${product.name} (${currentVariant.label})`
+        : `Inquiry: ${product.name}`;
+    const emailBody = currentVariant
+        ? `Hello Nganzi Coffee,\n\nI would like to order ${product.name} (${currentVariant.label}).`
+        : `Hello Nganzi Coffee,\n\nI would like to inquire about ${product.name}.`;
+    const emailHref = `mailto:nganzicoffeeug@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 
     const handleAddToCart = () => {
         if (!currentVariant || !canAddToCart || cartState === 'adding') return;
@@ -171,11 +174,6 @@ export default function HomeFeaturedRoastCard({ product, meta }: Props) {
                                     : `${currentVariant.label} · Sold out`}
                             </span>
                         )}
-                        {displayCurrency === 'USD' && currentPrice !== null && (
-                            <span className="home-roast-usd-note">
-                                Est. USD · checkout in UGX
-                            </span>
-                        )}
                     </div>
 
                     <div className="home-roast-actions">
@@ -210,12 +208,10 @@ export default function HomeFeaturedRoastCard({ product, meta }: Props) {
                         )}
 
                         <a
-                            href={whatsappHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={emailHref}
                             className="home-roast-wa"
-                            aria-label={`Order ${product.name} on WhatsApp`}
-                            title="Order on WhatsApp"
+                            aria-label={`Order ${product.name} via email`}
+                            title="Order via email"
                         >
                             <svg
                                 viewBox="0 0 24 24"
@@ -226,7 +222,14 @@ export default function HomeFeaturedRoastCard({ product, meta }: Props) {
                                 strokeLinejoin="round"
                                 aria-hidden="true"
                             >
-                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                                <rect
+                                    x="2"
+                                    y="4"
+                                    width="20"
+                                    height="16"
+                                    rx="2"
+                                />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                             </svg>
                         </a>
                     </div>

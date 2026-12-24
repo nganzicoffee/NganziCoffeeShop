@@ -2,8 +2,10 @@
 
 namespace App\Jobs;
 
+use App\Mail\AdminNewOrderMail;
 use App\Mail\OrderUpdateMail;
 use App\Models\OrderNotification;
+use App\Models\User;
 use App\Services\Notifications\NotificationRedactor;
 use App\Services\Notifications\OrderMessageBuilder;
 use App\Services\Notifications\SmsSender;
@@ -72,7 +74,28 @@ class SendOrderNotification implements ShouldQueue
         $copy = $builder->build($notification, $order);
 
         try {
-            if ($notification->channel === 'mail') {
+            if ($notification->type === OrderNotification::TYPE_ADMIN_ORDER_RECEIVED) {
+                $adminId = (int) ($notification->context['admin_user_id'] ?? 0);
+                $admin = $adminId > 0 ? User::query()->find($adminId) : null;
+
+                if (! $admin || empty($admin->email)) {
+                    $notification->update([
+                        'status' => OrderNotification::STATUS_SKIPPED,
+                        'last_error' => 'Admin recipient not found or missing email.',
+                    ]);
+
+                    return;
+                }
+
+                Mail::to($admin->email)->send(new AdminNewOrderMail(
+                    order: $order,
+                    shortReference: $builder->shortReference($order),
+                    subtotalFormatted: $builder->money($order->subtotal_minor, $order->currency),
+                    deliveryFeeFormatted: $builder->money($order->delivery_fee_minor, $order->currency),
+                    taxFormatted: $builder->money($order->tax_minor, $order->currency),
+                    totalFormatted: $builder->money($order->total_minor, $order->currency),
+                ));
+            } elseif ($notification->channel === 'mail') {
                 if (empty($order->customer_email)) {
                     $notification->update([
                         'status' => OrderNotification::STATUS_SKIPPED,

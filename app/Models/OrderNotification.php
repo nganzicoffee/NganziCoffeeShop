@@ -33,6 +33,8 @@ class OrderNotification extends Model
 {
     public const TYPE_ORDER_RECEIVED = 'order_received';
 
+    public const TYPE_ADMIN_ORDER_RECEIVED = 'admin_order_received';
+
     public const TYPE_PAYMENT_CONFIRMED = 'payment_confirmed';
 
     public const TYPE_STATUS_UPDATED = 'status_updated';
@@ -69,6 +71,7 @@ class OrderNotification extends Model
     {
         return match ($this->type) {
             self::TYPE_ORDER_RECEIVED => 'Order received',
+            self::TYPE_ADMIN_ORDER_RECEIVED => 'Admin order alert',
             self::TYPE_PAYMENT_CONFIRMED => 'Payment confirmed',
             self::TYPE_STATUS_UPDATED => 'Status update: '.($this->context['to_label'] ?? 'updated'),
             default => $this->type,

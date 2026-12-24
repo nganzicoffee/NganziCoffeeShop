@@ -16,7 +16,7 @@ export default function ProductShow() {
         .props as unknown as Props;
     const { shop } = usePage<{ props: ShopSharedProps }>()
         .props as unknown as ShopSharedProps;
-    const currency = shop?.currency ?? 'UGX';
+    const currency = shop?.currency ?? 'EUR';
 
     const activeVariants = product.variants.filter((v) => v.active);
     const [selectedVariant, setSelectedVariant] =
@@ -391,15 +391,12 @@ export default function ProductShow() {
                                 {/* Grind preference & Delivery note */}
                                 <p className="mb-2 text-xs leading-relaxed text-muted">
                                     Whole bean or custom grind? Add your
-                                    preference in checkout notes or message us
-                                    on{' '}
+                                    preference in checkout notes or{' '}
                                     <a
-                                        href={`https://wa.me/256772479456?text=${encodeURIComponent(`Hello Nganzi Coffee, I have a question about grind options for ${product.name}.`)}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        href={`mailto:nganzicoffeeug@gmail.com?subject=${encodeURIComponent(`Grind Options Inquiry: ${product.name}`)}&body=${encodeURIComponent(`Hello Nganzi Coffee,\n\nI have a question about grind options for ${product.name}.`)}`}
                                         className="underline hover:text-orange-hover"
                                     >
-                                        WhatsApp
+                                        email our team
                                     </a>
                                     .
                                 </p>
@@ -444,7 +441,10 @@ export default function ProductShow() {
                         </div>
                         <div className="product-trust-item">
                             <h3>No Account Needed</h3>
-                            <p>Fast guest checkout in UGX or WhatsApp order.</p>
+                            <p>
+                                Fast guest checkout in EUR with email
+                                confirmation.
+                            </p>
                         </div>
                     </div>
                 </div>

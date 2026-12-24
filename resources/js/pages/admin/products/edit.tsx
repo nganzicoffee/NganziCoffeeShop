@@ -29,7 +29,7 @@ export default function ProductEdit({
     categories,
     statuses,
     lowStockThreshold,
-    currency = 'UGX',
+    currency = 'EUR',
 }: Props) {
     return (
         <>
