@@ -1,6 +1,7 @@
-import { useForm } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
-import type { Category, Product, StatusOption } from '@/types';
+import { formatPrice } from '@/lib/price';
+import type { Category, Product, ShopSharedProps, StatusOption } from '@/types';
 
 type FormData = {
     name: string;
@@ -46,6 +47,9 @@ export default function ProductForm({
         front_image: null,
         back_image: null,
     });
+    const { shop } = usePage<{ props: ShopSharedProps }>()
+        .props as unknown as ShopSharedProps;
+    const currency = shop?.currency ?? 'EUR';
     const fieldErrors = errors as Record<string, string | undefined>;
 
     function autoSlug(name: string) {
@@ -279,7 +283,7 @@ export default function ProductForm({
                                                         ? 'e.g. 250g'
                                                         : field ===
                                                             'price_minor'
-                                                          ? '25000'
+                                                          ? '1250'
                                                           : '30'
                                                 }
                                                 value={variant[field]}
@@ -302,6 +306,17 @@ export default function ProductForm({
                                                     )
                                                 }
                                             />
+                                            {field === 'price_minor' && (
+                                                <span className="text-[11px] font-normal text-muted">
+                                                    Preview:{' '}
+                                                    {formatPrice(
+                                                        Number(
+                                                            variant.price_minor,
+                                                        ) || 0,
+                                                        currency,
+                                                    )}
+                                                </span>
+                                            )}
                                             {fieldErrors[
                                                 `variants.${index}.${field}`
                                             ] && (

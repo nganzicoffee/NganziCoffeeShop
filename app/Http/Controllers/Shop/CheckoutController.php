@@ -61,7 +61,7 @@ class CheckoutController extends Controller
         $data = $request->validate([
             'idempotency_key' => ['required', 'string', 'size:64', 'alpha_num'],
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['nullable', 'email', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:40'],
             'address_line' => ['required', 'string', 'max:255'],
             'delivery_area' => ['required', 'string', 'max:120'],
@@ -102,7 +102,7 @@ class CheckoutController extends Controller
             $cart,
             [
                 'name' => $data['name'],
-                'email' => $data['email'] ?? null,
+                'email' => $data['email'],
                 'phone' => $data['phone'],
                 'address_line' => $data['address_line'],
                 'delivery_area' => $data['delivery_area'],

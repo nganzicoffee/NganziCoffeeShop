@@ -1,8 +1,8 @@
 import { Head, useForm } from '@inertiajs/react';
+import { formatPrice } from '@/lib/price';
 import type { BreadcrumbItem } from '@/types';
 
 type SettingsData = {
-    usd_exchange_rate: number;
     delivery_fee: number;
     free_delivery_above: number;
     delivery_areas: string;
@@ -14,7 +14,8 @@ type SettingsData = {
 
 type Props = {
     currency: string;
-    settings: SettingsData;
+    adminNotificationRoles?: string[];
+    settings: SettingsData & { usd_exchange_rate?: number };
 };
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -22,9 +23,12 @@ const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Store Settings', href: '/admin/settings' },
 ];
 
-export default function StoreSettings({ currency, settings }: Props) {
+export default function StoreSettings({
+    currency,
+    adminNotificationRoles = [],
+    settings,
+}: Props) {
     const form = useForm<SettingsData>({
-        usd_exchange_rate: settings.usd_exchange_rate ?? 0,
         delivery_fee: settings.delivery_fee,
         free_delivery_above: settings.free_delivery_above,
         delivery_areas: settings.delivery_areas,
@@ -57,43 +61,32 @@ export default function StoreSettings({ currency, settings }: Props) {
                     onSubmit={handleSubmit}
                     className="max-w-2xl space-y-6 rounded-xl border border-border bg-white p-6"
                 >
-                    {/* Delivery Section */}
+                    {/* Currency & Order Notifications Summary */}
                     <section className="space-y-3">
                         <h2 className="border-b border-border pb-2.5 text-sm font-bold text-brown">
-                            Currency display
+                            Store currency &amp; order alerts
                         </h2>
-                        <label
-                            htmlFor="usd_exchange_rate"
-                            className="block text-xs font-semibold"
-                        >
-                            UGX per 1 USD
-                        </label>
-                        <input
-                            id="usd_exchange_rate"
-                            className="nganzi-input w-full"
-                            type="number"
-                            min="0"
-                            max="1000000"
-                            step="0.01"
-                            value={form.data.usd_exchange_rate}
-                            onChange={(event) =>
-                                form.setData(
-                                    'usd_exchange_rate',
-                                    Number(event.target.value),
-                                )
-                            }
-                        />
-                        <p className="text-xs text-muted">
-                            Enter your exchange rate to enable the visitor’s
-                            UGX/USD display selector. Enter 0 to disable USD.
-                            Catalogue prices, orders, and checkout remain in
-                            UGX; USD amounts are estimates.
-                        </p>
-                        {form.errors.usd_exchange_rate && (
-                            <p className="text-xs text-red-600">
-                                {form.errors.usd_exchange_rate}
-                            </p>
-                        )}
+                        <div className="grid gap-3 rounded-lg border border-border bg-cream/40 p-4 text-xs text-brown sm:grid-cols-2">
+                            <div>
+                                <p className="font-semibold">Active currency</p>
+                                <p className="mt-0.5 text-muted">
+                                    {currency} — all catalogue prices, delivery
+                                    fees, and orders are recorded in {currency}.
+                                </p>
+                            </div>
+                            <div>
+                                <p className="font-semibold">
+                                    Admin order email alerts
+                                </p>
+                                <p className="mt-0.5 text-muted">
+                                    Sent automatically to staff with roles:{' '}
+                                    {adminNotificationRoles.length > 0
+                                        ? adminNotificationRoles.join(', ')
+                                        : 'Owner / Admin, Order Manager'}
+                                    .
+                                </p>
+                            </div>
+                        </div>
                     </section>
                     <section className="space-y-4">
                         <h2 className="border-b border-border pb-2.5 text-sm font-bold text-brown">
@@ -105,7 +98,7 @@ export default function StoreSettings({ currency, settings }: Props) {
                                 className="text-xs font-semibold text-brown"
                                 htmlFor="delivery_fee"
                             >
-                                Standard Delivery Fee ({currency})
+                                Standard Delivery Fee ({currency} cents)
                             </label>
                             <input
                                 id="delivery_fee"
@@ -121,6 +114,13 @@ export default function StoreSettings({ currency, settings }: Props) {
                                 }
                                 required
                             />
+                            <p className="text-xs text-muted">
+                                Preview:{' '}
+                                {formatPrice(
+                                    Number(form.data.delivery_fee) || 0,
+                                    currency,
+                                )}
+                            </p>
                             {form.errors.delivery_fee && (
                                 <p className="text-xs text-red-600">
                                     {form.errors.delivery_fee}
@@ -133,7 +133,7 @@ export default function StoreSettings({ currency, settings }: Props) {
                                 className="text-xs font-semibold text-brown"
                                 htmlFor="free_delivery_above"
                             >
-                                Free Delivery Threshold ({currency})
+                                Free Delivery Threshold ({currency} cents)
                             </label>
                             <input
                                 id="free_delivery_above"
@@ -150,7 +150,9 @@ export default function StoreSettings({ currency, settings }: Props) {
                                 required
                             />
                             <p className="text-xs text-muted">
-                                0 disables free delivery.
+                                {Number(form.data.free_delivery_above) > 0
+                                    ? `Preview: free delivery above ${formatPrice(Number(form.data.free_delivery_above), currency)}.`
+                                    : '0 disables free delivery.'}
                             </p>
                             {form.errors.free_delivery_above && (
                                 <p className="text-xs text-red-600">
@@ -177,10 +179,11 @@ export default function StoreSettings({ currency, settings }: Props) {
                                         e.target.value,
                                     )
                                 }
-                                placeholder="Kampala Central, Nakawa, Makindye, Entebbe…"
+                                placeholder="e.g. Germany, Netherlands, United Kingdom, Uganda…"
                             />
                             <p className="text-xs text-muted">
-                                Comma-separated delivery zones.
+                                Optional comma-separated delivery zones. Leave
+                                blank to allow all international destinations.
                             </p>
                             {form.errors.delivery_areas && (
                                 <p className="text-xs text-red-600">

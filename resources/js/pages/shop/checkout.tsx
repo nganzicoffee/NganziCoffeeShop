@@ -134,7 +134,7 @@ export default function Checkout() {
                                             id="phone"
                                             type="tel"
                                             autoComplete="tel"
-                                            placeholder="+256..."
+                                            placeholder="+31 / +44 / +256..."
                                             value={form.data.phone}
                                             onChange={(event) =>
                                                 form.setData(
@@ -155,14 +155,13 @@ export default function Checkout() {
                                         className="block space-y-1.5 text-sm font-medium text-brown"
                                         htmlFor="email"
                                     >
-                                        Email address{' '}
-                                        <span className="font-normal text-muted">
-                                            (for order updates)
-                                        </span>
+                                        Email address *
                                         <Input
                                             id="email"
                                             type="email"
                                             autoComplete="email"
+                                            required
+                                            placeholder="you@example.com"
                                             value={form.data.email}
                                             onChange={(event) =>
                                                 form.setData(
@@ -175,6 +174,10 @@ export default function Checkout() {
                                             )}
                                             className="rounded-none border-border"
                                         />
+                                        <span className="block text-xs font-normal text-muted">
+                                            Order confirmation and shipping
+                                            updates will be sent here.
+                                        </span>
                                         <InputError
                                             message={form.errors.email}
                                         />

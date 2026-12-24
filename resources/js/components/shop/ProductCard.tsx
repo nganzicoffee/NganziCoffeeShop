@@ -165,11 +165,11 @@ export default function ProductCard({ product }: Props) {
 
             <div className="mt-auto px-5 pt-0 pb-5">
                 <a
-                    href="tel:+256772479456"
+                    href={`mailto:nganzicoffeeug@gmail.com?subject=${encodeURIComponent(`Order Inquiry: ${product.name}`)}&body=${encodeURIComponent(`Hello Nganzi Coffee,\n\nI would like to order ${product.name}.`)}`}
                     className="text-link mb-3 inline-flex items-center gap-3 border-b border-orange pb-1 text-sm"
-                    aria-label={`Call +256 772 479456 to order ${product.name}`}
+                    aria-label={`Email to order ${product.name}`}
                 >
-                    Call to order <span aria-hidden="true">→</span>
+                    Email to order <span aria-hidden="true">→</span>
                 </a>
                 <div className="flex items-center gap-2">
                     <button

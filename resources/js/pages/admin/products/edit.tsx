@@ -280,7 +280,7 @@ function VariantRow({
 
                 <div>
                     <label className="mb-1 block text-xs font-semibold text-brown">
-                        Price ({currency})
+                        Price ({currency} cents)
                     </label>
                     <input
                         type="number"
@@ -455,16 +455,21 @@ function AddVariantForm({
                 </div>
                 <div>
                     <label className="mb-1 block text-xs font-semibold text-brown">
-                        Price ({currency}) *
+                        Price ({currency} cents) *
                     </label>
                     <input
                         type="number"
                         min="0"
                         required
+                        placeholder="1250"
                         className="nganzi-input h-9 w-full text-xs"
                         value={data.price_minor}
                         onChange={(e) => setData('price_minor', e.target.value)}
                     />
+                    <p className="mt-0.5 text-[11px] text-muted">
+                        Preview:{' '}
+                        {formatPrice(Number(data.price_minor) || 0, currency)}
+                    </p>
                     {errors.price_minor && (
                         <p className="mt-0.5 text-xs text-red-600">
                             {errors.price_minor}

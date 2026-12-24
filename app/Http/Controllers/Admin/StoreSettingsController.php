@@ -20,8 +20,19 @@ class StoreSettingsController extends Controller
     {
         abort_unless($request->user()->hasRole(StaffRole::Owner), 403);
 
+        /** @var list<string> $roleValues */
+        $roleValues = config('shop.notifications.admin_roles', [
+            StaffRole::Owner->value,
+            StaffRole::OrderManager->value,
+        ]);
+        $adminNotificationRoles = array_values(array_filter(array_map(
+            fn (string $value): ?string => StaffRole::tryFrom($value)?->label(),
+            $roleValues,
+        )));
+
         return Inertia::render('admin/settings', [
             'currency' => config('shop.currency'),
+            'adminNotificationRoles' => $adminNotificationRoles,
             'settings' => [
                 'usd_exchange_rate' => $settings->usdExchangeRate(),
                 'delivery_fee' => $settings->integer('delivery_flat_fee', (int) config('shop.delivery.flat_fee', 0)),

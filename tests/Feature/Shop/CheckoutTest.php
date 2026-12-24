@@ -45,7 +45,7 @@ function validCheckoutData(string $key): array
     return [
         'idempotency_key' => $key,
         'name' => 'Coffee Customer',
-        'email' => '',
+        'email' => 'customer@example.com',
         'phone' => '+256700000000',
         'address_line' => '12 Coffee Lane',
         'delivery_area' => 'Kampala',
@@ -109,7 +109,7 @@ test('valid checkout creates one order, snapshots current prices and deducts sto
     expect($order->subtotal_minor)->toBe(30000)
         ->and($order->delivery_fee_minor)->toBe(2500)
         ->and($order->total_minor)->toBe(32500)
-        ->and($order->customer_email)->toBeNull()
+        ->and($order->customer_email)->toBe('customer@example.com')
         ->and($order->status)->toBe(OrderStatus::Pending)
         ->and($order->payment_status)->toBe(PaymentStatus::Unpaid)
         ->and($variant->fresh()->stock)->toBe(3)
@@ -139,6 +139,22 @@ test('repeated checkout submission with the same key does not create a duplicate
 
     expect(Order::query()->count())->toBe(1)
         ->and($variant->fresh()->stock)->toBe(3);
+});
+
+test('checkout rejects missing email without creating an order', function () {
+    [$cart, $variant] = checkoutCart();
+    $key = str_repeat('m', 64);
+
+    $this->withSession([
+        'cart_session_id' => $cart->session_id,
+        'checkout.idempotency_key' => $key,
+    ])->from('/checkout')->post('/checkout', [
+        ...validCheckoutData($key),
+        'email' => '',
+    ])->assertSessionHasErrors('email');
+
+    expect(Order::query()->count())->toBe(0)
+        ->and($variant->fresh()->stock)->toBe(5);
 });
 
 test('checkout rejects an unavailable delivery area without creating an order', function () {

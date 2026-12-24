@@ -112,9 +112,9 @@ export default function ShopIndex() {
                         </a>
                         <a
                             className="button button-light"
-                            href="tel:+256772479456"
+                            href="mailto:nganzicoffeeug@gmail.com?subject=Nganzi%20Coffee%20Order%20Inquiry"
                         >
-                            Call to order: +256 772 479456
+                            Email to order
                         </a>
                         <a
                             className="shop-marketplace-logo"
