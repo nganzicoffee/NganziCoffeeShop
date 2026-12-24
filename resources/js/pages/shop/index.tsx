@@ -2,6 +2,7 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import ShopLayout from '@/layouts/shop/ShopLayout';
 import ProductCard from '@/components/shop/ProductCard';
+import { openCartDrawer } from '@/lib/cart-drawer';
 import type { Product, Category, ShopSharedProps } from '@/types/shop';
 
 type PaginationLink = { url: string | null; label: string; active: boolean };
@@ -439,24 +440,17 @@ export default function ShopIndex() {
             {/* Sticky Floating Cart Indicator on Mobile / Tablet if Cart Has Items */}
             {cartCount > 0 && (
                 <div className="fixed right-6 bottom-6 z-40">
-                    <Link
-                        href="/cart"
+                    <button
+                        type="button"
+                        onClick={openCartDrawer}
                         className="button button-dark flex items-center gap-3 rounded-none border border-brown/20 shadow-2xl"
                     >
                         <span>Cart</span>
                         <span className="flex h-6 min-w-[24px] items-center justify-center rounded-none bg-white px-1.5 text-xs font-bold text-brown">
                             {cartCount}
                         </span>
-                        <span>Checkout</span>
-                        <svg
-                            className="arrow-icon"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            aria-hidden="true"
-                        >
-                            <path d="M7 17 17 7M7 7h10v10" />
-                        </svg>
-                    </Link>
+                        <span>View Cart</span>
+                    </button>
                 </div>
             )}
         </ShopLayout>

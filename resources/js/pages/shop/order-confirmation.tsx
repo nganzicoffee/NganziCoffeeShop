@@ -12,6 +12,7 @@ type OrderConfirmationProps = {
         items: Array<{
             productName: string;
             variantLabel: string;
+            grind?: string | null;
             quantity: number;
             lineTotal: number;
         }>;
@@ -44,7 +45,7 @@ export default function OrderConfirmation() {
                     <p className="text-muted">
                         {order.paymentConfirmed
                             ? 'Your order has been received and payment is confirmed.'
-                            : 'Your order has been received. Our team will contact you to coordinate delivery.'}
+                            : 'Your order has been received. Our team will email you a quotation with shipping and payment details shortly.'}
                     </p>
                 </div>
             </div>
@@ -77,8 +78,11 @@ export default function OrderConfirmation() {
                                     className="flex justify-between gap-3 text-sm"
                                 >
                                     <span className="text-muted">
-                                        {item.productName} · {item.variantLabel}{' '}
-                                        × {item.quantity}
+                                        {item.productName} · {item.variantLabel}
+                                        {item.grind
+                                            ? ` · ${item.grind}`
+                                            : ''} ×{' '}
+                                        {item.quantity}
                                     </span>
                                     <span className="shrink-0 font-medium text-brown">
                                         <ShopPrice
@@ -95,11 +99,20 @@ export default function OrderConfirmation() {
                                 amount={order.subtotal}
                                 currency={order.currency}
                             />
-                            <SummaryLine
-                                label="Delivery"
-                                amount={order.deliveryFee}
-                                currency={order.currency}
-                            />
+                            {order.deliveryFee > 0 ? (
+                                <SummaryLine
+                                    label="Delivery"
+                                    amount={order.deliveryFee}
+                                    currency={order.currency}
+                                />
+                            ) : (
+                                <div className="flex justify-between text-muted">
+                                    <span>Delivery</span>
+                                    <span className="font-medium text-brown">
+                                        Quoted by email
+                                    </span>
+                                </div>
+                            )}
                             {order.tax > 0 && (
                                 <SummaryLine
                                     label="Tax"

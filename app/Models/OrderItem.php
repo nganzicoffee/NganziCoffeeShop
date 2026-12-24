@@ -18,6 +18,7 @@ use Illuminate\Support\Carbon;
  * @property int|null $variant_id Nullable: variant may be deleted later.
  * @property string $product_name Snapshot at purchase time.
  * @property string $variant_label Snapshot at purchase time (e.g. "250g").
+ * @property string|null $grind Snapshot at purchase time (e.g. "Whole Bean").
  * @property string|null $sku Snapshot at purchase time.
  * @property int $unit_price_minor Snapshot at purchase time.
  * @property int $quantity
@@ -27,7 +28,7 @@ use Illuminate\Support\Carbon;
  */
 #[Fillable([
     'order_id', 'variant_id',
-    'product_name', 'variant_label', 'sku',
+    'product_name', 'variant_label', 'grind', 'sku',
     'unit_price_minor', 'quantity', 'line_total_minor',
 ])]
 class OrderItem extends Model

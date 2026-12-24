@@ -110,6 +110,8 @@ class CheckoutService
 
                 $subtotal = 0;
                 $items = [];
+                /** @var array<int, int> $requestedByVariant */
+                $requestedByVariant = [];
                 foreach ($cartItems as $cartItem) {
                     /** @var ProductVariant|null $variant */
                     $variant = $variants->get($cartItem->variant_id);
@@ -121,7 +123,9 @@ class CheckoutService
                         ]);
                     }
 
-                    if ($cartItem->quantity < 1 || $cartItem->quantity > CartService::MAX_QTY || $variant->stock < $cartItem->quantity) {
+                    $requestedByVariant[$variant->id] = ($requestedByVariant[$variant->id] ?? 0) + $cartItem->quantity;
+
+                    if ($cartItem->quantity < 1 || $cartItem->quantity > CartService::MAX_QTY || $variant->stock < $requestedByVariant[$variant->id]) {
                         throw ValidationException::withMessages([
                             'cart' => "{$product->name} ({$variant->label}) no longer has the requested quantity in stock.",
                         ]);
@@ -132,6 +136,7 @@ class CheckoutService
                     $items[] = [
                         'variant' => $variant,
                         'product' => $product,
+                        'grind_label' => CartService::grindLabel($cartItem->grind),
                         'quantity' => $cartItem->quantity,
                         'line_total' => $lineTotal,
                     ];
@@ -194,6 +199,7 @@ class CheckoutService
                         'variant_id' => $variant->id,
                         'product_name' => $item['product']->name,
                         'variant_label' => $variant->label,
+                        'grind' => $item['grind_label'],
                         'sku' => $variant->sku,
                         'unit_price_minor' => $variant->price_minor,
                         'quantity' => $quantity,

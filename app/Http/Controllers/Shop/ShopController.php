@@ -12,18 +12,27 @@ class ShopController extends Controller
 {
     public function home(): Response
     {
-        $featured = Product::with([
+        $baseQuery = fn () => Product::with([
             'variants' => fn ($q) => $q->where('active', true)->orderBy('price_minor'),
             'images',
             'category',
         ])
             ->published()
-            ->featured()
             ->where('slug', '!=', 'raw-coffee-beans')
-            ->whereDoesntHave('category', fn ($q) => $q->where('slug', 'raw-beans'))
+            ->whereDoesntHave('category', fn ($q) => $q->where('slug', 'raw-beans'));
+
+        $featured = $baseQuery()
+            ->featured()
             ->latest()
             ->take(3)
             ->get();
+
+        if ($featured->isEmpty()) {
+            $featured = $baseQuery()
+                ->latest()
+                ->take(3)
+                ->get();
+        }
 
         $categories = Category::withCount(['products' => fn ($q) => $q->published()])
             ->orderBy('sort_order')
@@ -41,9 +50,16 @@ class ShopController extends Controller
             ->orderBy('sort_order')
             ->get();
 
+        $requestedCategory = request('category');
+        $activeCategory = is_string($requestedCategory)
+            && $requestedCategory !== ''
+            && Category::where('slug', $requestedCategory)->exists()
+            ? $requestedCategory
+            : null;
+
         $products = Product::with(['variants' => fn ($q) => $q->where('active', true)->orderBy('price_minor'), 'images', 'category'])
             ->published()
-            ->when(request('category'), fn ($q, $slug) => $q->whereHas('category', fn ($c) => $c->where('slug', $slug)))
+            ->when($activeCategory, fn ($q, $slug) => $q->whereHas('category', fn ($c) => $c->where('slug', $slug)))
             ->when(request('search'), fn ($q, $s) => $q->where('name', 'like', "%{$s}%"))
             ->latest()
             ->paginate(12)
@@ -52,8 +68,11 @@ class ShopController extends Controller
         return Inertia::render('shop/index', [
             'products' => $products,
             'categories' => $categories,
-            'activeCategory' => request('category'),
-            'filters' => request()->only('search', 'category'),
+            'activeCategory' => $activeCategory,
+            'filters' => [
+                'search' => request('search'),
+                'category' => $activeCategory,
+            ],
         ]);
     }
 }

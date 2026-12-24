@@ -109,6 +109,7 @@ export default function Checkout() {
                                         <Input
                                             id="name"
                                             autoComplete="name"
+                                            required
                                             value={form.data.name}
                                             onChange={(event) =>
                                                 form.setData(
@@ -134,6 +135,7 @@ export default function Checkout() {
                                             id="phone"
                                             type="tel"
                                             autoComplete="tel"
+                                            required
                                             placeholder="+31 / +44 / +256..."
                                             value={form.data.phone}
                                             onChange={(event) =>
@@ -198,6 +200,7 @@ export default function Checkout() {
                                         <Input
                                             id="address_line"
                                             autoComplete="street-address"
+                                            required
                                             value={form.data.address_line}
                                             onChange={(event) =>
                                                 form.setData(
@@ -222,6 +225,7 @@ export default function Checkout() {
                                         {deliveryAreas.length > 0 ? (
                                             <select
                                                 id="delivery_area"
+                                                required
                                                 value={form.data.delivery_area}
                                                 onChange={(event) =>
                                                     form.setData(
@@ -246,6 +250,7 @@ export default function Checkout() {
                                         ) : (
                                             <Input
                                                 id="delivery_area"
+                                                required
                                                 placeholder="e.g. Kampala, Entebbe, or International city & country"
                                                 autoComplete="address-level2"
                                                 value={form.data.delivery_area}
@@ -363,8 +368,11 @@ export default function Checkout() {
                                         >
                                             <span className="text-muted">
                                                 {item.product.name} ·{' '}
-                                                {item.variant_label} ×{' '}
-                                                {item.quantity}
+                                                {item.variant_label}
+                                                {item.grind_label
+                                                    ? ` · ${item.grind_label}`
+                                                    : ''}{' '}
+                                                × {item.quantity}
                                             </span>
                                             <span className="shrink-0 font-medium text-brown">
                                                 <ShopPrice
@@ -381,11 +389,20 @@ export default function Checkout() {
                                         amount={quote.subtotal_minor}
                                         currency={currency}
                                     />
-                                    <SummaryLine
-                                        label="Delivery"
-                                        amount={quote.delivery_fee_minor}
-                                        currency={currency}
-                                    />
+                                    {quote.delivery_fee_minor > 0 ? (
+                                        <SummaryLine
+                                            label="Delivery"
+                                            amount={quote.delivery_fee_minor}
+                                            currency={currency}
+                                        />
+                                    ) : (
+                                        <div className="flex justify-between text-muted">
+                                            <span>Delivery</span>
+                                            <span className="font-medium text-brown">
+                                                Quoted by email
+                                            </span>
+                                        </div>
+                                    )}
                                     {taxEnabled && (
                                         <SummaryLine
                                             label="Tax"

@@ -8,6 +8,7 @@ import RoastFilterTabs from '@/components/shop/RoastFilterTabs';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
 import { useShopCurrency } from '@/hooks/use-shop-currency';
 import ShopLayout from '@/layouts/shop/ShopLayout';
+import { openCartDrawer } from '@/lib/cart-drawer';
 import type { Product, ShopSharedProps } from '@/types';
 
 const ROAST_META_BY_SLUG: Record<string, RoastMeta> = {
@@ -16,8 +17,8 @@ const ROAST_META_BY_SLUG: Record<string, RoastMeta> = {
         fallbackImage: '/assets/images/light-roast.webp',
         shortCopy:
             'Bright, floral, and fruit-forward for slow pour-over mornings.',
-        bagScale: 1.42,
-        bagOffsetY: 6,
+        bagScale: 1,
+        bagOffsetY: 0,
     },
     'medium-roast': {
         notes: ['Caramel', 'Orange zest', 'Cocoa'],
@@ -31,6 +32,38 @@ const ROAST_META_BY_SLUG: Record<string, RoastMeta> = {
         fallbackImage: '/assets/images/dark-roast.webp',
         shortCopy:
             'Deep, velvety body that shines in espresso and French press.',
+        bagScale: 1,
+        bagOffsetY: 0,
+    },
+    'arabica-coffee': {
+        notes: ['Floral', 'Citrus', 'Caramel'],
+        fallbackImage: '/assets/images/light-roast.webp',
+        shortCopy:
+            'Bright, aromatic single-origin Ugandan Arabica for pour-over and daily drip.',
+        bagScale: 1,
+        bagOffsetY: 0,
+    },
+    arabica: {
+        notes: ['Floral', 'Citrus', 'Caramel'],
+        fallbackImage: '/assets/images/light-roast.webp',
+        shortCopy:
+            'Bright, aromatic single-origin Ugandan Arabica for pour-over and daily drip.',
+        bagScale: 1,
+        bagOffsetY: 0,
+    },
+    'robusta-coffee': {
+        notes: ['Dark chocolate', 'Roasted hazelnut', 'Rich crema'],
+        fallbackImage: '/assets/images/dark-roast.webp',
+        shortCopy:
+            'Full-bodied single-origin Ugandan Robusta built for espresso and milk drinks.',
+        bagScale: 1,
+        bagOffsetY: 0,
+    },
+    robusta: {
+        notes: ['Dark chocolate', 'Roasted hazelnut', 'Rich crema'],
+        fallbackImage: '/assets/images/dark-roast.webp',
+        shortCopy:
+            'Full-bodied single-origin Ugandan Robusta built for espresso and milk drinks.',
         bagScale: 1,
         bagOffsetY: 0,
     },
@@ -84,13 +117,6 @@ const FALLBACK_PRODUCTS: Product[] = [
     },
 ];
 
-const ROAST_FILTERS = [
-    { key: 'all', label: 'All' },
-    { key: 'light-roast', label: 'Light Roast' },
-    { key: 'medium-roast', label: 'Medium Roast' },
-    { key: 'dark-roast', label: 'Dark Roast' },
-] as const;
-
 const CRAFT_PILLARS: { title: string; copy: string; motif: MotifName }[] = [
     {
         title: 'Single-Estate Traceability',
@@ -104,7 +130,7 @@ const CRAFT_PILLARS: { title: string; copy: string; motif: MotifName }[] = [
     },
     {
         title: 'Home Rituals & Export Grade',
-        copy: 'Available in 100g, 250g, 500g, and 1kg packs—plus unroasted Arabica and Robusta green beans for trade partners.',
+        copy: 'Available in 250g, 500g, and 1kg packs—freshly roasted in Kampala for home rituals and international orders.',
         motif: 'rockart-diamond',
     },
 ];
@@ -174,6 +200,20 @@ export default function Welcome() {
             p.slug !== 'raw-coffee-beans' && p.category?.slug !== 'raw-beans',
     );
 
+    const dynamicCategories: Array<{ key: string; label: string }> = [];
+    const seenKeys = new Set<string>();
+    for (const product of products) {
+        const key = getFilterSlug(product);
+        if (!seenKeys.has(key)) {
+            seenKeys.add(key);
+            dynamicCategories.push({
+                key,
+                label: product.category?.name ?? product.name,
+            });
+        }
+    }
+    const filterItems = [{ key: 'all', label: 'All' }, ...dynamicCategories];
+
     const filteredProducts =
         activeFilter === 'all'
             ? products
@@ -220,6 +260,7 @@ export default function Welcome() {
                 preserveScroll: true,
                 onSuccess: () => {
                     setTrioState('added');
+                    openCartDrawer();
                     if (trioTimerRef.current !== null) {
                         window.clearTimeout(trioTimerRef.current);
                     }
@@ -719,12 +760,14 @@ export default function Welcome() {
                             </div>
                         </div>
 
-                        <RoastFilterTabs
-                            items={ROAST_FILTERS}
-                            activeKey={activeFilter}
-                            onChange={setActiveFilter}
-                            ariaLabel="Filter featured coffees by roast profile"
-                        />
+                        {dynamicCategories.length > 1 && (
+                            <RoastFilterTabs
+                                items={filterItems}
+                                activeKey={activeFilter}
+                                onChange={setActiveFilter}
+                                ariaLabel="Filter featured coffees by category"
+                            />
+                        )}
 
                         <div
                             className={`home-roast-grid${visibleProducts.length === 1 ? ' is-single' : ''}`}

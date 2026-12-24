@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
+import { openCartDrawer } from '@/lib/cart-drawer';
 
 export default function ShopHeader() {
     const [open, setOpen] = useState(false);
@@ -66,8 +67,18 @@ export default function ShopHeader() {
                 <div className="flex items-center gap-2 sm:hidden">
                     <Link
                         href="/cart"
+                        onClick={(event) => {
+                            if (
+                                pathname !== '/cart' &&
+                                pathname !== '/checkout'
+                            ) {
+                                event.preventDefault();
+                                setOpen(false);
+                                openCartDrawer();
+                            }
+                        }}
                         className="relative flex items-center justify-center p-2 text-brown transition-[color,transform] duration-150 ease-out hover:text-orange active:scale-[0.94]"
-                        aria-label={`Cart${cartCount ? ` (${cartCount} items)` : ''}`}
+                        aria-label={`Cart${cartCount ? ` (${cartCount} ${cartCount === 1 ? 'item' : 'items'})` : ''}`}
                     >
                         <svg
                             className="h-6 w-6"
@@ -185,9 +196,18 @@ export default function ShopHeader() {
                     </Link>
                     <Link
                         href="/cart"
-                        onClick={() => setOpen(false)}
+                        onClick={(event) => {
+                            setOpen(false);
+                            if (
+                                pathname !== '/cart' &&
+                                pathname !== '/checkout'
+                            ) {
+                                event.preventDefault();
+                                openCartDrawer();
+                            }
+                        }}
                         className="relative hidden items-center justify-center p-2 text-brown transition-[color,transform] duration-150 ease-out hover:text-orange active:scale-[0.94] sm:inline-flex"
-                        aria-label={`Cart${cartCount ? ` (${cartCount} items)` : ''}`}
+                        aria-label={`Cart${cartCount ? ` (${cartCount} ${cartCount === 1 ? 'item' : 'items'})` : ''}`}
                         title="Shopping Cart"
                     >
                         <svg

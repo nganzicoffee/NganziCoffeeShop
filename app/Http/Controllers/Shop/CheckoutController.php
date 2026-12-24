@@ -136,6 +136,7 @@ class CheckoutController extends Controller
                 'items' => $order->items->map(fn ($item): array => [
                     'productName' => $item->product_name,
                     'variantLabel' => $item->variant_label,
+                    'grind' => $item->grind,
                     'quantity' => $item->quantity,
                     'lineTotal' => $item->line_total_minor,
                 ]),

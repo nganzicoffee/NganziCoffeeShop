@@ -20,7 +20,7 @@ A new order has been placed on Nganzi Coffee.
 | Item | Qty |
 |:-----|----:|
 @foreach ($items as $item)
-| {{ $item->product_name }} ({{ $item->variant_label }}) | {{ $item->quantity }} |
+| {{ $item->product_name }} ({{ $item->variant_label }}@if ($item->grind), {{ $item->grind }}@endif) | {{ $item->quantity }} |
 @endforeach
 | Subtotal | {{ $subtotalFormatted }} |
 @if ($order->delivery_fee_minor > 0)

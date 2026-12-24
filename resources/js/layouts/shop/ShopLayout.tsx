@@ -1,3 +1,4 @@
+import CartDrawer from '@/components/shop/CartDrawer';
 import SeasonsGreetingsModal from '@/components/shop/SeasonsGreetingsModal';
 import ShopFooter from '@/components/shop/ShopFooter';
 import ShopHeader from '@/components/shop/ShopHeader';
@@ -20,6 +21,7 @@ export default function ShopLayout({
                 {children}
             </main>
             <ShopFooter />
+            <CartDrawer />
             <SeasonsGreetingsModal />
         </div>
     );

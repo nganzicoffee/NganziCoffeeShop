@@ -4,7 +4,22 @@ import ProductCard from '@/components/shop/ProductCard';
 import ShopPrice from '@/components/shop/ShopPrice';
 import { getCoffeeProfile } from '@/lib/coffee-profiles';
 import type { Product, ProductVariant, ShopSharedProps } from '@/types/shop';
+import {
+    ChevronLeft,
+    ChevronRight,
+    Minus,
+    Plus,
+    ShoppingCart,
+} from 'lucide-react';
 import { useState } from 'react';
+import { openCartDrawer } from '@/lib/cart-drawer';
+
+const GRIND_OPTIONS = [
+    { key: 'whole-bean', label: 'Whole Bean' },
+    { key: 'espresso', label: 'Espresso' },
+    { key: 'filter', label: 'Filter / Pour-over' },
+    { key: 'french-press', label: 'French Press' },
+] as const;
 
 type Props = {
     product: Product;
@@ -22,14 +37,18 @@ export default function ProductShow() {
     const [selectedVariant, setSelectedVariant] =
         useState<ProductVariant | null>(activeVariants[0] ?? null);
     const [quantity, setQuantity] = useState(1);
+    const [grind, setGrind] = useState<string>('whole-bean');
     const [adding, setAdding] = useState(false);
 
     const inStock = selectedVariant ? selectedVariant.stock > 0 : false;
     const maxQty = selectedVariant ? Math.min(selectedVariant.stock, 10) : 1;
 
-    const mainImage = product.images?.[0];
-    const [activeImage, setActiveImage] = useState(mainImage);
+    const images = product.images ?? [];
+    const mainImage = images[0];
+    const [activeImageIndex, setActiveImageIndex] = useState(0);
+    const activeImage = images[activeImageIndex] ?? mainImage;
     const profile = getCoffeeProfile(product);
+    const showGrindSelector = profile.roastLevel > 0;
     const seoTitle = product.seo_title || `${product.name} — Nganzi Coffee`;
     const seoDescription =
         product.seo_description ||
@@ -153,20 +172,70 @@ export default function ProductShow() {
                                         </span>
                                     </div>
                                 )}
+
+                                {images.length > 1 && (
+                                    <>
+                                        <button
+                                            type="button"
+                                            className="pdp-gallery-nav is-prev"
+                                            aria-label="Previous image"
+                                            onClick={() =>
+                                                setActiveImageIndex(
+                                                    (idx) =>
+                                                        (idx -
+                                                            1 +
+                                                            images.length) %
+                                                        images.length,
+                                                )
+                                            }
+                                        >
+                                            <ChevronLeft
+                                                className="h-4 w-4"
+                                                aria-hidden="true"
+                                            />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="pdp-gallery-nav is-next"
+                                            aria-label="Next image"
+                                            onClick={() =>
+                                                setActiveImageIndex(
+                                                    (idx) =>
+                                                        (idx + 1) %
+                                                        images.length,
+                                                )
+                                            }
+                                        >
+                                            <ChevronRight
+                                                className="h-4 w-4"
+                                                aria-hidden="true"
+                                            />
+                                        </button>
+                                        <span className="pdp-gallery-counter">
+                                            {activeImageIndex + 1} /{' '}
+                                            {images.length}
+                                        </span>
+                                    </>
+                                )}
                             </div>
-                            {product.images.length > 1 && (
+                            {images.length > 1 && (
                                 <div className="mt-4 flex gap-3 overflow-x-auto pt-2">
-                                    {product.images.map((img) => (
+                                    {images.map((img, index) => (
                                         <button
                                             key={img.id}
                                             type="button"
-                                            onClick={() => setActiveImage(img)}
+                                            onClick={() =>
+                                                setActiveImageIndex(index)
+                                            }
                                             className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden border-2 bg-cream p-1.5 transition-[border-color,transform] duration-150 ease-out active:scale-[0.96] ${
-                                                activeImage?.id === img.id
+                                                activeImageIndex === index
                                                     ? 'border-orange'
                                                     : 'border-border hover:border-orange/60'
                                             }`}
-                                            aria-label={`View ${img.alt ?? 'product image'}`}
+                                            aria-label={`View ${img.alt ?? `product image ${index + 1}`}`}
+                                            aria-current={
+                                                activeImageIndex === index
+                                            }
                                         >
                                             <img
                                                 src={
@@ -194,14 +263,33 @@ export default function ProductShow() {
                                     {product.name}
                                 </h1>
 
-                                {/* Price */}
+                                {/* Price + Stock status */}
                                 {selectedVariant && (
-                                    <p className="price mb-6 text-[1.4rem]">
-                                        <ShopPrice
-                                            amount={selectedVariant.price_minor}
-                                            currency={currency}
-                                        />
-                                    </p>
+                                    <div className="mb-6 flex flex-wrap items-center gap-3">
+                                        <p className="price text-[1.4rem]">
+                                            <ShopPrice
+                                                amount={
+                                                    selectedVariant.price_minor
+                                                }
+                                                currency={currency}
+                                            />
+                                        </p>
+                                        <span
+                                            className={`inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold ${
+                                                selectedVariant.stock <= 0
+                                                    ? 'border-border bg-cream/60 text-muted'
+                                                    : selectedVariant.stock <= 5
+                                                      ? 'border-amber-200 bg-amber-50 text-amber-900'
+                                                      : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                                            }`}
+                                        >
+                                            {selectedVariant.stock <= 0
+                                                ? 'Out of stock'
+                                                : selectedVariant.stock <= 5
+                                                  ? `Only ${selectedVariant.stock} left`
+                                                  : `In stock · ${selectedVariant.stock} packs`}
+                                        </span>
+                                    </div>
                                 )}
 
                                 {/* Description */}
@@ -272,9 +360,9 @@ export default function ProductShow() {
                                     </dl>
                                 )}
 
-                                {/* Variant selector */}
-                                {activeVariants.length > 1 && (
-                                    <fieldset className="mb-6">
+                                {/* Variant size selector */}
+                                {activeVariants.length >= 1 && (
+                                    <fieldset className="mb-5">
                                         <legend className="nganzi-label">
                                             Size
                                         </legend>
@@ -307,42 +395,103 @@ export default function ProductShow() {
                                         </div>
                                     </fieldset>
                                 )}
+
+                                {/* Grind selector */}
+                                {showGrindSelector &&
+                                    activeVariants.length >= 1 && (
+                                        <fieldset className="mb-6">
+                                            <legend className="nganzi-label">
+                                                Grind
+                                            </legend>
+                                            <div className="flex flex-wrap gap-2">
+                                                {GRIND_OPTIONS.map((option) => {
+                                                    const selected =
+                                                        grind === option.key;
+                                                    return (
+                                                        <button
+                                                            key={option.key}
+                                                            type="button"
+                                                            onClick={() =>
+                                                                setGrind(
+                                                                    option.key,
+                                                                )
+                                                            }
+                                                            aria-pressed={
+                                                                selected
+                                                            }
+                                                            className={`rounded-none border px-3.5 py-2 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
+                                                                selected
+                                                                    ? 'border-brown bg-brown text-cream'
+                                                                    : 'border-border bg-white text-brown hover:border-orange'
+                                                            }`}
+                                                        >
+                                                            {option.label}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </fieldset>
+                                    )}
                             </div>
 
                             <div className="mt-auto border-t border-border pt-6">
-                                {/* Quantity + Add to cart */}
+                                {/* Quantity stepper + Add to cart */}
                                 {selectedVariant && inStock && (
                                     <div className="mb-6 flex flex-wrap items-end gap-4">
                                         <div>
-                                            <label
-                                                htmlFor="qty"
-                                                className="nganzi-label"
-                                            >
+                                            <span className="nganzi-label">
                                                 Quantity
-                                            </label>
-                                            <select
-                                                id="qty"
-                                                value={quantity}
-                                                onChange={(e) =>
-                                                    setQuantity(
-                                                        Number(e.target.value),
-                                                    )
-                                                }
-                                                className="nganzi-input w-20 rounded-none text-sm"
-                                            >
-                                                {Array.from(
-                                                    { length: maxQty },
-                                                    (_, i) => i + 1,
-                                                ).map((n) => (
-                                                    <option key={n} value={n}>
-                                                        {n}
-                                                    </option>
-                                                ))}
-                                            </select>
+                                            </span>
+                                            <div className="inline-flex h-[48px] items-center border border-border bg-white">
+                                                <button
+                                                    type="button"
+                                                    disabled={quantity <= 1}
+                                                    onClick={() =>
+                                                        setQuantity((q) =>
+                                                            Math.max(1, q - 1),
+                                                        )
+                                                    }
+                                                    className="grid h-full w-11 place-items-center text-brown transition-colors hover:bg-cream disabled:opacity-40"
+                                                    aria-label="Decrease quantity"
+                                                >
+                                                    <Minus
+                                                        className="h-3.5 w-3.5"
+                                                        aria-hidden="true"
+                                                    />
+                                                </button>
+                                                <span
+                                                    className="min-w-[40px] text-center text-sm font-semibold text-brown"
+                                                    aria-live="polite"
+                                                    aria-label={`Quantity: ${quantity}`}
+                                                >
+                                                    {quantity}
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    disabled={
+                                                        quantity >= maxQty
+                                                    }
+                                                    onClick={() =>
+                                                        setQuantity((q) =>
+                                                            Math.min(
+                                                                maxQty,
+                                                                q + 1,
+                                                            ),
+                                                        )
+                                                    }
+                                                    className="grid h-full w-11 place-items-center text-brown transition-colors hover:bg-cream disabled:opacity-40"
+                                                    aria-label="Increase quantity"
+                                                >
+                                                    <Plus
+                                                        className="h-3.5 w-3.5"
+                                                        aria-hidden="true"
+                                                    />
+                                                </button>
+                                            </div>
                                         </div>
                                         <button
                                             type="button"
-                                            className="button button-dark !min-h-[48px] rounded-none !px-8 !py-3 disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="button button-dark !min-h-[48px] flex-1 justify-center rounded-none !px-8 !py-3 disabled:cursor-not-allowed disabled:opacity-50"
                                             disabled={!inStock || adding}
                                             onClick={() => {
                                                 if (!selectedVariant) return;
@@ -353,9 +502,14 @@ export default function ProductShow() {
                                                         variant_id:
                                                             selectedVariant.id,
                                                         quantity,
+                                                        grind: showGrindSelector
+                                                            ? grind
+                                                            : 'whole-bean',
                                                     },
                                                     {
                                                         preserveScroll: true,
+                                                        onSuccess: () =>
+                                                            openCartDrawer(),
                                                         onFinish: () =>
                                                             setAdding(false),
                                                     },
@@ -363,14 +517,10 @@ export default function ProductShow() {
                                             }}
                                         >
                                             {adding ? 'Adding…' : 'Add to cart'}
-                                            <svg
-                                                className="arrow-icon"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
+                                            <ShoppingCart
+                                                className="h-4 w-4"
                                                 aria-hidden="true"
-                                            >
-                                                <path d="M7 17 17 7M7 7h10v10" />
-                                            </svg>
+                                            />
                                         </button>
                                     </div>
                                 )}
@@ -388,10 +538,10 @@ export default function ProductShow() {
                                     </div>
                                 )}
 
-                                {/* Grind preference & Delivery note */}
+                                {/* Custom grind & Delivery note */}
                                 <p className="mb-2 text-xs leading-relaxed text-muted">
-                                    Whole bean or custom grind? Add your
-                                    preference in checkout notes or{' '}
+                                    Need a custom grind or bulk quote? Add a
+                                    note at checkout or{' '}
                                     <a
                                         href={`mailto:nganzicoffeeug@gmail.com?subject=${encodeURIComponent(`Grind Options Inquiry: ${product.name}`)}&body=${encodeURIComponent(`Hello Nganzi Coffee,\n\nI have a question about grind options for ${product.name}.`)}`}
                                         className="underline hover:text-orange-hover"

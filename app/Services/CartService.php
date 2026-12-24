@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\ProductStatus;
 use App\Models\Cart;
 use App\Models\CartItem;
+use App\Models\Product;
 use App\Models\ProductVariant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -15,6 +16,32 @@ class CartService
      * Maximum quantity per line item.
      */
     public const MAX_QTY = 10;
+
+    public const string DEFAULT_GRIND = 'whole-bean';
+
+    /** @var array<string, string> */
+    public const array GRIND_OPTIONS = [
+        'whole-bean' => 'Whole Bean',
+        'espresso' => 'Espresso',
+        'filter' => 'Filter / Pour-over',
+        'french-press' => 'French Press',
+    ];
+
+    public static function normalizeGrind(?string $grind): string
+    {
+        $key = strtolower(trim((string) $grind));
+
+        return array_key_exists($key, self::GRIND_OPTIONS) ? $key : self::DEFAULT_GRIND;
+    }
+
+    public static function grindLabel(?string $grind): string
+    {
+        if ($grind === null || $grind === '') {
+            return self::GRIND_OPTIONS[self::DEFAULT_GRIND];
+        }
+
+        return self::GRIND_OPTIONS[$grind] ?? $grind;
+    }
 
     /**
      * Resolve (or create) the cart for the current request.
@@ -49,22 +76,32 @@ class CartService
      *
      * @return array{item: CartItem, warnings: string[]}
      */
-    public function addItem(Cart $cart, int $variantId, int $quantity): array
+    public function addItem(Cart $cart, int $variantId, int $quantity, string $grind = self::DEFAULT_GRIND): array
     {
         $warnings = [];
         $variant = $this->resolveVariant($variantId);
+        $grind = self::normalizeGrind($grind);
 
         $quantity = $this->clampQuantity($quantity);
 
-        $existing = $cart->items()->where('variant_id', $variantId)->first();
+        $existing = $cart->items()
+            ->where('variant_id', $variantId)
+            ->where('grind', $grind)
+            ->first();
+        $otherGrindsQty = (int) $cart->items()
+            ->where('variant_id', $variantId)
+            ->where('grind', '!=', $grind)
+            ->sum('quantity');
+        $remainingStock = max(0, $variant->stock - $otherGrindsQty);
+
         $currentQty = $existing !== null ? $existing->quantity : 0;
         $desiredQty = $currentQty + $quantity;
 
-        // Cap at stock and max qty
-        $effectiveQty = min($desiredQty, $variant->stock, self::MAX_QTY);
+        // Cap at combined remaining stock and max qty
+        $effectiveQty = min($desiredQty, $remainingStock, self::MAX_QTY);
 
         if ($effectiveQty < $desiredQty) {
-            if ($variant->stock < $desiredQty) {
+            if ($remainingStock < $desiredQty) {
                 $warnings[] = "Only {$variant->stock} available. Quantity adjusted.";
             } else {
                 $warnings[] = 'Maximum quantity per item is '.self::MAX_QTY.'.';
@@ -81,6 +118,7 @@ class CartService
         } else {
             $item = $cart->items()->create([
                 'variant_id' => $variantId,
+                'grind' => $grind,
                 'quantity' => $effectiveQty,
             ]);
         }
@@ -107,10 +145,16 @@ class CartService
         $this->assertVariantPurchasable($variant);
 
         $quantity = $this->clampQuantity($quantity);
-        $effectiveQty = min($quantity, $variant->stock, self::MAX_QTY);
+        $otherGrindsQty = (int) CartItem::query()
+            ->where('cart_id', $cartItem->cart_id)
+            ->where('variant_id', $cartItem->variant_id)
+            ->where('id', '!=', $cartItem->id)
+            ->sum('quantity');
+        $remainingStock = max(0, $variant->stock - $otherGrindsQty);
+        $effectiveQty = min($quantity, $remainingStock, self::MAX_QTY);
 
         if ($effectiveQty < $quantity) {
-            if ($variant->stock < $quantity) {
+            if ($remainingStock < $quantity) {
                 $warnings[] = "Only {$variant->stock} available. Quantity adjusted.";
             } else {
                 $warnings[] = 'Maximum quantity per item is '.self::MAX_QTY.'.';
@@ -179,6 +223,8 @@ class CartService
                     'category' => $product->category?->name,
                 ],
                 'variant_label' => $variant->label,
+                'grind' => $cartItem->grind,
+                'grind_label' => self::grindLabel($cartItem->grind),
                 'price_minor' => $variant->price_minor,
                 'quantity' => $effectiveQty,
                 'line_total' => $lineTotal,
@@ -212,6 +258,52 @@ class CartService
         }
 
         return (int) $cart->items()->sum('quantity');
+    }
+
+    /**
+     * Return published, in-stock non-raw products for cart drawer cross-sells.
+     *
+     * @return list<array{id: int, name: string, slug: string, image: string|null, default_variant: array{id: int, label: string, price_minor: int, stock: int}}>
+     */
+    public function upsellProducts(int $limit = 4): array
+    {
+        $products = Product::with([
+            'variants' => fn ($q) => $q->where('active', true)->where('stock', '>', 0)->orderBy('price_minor'),
+            'images',
+        ])
+            ->published()
+            ->where('slug', '!=', 'raw-coffee-beans')
+            ->whereDoesntHave('category', fn ($q) => $q->where('slug', 'raw-beans'))
+            ->whereHas('variants', fn ($q) => $q->where('active', true)->where('stock', '>', 0))
+            ->latest()
+            ->take($limit)
+            ->get();
+
+        $results = [];
+        foreach ($products as $product) {
+            /** @var ProductVariant|null $defaultVariant */
+            $defaultVariant = $product->variants->first();
+            if (! $defaultVariant) {
+                continue;
+            }
+
+            $image = $product->images->sortBy('sort_order')->first();
+
+            $results[] = [
+                'id' => $product->id,
+                'name' => $product->name,
+                'slug' => $product->slug,
+                'image' => $image ? '/storage/'.$image->path : null,
+                'default_variant' => [
+                    'id' => $defaultVariant->id,
+                    'label' => $defaultVariant->label,
+                    'price_minor' => $defaultVariant->price_minor,
+                    'stock' => $defaultVariant->stock,
+                ],
+            ];
+        }
+
+        return $results;
     }
 
     // ── Helpers ─────────────────────────────────────────────────────

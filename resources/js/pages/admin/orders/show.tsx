@@ -40,6 +40,7 @@ type OrderView = {
     items: Array<{
         productName: string;
         variantLabel: string;
+        grind?: string | null;
         sku: string | null;
         unitPrice: number;
         quantity: number;
@@ -219,6 +220,9 @@ export default function OrderShow({
                                             </p>
                                             <p className="text-xs text-muted">
                                                 {item.variantLabel}
+                                                {item.grind
+                                                    ? ` · ${item.grind}`
+                                                    : ''}
                                                 {item.sku
                                                     ? ` · ${item.sku}`
                                                     : ''}{' '}

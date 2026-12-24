@@ -7,9 +7,30 @@ import type {
 
 export type { Category, Product, ProductVariant, PaginatedProducts };
 
+export type CartUpsellProduct = {
+    id: number;
+    name: string;
+    slug: string;
+    image: string | null;
+    default_variant: {
+        id: number;
+        label: string;
+        price_minor: number;
+        stock: number;
+    };
+};
+
 export type ShopSharedProps = {
-    shop: { currency: string; usdExchangeRate?: number };
+    shop: {
+        currency: string;
+        usdExchangeRate?: number;
+        freeDeliveryAbove?: number;
+    };
     cartCount: number;
+    cartDrawer?: {
+        cart: CartSummary;
+        upsells: CartUpsellProduct[];
+    } | null;
     flash: { toast?: { type: string; message: string } | null };
 };
 
@@ -28,6 +49,8 @@ export type CartItemData = {
         category: string | null;
     };
     variant_label: string;
+    grind?: string;
+    grind_label?: string;
     price_minor: number;
     quantity: number;
     line_total: number;

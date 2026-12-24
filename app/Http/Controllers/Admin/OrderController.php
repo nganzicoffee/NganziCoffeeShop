@@ -116,6 +116,7 @@ class OrderController extends Controller
                 'items' => $order->items->map(fn ($item): array => [
                     'productName' => $item->product_name,
                     'variantLabel' => $item->variant_label,
+                    'grind' => $item->grind,
                     'sku' => $item->sku,
                     'unitPrice' => $item->unit_price_minor,
                     'quantity' => $item->quantity,

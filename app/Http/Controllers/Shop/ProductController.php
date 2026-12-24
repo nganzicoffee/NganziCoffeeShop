@@ -28,6 +28,20 @@ class ProductController extends Controller
             ->take(4)
             ->get();
 
+        if ($related->count() < 3) {
+            $more = Product::with(['variants' => fn ($q) => $q->where('active', true)->orderBy('price_minor'), 'images'])
+                ->published()
+                ->where('id', '!=', $product->id)
+                ->whereNotIn('id', $related->pluck('id'))
+                ->where('slug', '!=', 'raw-coffee-beans')
+                ->whereDoesntHave('category', fn ($q) => $q->where('slug', 'raw-beans'))
+                ->latest()
+                ->take(4 - $related->count())
+                ->get();
+
+            $related = $related->concat($more);
+        }
+
         $seoImagePath = $product->images->first()?->path;
 
         return Inertia::render('shop/product', [

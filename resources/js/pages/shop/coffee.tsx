@@ -80,10 +80,7 @@ export default function CoffeeGuide() {
                                 </ul>
                             </div>
                             <div className="flex flex-wrap items-center gap-6">
-                                <Link
-                                    className="text-link"
-                                    href="/shop?category=light-roast"
-                                >
+                                <Link className="text-link" href="/shop">
                                     Shop Light Roast
                                     <svg
                                         className="arrow-icon"
@@ -139,10 +136,7 @@ export default function CoffeeGuide() {
                                 </ul>
                             </div>
                             <div className="flex flex-wrap items-center gap-6">
-                                <Link
-                                    className="text-link"
-                                    href="/shop?category=medium-roast"
-                                >
+                                <Link className="text-link" href="/shop">
                                     Shop Medium Roast
                                     <svg
                                         className="arrow-icon"
@@ -198,10 +192,7 @@ export default function CoffeeGuide() {
                                 </ul>
                             </div>
                             <div className="flex flex-wrap items-center gap-6">
-                                <Link
-                                    className="text-link"
-                                    href="/shop?category=dark-roast"
-                                >
+                                <Link className="text-link" href="/shop">
                                     Shop Dark Roast
                                     <svg
                                         className="arrow-icon"

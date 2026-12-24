@@ -11,7 +11,7 @@ Hi {{ $customerFirstName }},
 | Item | Qty |
 |:-----|----:|
 @foreach ($items as $item)
-| {{ $item->product_name }} ({{ $item->variant_label }}) | {{ $item->quantity }} |
+| {{ $item->product_name }} ({{ $item->variant_label }}@if ($item->grind), {{ $item->grind }}@endif) | {{ $item->quantity }} |
 @endforeach
 | **Total** | **{{ $totalFormatted }}** |
 </x-mail::table>

@@ -35,7 +35,7 @@ class OrderMessageBuilder
                 "We've received your order {$ref}",
                 'Thank you — your order is in.',
                 "We've received order {$ref} and reserved your coffee.",
-                "We'll be in touch to confirm payment and delivery. You don't need to do anything else right now.",
+                "Our team will email you a quotation with shipping and payment details shortly. You don't need to do anything else right now.",
             ],
             OrderNotification::TYPE_PAYMENT_CONFIRMED => [
                 "Payment received for order {$ref}",

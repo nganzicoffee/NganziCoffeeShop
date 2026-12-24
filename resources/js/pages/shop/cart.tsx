@@ -115,7 +115,7 @@ export default function Cart() {
                                     </div>
                                     <div className="mb-3 flex justify-between text-sm text-muted">
                                         <span>Delivery</span>
-                                        <span>Calculated at checkout</span>
+                                        <span>Quoted by email</span>
                                     </div>
                                     <div className="mb-6 flex justify-between border-t border-border pt-3 font-semibold text-brown">
                                         <span>Total</span>
@@ -224,7 +224,10 @@ function CartRow({
                     >
                         {item.product.name}
                     </Link>
-                    <p className="text-sm text-muted">{item.variant_label}</p>
+                    <p className="text-sm text-muted">
+                        {item.variant_label}
+                        {item.grind_label ? ` · ${item.grind_label}` : ''}
+                    </p>
                     <p className="text-sm font-medium text-brown">
                         <ShopPrice
                             amount={item.price_minor}
@@ -319,7 +322,10 @@ function UnavailableRow({ item }: { item: Props['cart']['items'][number] }) {
                     <p className="font-semibold text-brown line-through">
                         {item.product.name}
                     </p>
-                    <p className="text-sm text-muted">{item.variant_label}</p>
+                    <p className="text-sm text-muted">
+                        {item.variant_label}
+                        {item.grind_label ? ` · ${item.grind_label}` : ''}
+                    </p>
                     <p className="text-sm font-medium text-red-600">
                         {!item.available
                             ? 'No longer available'

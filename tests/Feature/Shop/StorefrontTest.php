@@ -56,6 +56,52 @@ test('homepage shows featured published products', function () {
         ->assertDontSee('Nganzi Raw Coffee Beans');
 });
 
+test('homepage falls back to published non-raw products when none are featured', function () {
+    $category = Category::factory()->create([
+        'name' => 'Arabica',
+        'slug' => 'arabica',
+    ]);
+    Product::factory()->create([
+        'category_id' => $category->id,
+        'status' => ProductStatus::Published,
+        'featured' => false,
+        'name' => 'Live Arabica Roast',
+    ]);
+
+    $rawCategory = Category::factory()->create([
+        'name' => 'Raw Beans',
+        'slug' => 'raw-beans',
+    ]);
+    Product::factory()->create([
+        'category_id' => $rawCategory->id,
+        'status' => ProductStatus::Published,
+        'featured' => false,
+        'name' => 'Green Beans',
+        'slug' => 'raw-coffee-beans',
+    ]);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('Live Arabica Roast')
+        ->assertDontSee('Green Beans');
+});
+
+test('shop listing gracefully shows all published products for unknown category slug', function () {
+    $category = Category::factory()->create([
+        'name' => 'Robusta',
+        'slug' => 'robusta',
+    ]);
+    Product::factory()->create([
+        'category_id' => $category->id,
+        'status' => ProductStatus::Published,
+        'name' => 'Robusta Coffee',
+    ]);
+
+    $this->get('/shop?category=nonexistent-slug')
+        ->assertOk()
+        ->assertSee('Robusta Coffee');
+});
+
 /* ── Shop listing ─────────────────────────────────────────────────── */
 
 test('shop listing loads successfully', function () {

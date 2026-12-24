@@ -1,6 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { useShopCurrency } from '@/hooks/use-shop-currency';
+import { openCartDrawer } from '@/lib/cart-drawer';
 import type { Product, ProductVariant, ShopSharedProps } from '@/types';
 
 type Props = {
@@ -44,6 +45,7 @@ export default function ProductCard({ product }: Props) {
             { variant_id: currentVariant.id, quantity: 1 },
             {
                 preserveScroll: true,
+                onSuccess: () => openCartDrawer(),
                 onFinish: () => setIsAdding(false),
             },
         );
@@ -97,7 +99,8 @@ export default function ProductCard({ product }: Props) {
                         </Link>
                     </h3>
                     <p className="product-card-description text-sm text-muted">
-                        {product.description || '\u00A0'}
+                        {product.description ||
+                            'Single-origin Ugandan coffee roasted fresh in Kampala.'}
                     </p>
 
                     {/* Variant pack size options */}
@@ -184,12 +187,18 @@ export default function ProductCard({ product }: Props) {
                               ? 'Add to cart'
                               : 'Sold out'}
                         <svg
-                            className="arrow-icon"
+                            className="h-4 w-4 shrink-0"
                             viewBox="0 0 24 24"
                             fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
                             aria-hidden="true"
                         >
-                            <path d="M7 17 17 7M7 7h10v10" />
+                            <circle cx="8" cy="21" r="1" />
+                            <circle cx="19" cy="21" r="1" />
+                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
                     </button>
                     <Link

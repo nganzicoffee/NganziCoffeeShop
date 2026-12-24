@@ -199,6 +199,33 @@ test('cart summary uses server price not browser-supplied value', function () {
     expect($summary['subtotal'])->toBe(50000);
 });
 
+test('same variant with different grinds creates distinct cart lines and shares combined stock', function () {
+    $variant = publishedVariant(stock: 3, price: 1500);
+
+    $this->post('/cart', ['variant_id' => $variant->id, 'quantity' => 2, 'grind' => 'whole-bean'])
+        ->assertRedirect();
+
+    $this->post('/cart', ['variant_id' => $variant->id, 'quantity' => 2, 'grind' => 'espresso'])
+        ->assertRedirect()
+        ->assertSessionHas('toast.type', 'warning');
+
+    $items = CartItem::where('variant_id', $variant->id)->orderBy('grind')->get();
+    expect($items)->toHaveCount(2);
+    expect($items->firstWhere('grind', 'whole-bean')->quantity)->toBe(2);
+    expect($items->firstWhere('grind', 'espresso')->quantity)->toBe(1);
+});
+
+test('updating cart item from a shop page redirects back to that page for the drawer', function () {
+    [$cart, $item] = cartWithItem(stock: 5, qty: 1);
+
+    $this->withSession(['cart_session_id' => $cart->session_id])
+        ->from('/shop')
+        ->patch("/cart/{$item->id}", ['quantity' => 2])
+        ->assertRedirect('/shop');
+
+    expect($item->fresh()->quantity)->toBe(2);
+});
+
 /* ── Helpers ──────────────────────────────────────────────────────── */
 
 function publishedVariant(int $stock, int $price = 15000): ProductVariant

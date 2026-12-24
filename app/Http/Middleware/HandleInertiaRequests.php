@@ -47,8 +47,25 @@ class HandleInertiaRequests extends Middleware
             'shop' => [
                 'currency' => config('shop.currency'),
                 'usdExchangeRate' => app(ShopSettingsService::class)->usdExchangeRate(),
+                'freeDeliveryAbove' => app(ShopSettingsService::class)->integer('free_delivery_above', (int) config('shop.delivery.free_above', 0)),
             ],
             'cartCount' => fn () => app(CartService::class)->itemCount($request),
+            'cartDrawer' => function () use ($request): ?array {
+                if ($request->is('admin', 'admin/*')) {
+                    return null;
+                }
+
+                $cartService = app(CartService::class);
+                $cart = $cartService->resolveCart($request, createIfMissing: false);
+                $summary = $cart
+                    ? $cartService->summary($cart)
+                    : ['items' => [], 'subtotal' => 0, 'item_count' => 0, 'warnings' => []];
+
+                return [
+                    'cart' => $summary,
+                    'upsells' => $cartService->upsellProducts(4),
+                ];
+            },
             'flash' => [
                 'toast' => $request->session()->get('toast'),
             ],

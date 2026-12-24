@@ -13,11 +13,12 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $cart_id
  * @property int $variant_id
+ * @property string $grind
  * @property int $quantity
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['cart_id', 'variant_id', 'quantity'])]
+#[Fillable(['cart_id', 'variant_id', 'grind', 'quantity'])]
 class CartItem extends Model
 {
     /** @use HasFactory<CartItemFactory> */

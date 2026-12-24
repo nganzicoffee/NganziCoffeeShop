@@ -252,3 +252,27 @@ test('failed payment releases reserved stock without waiting for the unpaid hold
         ->and($variant->fresh()->stock)->toBe(5)
         ->and($order->fresh()->status)->toBe(OrderStatus::Cancelled);
 });
+
+test('checkout persists grind labels on order items and deducts combined stock across grinds', function () {
+    [$cart, $variant] = checkoutCart(stock: 5, quantity: 1, price: 1500);
+    $cart->items()->first()->update(['grind' => 'whole-bean']);
+    CartItem::factory()->create([
+        'cart_id' => $cart->id,
+        'variant_id' => $variant->id,
+        'grind' => 'espresso',
+        'quantity' => 2,
+    ]);
+
+    $key = str_repeat('h', 64);
+    $this->withSession([
+        'cart_session_id' => $cart->session_id,
+        'checkout.idempotency_key' => $key,
+    ])->post('/checkout', validCheckoutData($key))
+        ->assertRedirect();
+
+    $order = Order::query()->firstOrFail();
+    $grinds = $order->items()->pluck('grind')->sort()->values()->all();
+
+    expect($grinds)->toBe(['Espresso', 'Whole Bean'])
+        ->and($variant->fresh()->stock)->toBe(2);
+});

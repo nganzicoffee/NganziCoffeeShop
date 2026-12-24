@@ -34,6 +34,38 @@ const PROFILES: Record<string, CoffeeProfile> = {
         species: 'Bold Ugandan Roast',
         bestFor: 'Espresso, Moka Pot, French Press & Milk',
     },
+    'arabica-coffee': {
+        roastLevel: 3,
+        roastLabel: 'Medium Roast',
+        notes: ['Floral', 'Citrus', 'Caramel'],
+        origin: 'Komurubuga Farm, Western Uganda',
+        species: 'Single-Origin Ugandan Arabica',
+        bestFor: 'Pour-over, Drip, Everyday Black',
+    },
+    arabica: {
+        roastLevel: 3,
+        roastLabel: 'Medium Roast',
+        notes: ['Floral', 'Citrus', 'Caramel'],
+        origin: 'Komurubuga Farm, Western Uganda',
+        species: 'Single-Origin Ugandan Arabica',
+        bestFor: 'Pour-over, Drip, Everyday Black',
+    },
+    'robusta-coffee': {
+        roastLevel: 4,
+        roastLabel: 'Bold Roast',
+        notes: ['Dark chocolate', 'Roasted hazelnut', 'Rich crema'],
+        origin: 'Komurubuga Farm, Western Uganda',
+        species: 'Single-Origin Ugandan Robusta',
+        bestFor: 'Espresso, Moka Pot, Milk Drinks',
+    },
+    robusta: {
+        roastLevel: 4,
+        roastLabel: 'Bold Roast',
+        notes: ['Dark chocolate', 'Roasted hazelnut', 'Rich crema'],
+        origin: 'Komurubuga Farm, Western Uganda',
+        species: 'Single-Origin Ugandan Robusta',
+        bestFor: 'Espresso, Moka Pot, Milk Drinks',
+    },
     'raw-coffee-beans': {
         roastLevel: 0,
         roastLabel: 'Unroasted Green Beans',
@@ -44,9 +76,18 @@ const PROFILES: Record<string, CoffeeProfile> = {
     },
 };
 
+const DEFAULT_PROFILE: CoffeeProfile = {
+    roastLevel: 3,
+    roastLabel: 'Small-Batch Roast',
+    notes: ['Caramel', 'Cocoa', 'Warm spice'],
+    origin: 'Komurubuga Farm, Western Uganda',
+    species: 'Single-Origin Ugandan Coffee',
+    bestFor: 'Pour-over, French Press, Espresso',
+};
+
 export function getCoffeeProfile(
     product: Pick<Product, 'slug' | 'category'>,
-): CoffeeProfile | null {
+): CoffeeProfile {
     const direct = PROFILES[product.slug];
     if (direct) return direct;
 
@@ -54,5 +95,5 @@ export function getCoffeeProfile(
     if (categorySlug === 'raw-beans') return PROFILES['raw-coffee-beans'];
     if (PROFILES[categorySlug]) return PROFILES[categorySlug];
 
-    return null;
+    return DEFAULT_PROFILE;
 }

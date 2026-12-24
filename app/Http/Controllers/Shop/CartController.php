@@ -45,6 +45,9 @@ class CartController extends Controller
         }
 
         $quantity = $this->validateQuantity($request->input('quantity'), minimum: 1);
+        $grind = CartService::normalizeGrind(
+            is_string($request->input('grind')) ? $request->input('grind') : null,
+        );
 
         $cart = $this->cartService->resolveCart($request);
 
@@ -53,6 +56,7 @@ class CartController extends Controller
                 $cart,
                 (int) $variantId,
                 $quantity,
+                $grind,
             );
         } catch (\DomainException $e) {
             return back()->with('toast', [
@@ -94,9 +98,13 @@ class CartController extends Controller
             }
 
             $quantity = $this->validateQuantity($item['quantity'] ?? 1, minimum: 1);
+            $grind = CartService::normalizeGrind(
+                is_string($item['grind'] ?? null) ? $item['grind'] : null,
+            );
             $validatedItems[] = [
                 'variant_id' => (int) $variantId,
                 'quantity' => $quantity,
+                'grind' => $grind,
             ];
         }
 
@@ -112,6 +120,7 @@ class CartController extends Controller
                     $cart,
                     $entry['variant_id'],
                     $entry['quantity'],
+                    $entry['grind'],
                 );
                 $addedCount++;
                 if (! empty($result['warnings'])) {
@@ -171,7 +180,7 @@ class CartController extends Controller
             $message .= ' '.implode(' ', $result['warnings']);
         }
 
-        return redirect()->route('cart.show')->with('toast', [
+        return redirect()->back(fallback: route('cart.show'))->with('toast', [
             'type' => empty($result['warnings']) ? 'success' : 'warning',
             'message' => $message,
         ]);
@@ -190,7 +199,7 @@ class CartController extends Controller
 
         $this->cartService->removeItem($cartItem);
 
-        return redirect()->route('cart.show')->with('toast', [
+        return redirect()->back(fallback: route('cart.show'))->with('toast', [
             'type' => 'success',
             'message' => 'Item removed from cart.',
         ]);

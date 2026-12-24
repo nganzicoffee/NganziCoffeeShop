@@ -1,6 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { useShopCurrency } from '@/hooks/use-shop-currency';
+import { openCartDrawer } from '@/lib/cart-drawer';
 import type { Product, ProductVariant, ShopSharedProps } from '@/types';
 
 export type RoastMeta = {
@@ -74,6 +75,7 @@ export default function HomeFeaturedRoastCard({ product, meta }: Props) {
                 preserveScroll: true,
                 onSuccess: () => {
                     setCartState('added');
+                    openCartDrawer();
                     if (addedTimerRef.current !== null) {
                         window.clearTimeout(addedTimerRef.current);
                     }
