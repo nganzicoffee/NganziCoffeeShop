@@ -60,7 +60,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'roast-difference',
                 question: 'Which roast should I choose?',
-                answer: 'Light Roast is bright and floral (honey, red berry, jasmine) and shines in pour-over. Medium Roast balances caramel, orange zest, and cocoa for effortless daily brewing. Dark Roast brings bold dark chocolate and molasses depth for espresso, Moka pot, and milk drinks. Not sure? Try the Taste of Uganda Discovery Trio.',
+                answer: 'Light Roast is bright and floral (honey, red berry, jasmine) and shines in pour-over. Medium Roast balances caramel, orange zest, and cocoa for effortless daily brewing. Dark Roast brings bold dark chocolate and molasses depth for espresso, Moka pot, and milk drinks. Not sure? Email nganzicoffeeug@gmail.com and we will gladly recommend a roast for your brewing method.',
             },
             {
                 id: 'pack-sizes',
@@ -80,7 +80,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'corporate-gifting',
                 question: 'Do you offer corporate gift packs or event favours?',
-                answer: 'We prepare curated Ugandan coffee gift packs and discovery trios for teams, hospitality partners, and special events. Email nganzicoffeeug@gmail.com to plan quantities and timelines.',
+                answer: 'We prepare curated Ugandan coffee gift packs and tasting sets for teams, hospitality partners, and special events. Email nganzicoffeeug@gmail.com to plan quantities and timelines.',
             },
             {
                 id: 'wholesale-export',

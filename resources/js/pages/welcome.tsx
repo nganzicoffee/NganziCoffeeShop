@@ -1,5 +1,5 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
-import { useEffect, useRef, useState } from 'react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { useRef, useState } from 'react';
 import { AfricanMotif, type MotifName } from '@/components/shop/AfricanPattern';
 import GoogleReviewCard from '@/components/shop/GoogleReviewCard';
 import HomeFeaturedRoastCard, {
@@ -7,10 +7,8 @@ import HomeFeaturedRoastCard, {
 } from '@/components/shop/HomeFeaturedRoastCard';
 import RoastFilterTabs from '@/components/shop/RoastFilterTabs';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
-import { useShopCurrency } from '@/hooks/use-shop-currency';
 import ShopLayout from '@/layouts/shop/ShopLayout';
-import { openCartDrawer } from '@/lib/cart-drawer';
-import type { Product, ShopSharedProps } from '@/types';
+import type { Product } from '@/types';
 
 const ROAST_META_BY_SLUG: Record<string, RoastMeta> = {
     'light-roast': {
@@ -142,10 +140,6 @@ const EMAIL_ORDER_URL =
 const EMAIL_CORPORATE_URL =
     'mailto:nganzicoffeeug@gmail.com?subject=Corporate%20Gifting%20%26%20Wholesale%20Inquiry&body=Hello%20Nganzi%20Coffee%2C%0A%0AI%20would%20like%20to%20inquire%20about%20corporate%20gifting%20or%20wholesale%20orders.';
 
-const TRIO_SLUGS = ['light-roast', 'medium-roast', 'dark-roast'] as const;
-const TRIO_SIZES = ['100g', '250g'] as const;
-type TrioSize = (typeof TRIO_SIZES)[number];
-
 function getRoastMeta(product: Product): RoastMeta {
     const direct = ROAST_META_BY_SLUG[product.slug];
     if (direct) return direct;
@@ -168,28 +162,11 @@ function getFilterSlug(product: Product): string {
 export default function Welcome() {
     const { featuredProducts } = usePage<{ featuredProducts?: Product[] }>()
         .props;
-    const { formatPrice } = useShopCurrency();
-    const { shop } = usePage<{ props: ShopSharedProps }>()
-        .props as unknown as ShopSharedProps;
-    const currency = shop?.currency ?? 'EUR';
 
     const [activeFilter, setActiveFilter] = useState<string>('all');
-    const [trioSize, setTrioSize] = useState<TrioSize>('250g');
-    const [trioState, setTrioState] = useState<'idle' | 'adding' | 'added'>(
-        'idle',
-    );
-    const trioTimerRef = useRef<number | null>(null);
     const flowRef = useRef<HTMLDivElement>(null);
 
     useScrollReveal(flowRef);
-
-    useEffect(() => {
-        return () => {
-            if (trioTimerRef.current !== null) {
-                window.clearTimeout(trioTimerRef.current);
-            }
-        };
-    }, []);
 
     const rawProducts: Product[] =
         featuredProducts && featuredProducts.length > 0
@@ -222,58 +199,6 @@ export default function Welcome() {
 
     const visibleProducts =
         filteredProducts.length > 0 ? filteredProducts : products;
-
-    // Resolve live Light + Medium + Dark variants for the Taste of Uganda Trio
-    const trioVariants = TRIO_SLUGS.map((slug) => {
-        const match = products.find(
-            (p) => p.slug === slug || p.category?.slug === slug,
-        );
-        if (!match || match.id <= 0) return null;
-        return (
-            (match.variants ?? []).find(
-                (v) =>
-                    v.active &&
-                    v.stock > 0 &&
-                    v.label.toLowerCase().replace(/\s+/g, '') === trioSize,
-            ) ?? null
-        );
-    });
-    const trioReady = trioVariants.every(
-        (v): v is NonNullable<typeof v> => v !== null,
-    );
-    const trioTotalMinor = trioReady
-        ? trioVariants.reduce((sum, v) => sum + v.price_minor, 0)
-        : null;
-    const trioEmailUrl = `mailto:nganzicoffeeug@gmail.com?subject=${encodeURIComponent(`Order Inquiry: Taste of Uganda Discovery Trio (3 x ${trioSize})`)}&body=${encodeURIComponent(`Hello Nganzi Coffee,\n\nI would like to order the Taste of Uganda Discovery Trio (3 x ${trioSize}: Light, Medium & Dark Roast).`)}`;
-
-    const handleAddTrio = () => {
-        if (!trioReady || trioState === 'adding') return;
-        setTrioState('adding');
-        router.post(
-            '/cart/batch',
-            {
-                items: trioVariants.map((variant) => ({
-                    variant_id: variant.id,
-                    quantity: 1,
-                })),
-            },
-            {
-                preserveScroll: true,
-                onSuccess: () => {
-                    setTrioState('added');
-                    openCartDrawer();
-                    if (trioTimerRef.current !== null) {
-                        window.clearTimeout(trioTimerRef.current);
-                    }
-                    trioTimerRef.current = window.setTimeout(() => {
-                        setTrioState('idle');
-                    }, 1800);
-                },
-                onError: () => setTrioState('idle'),
-                onCancel: () => setTrioState('idle'),
-            },
-        );
-    };
 
     return (
         <ShopLayout bodyClassName="nganzi-home">
@@ -785,140 +710,16 @@ export default function Welcome() {
                     </div>
                 </section>
 
-                {/* 4B. TASTE OF UGANDA DISCOVERY TRIO & GIFTING */}
+                {/* 4B. CORPORATE, CAFÉ & EXPORT GIFTING */}
                 <section className="home-gifting" id="gifting">
                     <div className="container">
                         <div className="home-gifting-grid" data-reveal-group>
-                            <article
-                                className="home-trio-card"
-                                data-reveal="scale"
-                                style={
-                                    {
-                                        '--reveal-delay': '0ms',
-                                        '--reveal-dur': '500ms',
-                                    } as React.CSSProperties
-                                }
-                            >
-                                <div
-                                    className="home-trio-bags"
-                                    aria-label="Nganzi Light, Medium, and Dark Roast discovery trio"
-                                >
-                                    <img
-                                        src="/assets/images/light-roast.webp"
-                                        alt="Light Roast"
-                                        className="trio-bag-left"
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                    <img
-                                        src="/assets/images/medium-roast.webp"
-                                        alt="Medium Roast"
-                                        className="trio-bag-center"
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                    <img
-                                        src="/assets/images/dark-roast.webp"
-                                        alt="Dark Roast"
-                                        className="trio-bag-right"
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                </div>
-
-                                <div className="home-trio-content">
-                                    <h3>Taste of Uganda Discovery Trio</h3>
-                                    <p className="home-trio-copy">
-                                        Experience our full roasted spectrum in
-                                        one set — Light, Medium, and Dark roasts
-                                        from Komurubuga Farm. Ideal for gifting
-                                        or finding your daily favorite.
-                                    </p>
-
-                                    <div
-                                        className="home-trio-size-row"
-                                        role="group"
-                                        aria-label="Discovery trio pack size"
-                                    >
-                                        {TRIO_SIZES.map((size) => {
-                                            const active = trioSize === size;
-                                            return (
-                                                <button
-                                                    key={size}
-                                                    type="button"
-                                                    aria-pressed={active}
-                                                    onClick={() =>
-                                                        setTrioSize(size)
-                                                    }
-                                                    className={`home-size-pill${active ? ' is-active' : ''}`}
-                                                >
-                                                    3 × {size}
-                                                </button>
-                                            );
-                                        })}
-                                        {trioTotalMinor !== null && (
-                                            <span className="home-trio-price">
-                                                {formatPrice(
-                                                    trioTotalMinor,
-                                                    currency,
-                                                )}
-                                            </span>
-                                        )}
-                                    </div>
-                                    <div className="home-trio-actions">
-                                        {trioReady ? (
-                                            <button
-                                                type="button"
-                                                disabled={
-                                                    trioState === 'adding'
-                                                }
-                                                onClick={handleAddTrio}
-                                                className={`button button-dark${trioState === 'added' ? ' is-added' : ''}`}
-                                            >
-                                                <span
-                                                    className={`btn-label-swap${trioState === 'adding' ? ' is-swapping' : ''}`}
-                                                >
-                                                    {trioState === 'adding'
-                                                        ? 'Adding Trio…'
-                                                        : trioState === 'added'
-                                                          ? 'Added 3 Packs ✓'
-                                                          : 'Add Trio to Cart'}
-                                                </span>
-                                                <svg
-                                                    className="arrow-icon"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    aria-hidden="true"
-                                                >
-                                                    <path d="M7 17 17 7M7 7h10v10" />
-                                                </svg>
-                                            </button>
-                                        ) : (
-                                            <a
-                                                href={trioEmailUrl}
-                                                className="button button-dark"
-                                            >
-                                                Order Trio via Email
-                                                <svg
-                                                    className="arrow-icon"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    aria-hidden="true"
-                                                >
-                                                    <path d="M7 17 17 7M7 7h10v10" />
-                                                </svg>
-                                            </a>
-                                        )}
-                                    </div>
-                                </div>
-                            </article>
-
                             <article
                                 className="home-corporate-card"
                                 data-reveal="scale"
                                 style={
                                     {
-                                        '--reveal-delay': '85ms',
+                                        '--reveal-delay': '0ms',
                                         '--reveal-dur': '500ms',
                                     } as React.CSSProperties
                                 }

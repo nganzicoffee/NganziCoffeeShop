@@ -4593,7 +4593,7 @@
         text-transform: uppercase;
     }
 
-    /* ── 4B. Homepage Taste of Uganda Trio & Corporate Gifting ── */
+    /* ── 4B. Homepage Corporate, Café & Export Gifting ── */
     .home-gifting {
         position: relative;
         padding-block: clamp(42px, 5vw, 68px);
@@ -4603,18 +4603,17 @@
 
     .home-gifting-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
         gap: 24px;
         align-items: stretch;
     }
 
-    .home-trio-card,
     .home-corporate-card {
         display: grid;
-        grid-template-columns: minmax(165px, 0.72fr) minmax(0, 1fr);
+        grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1fr);
         align-items: center;
-        gap: clamp(20px, 2.5vw, 32px);
-        padding: clamp(24px, 2.8vw, 34px);
+        gap: clamp(24px, 4vw, 48px);
+        padding: clamp(28px, 3.6vw, 44px);
         border: 1px solid rgba(56, 38, 30, 0.1);
         background: #ffffff;
         box-shadow: 0 18px 44px rgba(36, 23, 13, 0.08);
@@ -4624,56 +4623,17 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 220px;
+        height: 240px;
     }
 
     .nganzi-site .home-corporate-art img {
         width: 100%;
         height: 100%;
-        max-width: 240px;
+        max-width: 260px;
         object-fit: contain;
         mix-blend-mode: multiply;
     }
 
-    .home-trio-bags {
-        position: relative;
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        height: 220px;
-    }
-
-    .nganzi-site .home-trio-bags img {
-        position: absolute;
-        bottom: 0;
-        width: auto;
-        height: 82%;
-        object-fit: contain;
-        filter: drop-shadow(0 16px 20px rgba(36, 23, 13, 0.18));
-    }
-
-    .nganzi-site .home-trio-bags .trio-bag-left {
-        left: -6%;
-        bottom: -8%;
-        height: 106%;
-        z-index: 1;
-        transform: rotate(-9deg);
-    }
-
-    .nganzi-site .home-trio-bags .trio-bag-center {
-        z-index: 3;
-        height: 92%;
-        transform: translateY(-4px);
-    }
-
-    .nganzi-site .home-trio-bags .trio-bag-right {
-        right: -2%;
-        height: 78%;
-        z-index: 2;
-        transform: rotate(9deg);
-    }
-
-    .home-trio-content h3,
     .home-corporate-card h3 {
         margin: 0 0 10px;
         color: var(--brown);
@@ -4681,42 +4641,11 @@
         line-height: 1.2;
     }
 
-    .nganzi-site .home-trio-copy,
     .nganzi-site .home-corporate-copy {
         margin: 0 0 18px;
         color: var(--brown-light);
         font-size: 0.94rem;
         line-height: 1.65;
-    }
-
-    .home-trio-size-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 18px;
-    }
-
-    .home-trio-price {
-        margin-left: 6px;
-        color: var(--brown);
-        font-family: var(--font-heading);
-        font-size: 1.12rem;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .home-trio-actions .button {
-        border-radius: 0;
-        min-height: 46px;
-        padding: 11px 22px;
-        cursor: pointer;
-    }
-
-    .home-trio-actions .button.is-added {
-        background: #2e6b43;
-        border-color: #2e6b43;
-        color: #ffffff;
     }
 
     .home-corporate-list {
@@ -5125,12 +5054,6 @@
         font-size: 0.94rem;
     }
 
-    @media (max-width: 1100px) {
-        .home-gifting-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
     @media (max-width: 960px) {
         .home-people-grid,
         .contact-wholesale-inner {
@@ -5154,19 +5077,16 @@
             grid-template-columns: 1fr;
         }
 
-        .home-trio-card,
         .home-corporate-card {
             grid-template-columns: 1fr;
         }
 
-        .home-trio-bags,
         .home-corporate-art {
             height: 185px;
             max-width: 260px;
             margin-inline: auto;
         }
 
-        .home-trio-actions .button,
         .contact-wholesale-actions .button {
             width: 100%;
         }
@@ -5379,10 +5299,6 @@
         transition: transform 240ms var(--ease-out);
     }
 
-    .home-trio-bags {
-        transition: transform 240ms var(--ease-out);
-    }
-
     @media (hover: hover) and (pointer: fine) {
         .home-roast-card:hover .home-roast-pedestal img {
             transform: translateY(var(--bag-offset-y, 0px))
@@ -5395,10 +5311,6 @@
 
         .home-corporate-card:hover .home-corporate-art img {
             transform: scale(1.03);
-        }
-
-        .home-trio-card:hover .home-trio-bags {
-            transform: scale(1.025);
         }
     }
 
@@ -5434,8 +5346,7 @@
         }
 
         .home-bento-tile:hover img,
-        .home-corporate-card:hover .home-corporate-art img,
-        .home-trio-card:hover .home-trio-bags {
+        .home-corporate-card:hover .home-corporate-art img {
             transform: none;
         }
 

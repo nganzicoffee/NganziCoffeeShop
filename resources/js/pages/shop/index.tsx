@@ -277,25 +277,25 @@ export default function ShopIndex() {
                         </div>
                     )}
 
-                    {/* Discovery Trio & Wholesale Callout */}
+                    {/* Corporate Gifting, Café Supply & Wholesale Callout */}
                     <div className="shop-trio-strip">
                         <div>
                             <h3>
-                                Taste of Uganda Discovery Set &amp; Wholesale
-                                Orders
+                                Corporate Gifting, Café Supply &amp; Wholesale
                             </h3>
                             <p>
-                                Explore our Light, Medium, and Dark roast trio,
-                                or reach out for corporate gifting, café supply,
-                                and raw green bean exports.
+                                Planning client gifts, recurring café supply, or
+                                bulk green Arabica &amp; Robusta exports? Reach
+                                out for tailored quantities and international
+                                quotes.
                             </p>
                         </div>
                         <div className="shop-trio-strip-actions">
                             <Link
-                                href="/#gifting"
+                                href="/contact#wholesale"
                                 className="button button-dark !min-h-[44px] rounded-none !px-5 !py-2.5 !text-sm"
                             >
-                                Build a Trio
+                                Wholesale &amp; Gifting
                                 <svg
                                     className="arrow-icon"
                                     viewBox="0 0 24 24"
@@ -305,11 +305,11 @@ export default function ShopIndex() {
                                     <path d="M7 17 17 7M7 7h10v10" />
                                 </svg>
                             </Link>
-                            <Link
-                                href="/contact#wholesale"
+                            <a
+                                href="mailto:nganzicoffeeug@gmail.com?subject=Wholesale%20%26%20Gifting%20Inquiry"
                                 className="text-link"
                             >
-                                Wholesale &amp; Export
+                                Email Our Team
                                 <svg
                                     className="arrow-icon arrow-right"
                                     viewBox="0 0 24 24"
@@ -318,7 +318,7 @@ export default function ShopIndex() {
                                 >
                                     <path d="M4 12h15m-6-6 6 6-6 6" />
                                 </svg>
-                            </Link>
+                            </a>
                         </div>
                     </div>
                 </div>
