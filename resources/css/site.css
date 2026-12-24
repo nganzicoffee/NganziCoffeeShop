@@ -5468,6 +5468,502 @@
             transform: none;
         }
     }
+
+    /* ── Season's Greetings Popup Modal ── */
+    @keyframes greetings-overlay-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes greetings-overlay-out {
+        from {
+            opacity: 1;
+        }
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes greetings-dialog-in {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -48%) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+
+    @keyframes greetings-dialog-out {
+        from {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        to {
+            opacity: 0;
+            transform: translate(-50%, -49%) scale(0.97);
+        }
+    }
+
+    @keyframes greetings-snow-fall {
+        0% {
+            transform: translate3d(0, -16px, 0);
+        }
+        50% {
+            transform: translate3d(var(--flake-drift, 20px), 52vh, 0);
+        }
+        100% {
+            transform: translate3d(
+                calc(var(--flake-drift, 20px) * -0.5),
+                106vh,
+                0
+            );
+        }
+    }
+
+    @keyframes greetings-art-snow-fall {
+        0% {
+            transform: translate3d(0, -12px, 0);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        50% {
+            transform: translate3d(var(--flake-drift, 14px), 240px, 0);
+        }
+        90% {
+            opacity: 0.9;
+        }
+        100% {
+            transform: translate3d(
+                calc(var(--flake-drift, 14px) * -0.5),
+                480px,
+                0
+            );
+            opacity: 0;
+        }
+    }
+
+    @keyframes greetings-twinkle {
+        0%,
+        100% {
+            opacity: 0.15;
+            transform: scale(0.65) rotate(0deg);
+        }
+        50% {
+            opacity: 0.95;
+            transform: scale(1.15) rotate(22deg);
+        }
+    }
+
+    @keyframes greetings-art-settle {
+        from {
+            transform: scale(1.05);
+        }
+        to {
+            transform: scale(1);
+        }
+    }
+
+    @keyframes greetings-item-rise {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .greetings-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(28, 18, 12, 0.62);
+        backdrop-filter: blur(5px);
+    }
+
+    .greetings-overlay[data-state='open'] {
+        animation: greetings-overlay-in 240ms var(--ease-out) both;
+    }
+
+    .greetings-overlay[data-state='closed'] {
+        animation: greetings-overlay-out 180ms var(--ease-out) both;
+    }
+
+    .greetings-snow-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 92;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .greetings-flake {
+        position: absolute;
+        top: -16px;
+        border-radius: 9999px;
+        background: radial-gradient(
+            circle at 35% 35%,
+            #ffffff 0%,
+            rgba(255, 255, 255, 0.72) 65%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        animation-name: greetings-snow-fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        will-change: transform;
+    }
+
+    .greetings-dialog {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        z-index: 95;
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        width: min(780px, calc(100% - 32px));
+        max-height: 90svh;
+        overflow: hidden;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(255, 248, 238, 0.22);
+        background: var(--cream);
+        color: var(--text);
+        font-family: var(--font-body);
+        box-shadow:
+            0 32px 84px rgba(18, 10, 6, 0.48),
+            0 0 0 1px rgba(242, 149, 32, 0.14);
+        outline: none;
+    }
+
+    .greetings-dialog[data-state='open'] {
+        animation: greetings-dialog-in 320ms var(--ease-out) both;
+    }
+
+    .greetings-dialog[data-state='closed'] {
+        animation: greetings-dialog-out 200ms var(--ease-out) both;
+    }
+
+    .greetings-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--border);
+        background: rgba(255, 248, 238, 0.92);
+        color: var(--brown);
+        cursor: pointer;
+        transition:
+            background-color var(--dur-fast) ease,
+            border-color var(--dur-fast) ease,
+            color var(--dur-fast) ease,
+            transform var(--dur-fast) var(--ease-out);
+    }
+
+    .greetings-close:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 2px;
+    }
+
+    .greetings-close:active {
+        transform: scale(0.95);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .greetings-close:hover {
+            border-color: var(--orange);
+            background: var(--orange);
+            color: var(--brown);
+        }
+    }
+
+    .greetings-art {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ebf2f7;
+        overflow: hidden;
+    }
+
+    .greetings-art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .greetings-dialog[data-state='open'] .greetings-art img {
+        animation: greetings-art-settle 520ms var(--ease-out) both;
+    }
+
+    .greetings-art-snow,
+    .greetings-art-sparkles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .greetings-art-flake {
+        position: absolute;
+        top: -12px;
+        border-radius: 9999px;
+        background: radial-gradient(
+            circle at 35% 35%,
+            #ffffff 0%,
+            rgba(220, 235, 248, 0.85) 60%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        box-shadow: 0 0 4px rgba(56, 38, 30, 0.14);
+        animation-name: greetings-art-snow-fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        will-change: transform, opacity;
+    }
+
+    .greetings-sparkle {
+        position: absolute;
+        pointer-events: none;
+        color: var(--orange);
+        filter: drop-shadow(0 0 6px rgba(242, 149, 32, 0.55));
+        animation-name: greetings-twinkle;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        will-change: transform, opacity;
+    }
+
+    .greetings-sparkle.is-light {
+        color: #ffffff;
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+    }
+
+    .greetings-body {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(32px, 4.5vw, 48px) clamp(28px, 4.2vw, 44px);
+        background: var(--cream);
+    }
+
+    .greetings-body::before {
+        content: '';
+        position: absolute;
+        inset: 14px;
+        border: 1px solid rgba(228, 219, 207, 0.85);
+        pointer-events: none;
+    }
+
+    .greetings-body > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .greetings-dialog[data-state='open'] .greetings-stagger-1 {
+        animation: greetings-item-rise 360ms var(--ease-out) 80ms both;
+    }
+
+    .greetings-dialog[data-state='open'] .greetings-stagger-2 {
+        animation: greetings-item-rise 360ms var(--ease-out) 135ms both;
+    }
+
+    .greetings-dialog[data-state='open'] .greetings-stagger-3 {
+        animation: greetings-item-rise 360ms var(--ease-out) 190ms both;
+    }
+
+    .greetings-dialog[data-state='open'] .greetings-stagger-4 {
+        animation: greetings-item-rise 360ms var(--ease-out) 240ms both;
+    }
+
+    .greetings-dialog[data-state='open'] .greetings-stagger-5 {
+        animation: greetings-item-rise 360ms var(--ease-out) 290ms both;
+    }
+
+    .greetings-logo {
+        position: relative;
+        width: 148px;
+        height: 48px;
+        overflow: hidden;
+        margin-bottom: 18px;
+    }
+
+    .greetings-logo img {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        display: block;
+        width: 148px;
+        height: 148px;
+        object-fit: contain;
+        transform: translateY(-50%);
+    }
+
+    .greetings-title {
+        margin: 0 0 14px;
+        color: var(--brown);
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 3vw, 2.35rem);
+        font-weight: 400;
+        line-height: 1.12;
+        letter-spacing: 0.01em;
+    }
+
+    .greetings-copy {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .greetings-signature {
+        margin: 0 0 22px;
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .greetings-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .greetings-cta {
+        transition:
+            background-color var(--dur-fast) ease,
+            color var(--dur-fast) ease,
+            border-color var(--dur-fast) ease,
+            transform var(--dur-fast) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .greetings-cta:hover {
+            border-color: var(--orange);
+            background: var(--orange);
+            color: var(--brown);
+        }
+    }
+
+    .greetings-dismiss-link {
+        border: 0;
+        border-bottom: 1px solid var(--border);
+        background: transparent;
+        padding: 4px 0;
+        color: var(--muted);
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+            color var(--dur-fast) ease,
+            border-color var(--dur-fast) ease;
+    }
+
+    .greetings-dismiss-link:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .greetings-dismiss-link:hover {
+            color: var(--brown);
+            border-bottom-color: var(--orange);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .greetings-dialog {
+            grid-template-columns: 1fr;
+            overflow-y: auto;
+        }
+
+        .greetings-art {
+            max-height: 250px;
+        }
+
+        .greetings-art img {
+            max-height: 250px;
+        }
+
+        .greetings-body {
+            padding: 28px 24px 30px;
+        }
+
+        .greetings-body::before {
+            inset: 10px;
+        }
+
+        .greetings-logo {
+            width: 128px;
+            height: 42px;
+            margin-bottom: 14px;
+        }
+
+        .greetings-logo img {
+            width: 128px;
+            height: 128px;
+        }
+
+        .greetings-actions .button {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .greetings-snow-layer,
+        .greetings-art-snow,
+        .greetings-art-sparkles {
+            display: none;
+        }
+
+        .greetings-dialog[data-state='open'] .greetings-art img,
+        .greetings-dialog[data-state='open'] .greetings-stagger-1,
+        .greetings-dialog[data-state='open'] .greetings-stagger-2,
+        .greetings-dialog[data-state='open'] .greetings-stagger-3,
+        .greetings-dialog[data-state='open'] .greetings-stagger-4,
+        .greetings-dialog[data-state='open'] .greetings-stagger-5 {
+            animation: none;
+        }
+
+        .greetings-overlay[data-state='open'],
+        .greetings-overlay[data-state='closed'],
+        .greetings-dialog[data-state='open'],
+        .greetings-dialog[data-state='closed'] {
+            animation-name: greetings-fade-reduced;
+            animation-duration: 160ms;
+            animation-timing-function: ease;
+        }
+
+        .greetings-dialog[data-state='closed'],
+        .greetings-overlay[data-state='closed'] {
+            animation-direction: reverse;
+        }
+
+        @keyframes greetings-fade-reduced {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    }
 }
 
 @layer utilities {
