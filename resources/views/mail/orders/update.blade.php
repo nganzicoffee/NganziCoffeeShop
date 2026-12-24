@@ -24,6 +24,14 @@ Hi {{ $customerFirstName }},
 View your order
 </x-mail::button>
 
+@if (! empty($googleReviewUrl))
+<x-mail::panel>
+**Enjoying your Nganzi Coffee?** Share a quick review on Google to help fellow coffee lovers discover Uganda's highlands.
+
+[Leave a Google Review →]({{ $googleReviewUrl }})
+</x-mail::panel>
+@endif
+
 @if ($supportEmail || $supportPhone)
 Questions? Contact us at
 @if ($supportEmail){{ $supportEmail }}@endif

@@ -25,6 +25,7 @@ class OrderUpdateMail extends Mailable
         public array $message,
         public string $shortReference,
         public string $totalFormatted,
+        public ?string $googleReviewUrl = null,
     ) {}
 
     public function envelope(): Envelope
@@ -50,6 +51,7 @@ class OrderUpdateMail extends Mailable
                 ]),
                 'supportEmail' => config('shop.support.email'),
                 'supportPhone' => config('shop.support.phone'),
+                'googleReviewUrl' => $this->googleReviewUrl,
             ],
         );
     }

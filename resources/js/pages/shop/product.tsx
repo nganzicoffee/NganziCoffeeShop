@@ -1,5 +1,6 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import ShopLayout from '@/layouts/shop/ShopLayout';
+import GoogleReviewCard from '@/components/shop/GoogleReviewCard';
 import ProductCard from '@/components/shop/ProductCard';
 import ShopPrice from '@/components/shop/ShopPrice';
 import { getCoffeeProfile } from '@/lib/coffee-profiles';
@@ -597,6 +598,11 @@ export default function ProductShow() {
                             </p>
                         </div>
                     </div>
+
+                    <GoogleReviewCard
+                        variant="pdp"
+                        productName={product.name}
+                    />
                 </div>
             </section>
 

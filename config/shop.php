@@ -33,6 +33,9 @@ return [
     // URL of the main Nganzi marketing website, used for cross-links in the shop.
     'marketing_site_url' => env('MARKETING_SITE_URL', 'https://nganzicoffee.com'),
 
+    // Google Business Profile review link shown on storefront CTAs and delivered-order emails.
+    'google_review_url' => env('SHOP_GOOGLE_REVIEW_URL', 'https://g.page/r/CQsareAzqRPNEAE/review'),
+
     /*
     |--------------------------------------------------------------------------
     | Customer support contact — UNCONFIRMED

@@ -42,6 +42,7 @@ class StoreSettingsController extends Controller
                 'tax_enabled' => $settings->boolean('tax_enabled', (bool) config('shop.tax.enabled', false)),
                 'tax_rate' => $settings->decimal('tax_rate', (float) config('shop.tax.rate', 0)),
                 'tax_inclusive' => $settings->boolean('tax_inclusive', (bool) config('shop.tax.inclusive', true)),
+                'google_review_url' => $settings->googleReviewUrl(),
             ],
         ]);
     }
@@ -58,6 +59,7 @@ class StoreSettingsController extends Controller
             'tax_enabled' => ['required', 'boolean'],
             'tax_rate' => ['required', 'numeric', 'between:0,1'],
             'tax_inclusive' => ['required', 'boolean'],
+            'google_review_url' => ['sometimes', 'nullable', 'url:http,https', 'max:500'],
         ]);
 
         $areas = array_values(array_unique(array_filter(array_map('trim', explode(',', $data['delivery_areas'] ?? '')))));
@@ -78,6 +80,9 @@ class StoreSettingsController extends Controller
         ];
         if (array_key_exists('usd_exchange_rate', $data)) {
             $values['usd_exchange_rate'] = (string) $data['usd_exchange_rate'];
+        }
+        if (array_key_exists('google_review_url', $data)) {
+            $values['google_review_url'] = trim((string) ($data['google_review_url'] ?? ''));
         }
 
         DB::transaction(function () use ($values, $request): void {

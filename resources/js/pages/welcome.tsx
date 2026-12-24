@@ -1,6 +1,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { AfricanMotif, type MotifName } from '@/components/shop/AfricanPattern';
+import GoogleReviewCard from '@/components/shop/GoogleReviewCard';
 import HomeFeaturedRoastCard, {
     type RoastMeta,
 } from '@/components/shop/HomeFeaturedRoastCard';
@@ -1225,6 +1226,9 @@ export default function Welcome() {
                         </div>
                     </div>
                 </section>
+
+                {/* 5C. GOOGLE BUSINESS PROFILE REVIEWS */}
+                <GoogleReviewCard variant="home" />
 
                 {/* 6. QUICK ORDERING PATHWAYS */}
                 <section className="home-order-cta" id="order-paths">

@@ -25,6 +25,7 @@ export type ShopSharedProps = {
         currency: string;
         usdExchangeRate?: number;
         freeDeliveryAbove?: number;
+        googleReviewUrl?: string;
     };
     cartCount: number;
     cartDrawer?: {

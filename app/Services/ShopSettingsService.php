@@ -11,6 +11,17 @@ class ShopSettingsService
         return max(0, $this->decimal('usd_exchange_rate', 0));
     }
 
+    public function googleReviewUrl(): string
+    {
+        $value = StoreSetting::get('google_review_url');
+
+        if ($value === null) {
+            return trim((string) config('shop.google_review_url', ''));
+        }
+
+        return trim((string) $value);
+    }
+
     public function deliveryFee(int $subtotal): int
     {
         $freeAbove = $this->integer('free_delivery_above', (int) config('shop.delivery.free_above', 0));

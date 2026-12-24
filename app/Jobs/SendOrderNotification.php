@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Enums\OrderStatus;
 use App\Mail\AdminNewOrderMail;
 use App\Mail\OrderUpdateMail;
 use App\Models\OrderNotification;
@@ -9,6 +10,7 @@ use App\Models\User;
 use App\Services\Notifications\NotificationRedactor;
 use App\Services\Notifications\OrderMessageBuilder;
 use App\Services\Notifications\SmsSender;
+use App\Services\ShopSettingsService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\DB;
@@ -105,11 +107,21 @@ class SendOrderNotification implements ShouldQueue
                     return;
                 }
 
+                $googleReviewUrl = null;
+                if (
+                    $notification->type === OrderNotification::TYPE_STATUS_UPDATED
+                    && ($notification->context['to'] ?? '') === OrderStatus::Completed->value
+                ) {
+                    $configuredReviewUrl = app(ShopSettingsService::class)->googleReviewUrl();
+                    $googleReviewUrl = $configuredReviewUrl !== '' ? $configuredReviewUrl : null;
+                }
+
                 Mail::to($order->customer_email)->send(new OrderUpdateMail(
                     order: $order,
                     message: $copy,
                     shortReference: $builder->shortReference($order),
                     totalFormatted: $builder->money($order->total_minor, $order->currency),
+                    googleReviewUrl: $googleReviewUrl,
                 ));
             } elseif ($notification->channel === 'sms') {
                 if (empty($order->customer_phone)) {

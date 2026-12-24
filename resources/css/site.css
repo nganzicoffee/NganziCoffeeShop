@@ -6433,6 +6433,136 @@
         font-size: 0.72rem;
         font-weight: 600;
     }
+
+    /* ── Google Business Profile Review CTAs ── */
+    .home-reviews {
+        background: var(--cream);
+        padding-block: clamp(32px, 5vw, 56px);
+    }
+
+    .google-review-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(20px, 4vw, 48px);
+        border: 1px solid var(--border);
+        border-radius: 0;
+    }
+
+    .google-review-card.is-pdp {
+        margin-top: 28px;
+        padding: clamp(22px, 3vw, 32px) clamp(22px, 3.5vw, 38px);
+        background: #ffffff;
+        box-shadow: 0 12px 30px rgba(36, 23, 13, 0.06);
+    }
+
+    .google-review-card.is-home {
+        padding: clamp(28px, 4vw, 44px) clamp(24px, 4.5vw, 52px);
+        border-color: rgba(255, 248, 238, 0.14);
+        background: var(--brown);
+        color: var(--cream);
+    }
+
+    .google-review-copy {
+        max-width: 620px;
+    }
+
+    .google-review-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .google-review-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .google-review-card.is-home .google-review-badge {
+        color: rgba(255, 248, 238, 0.8);
+    }
+
+    .google-review-g-mark {
+        display: block;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .google-review-stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        color: var(--orange);
+    }
+
+    .google-review-stars svg {
+        display: block;
+        width: 15px;
+        height: 15px;
+    }
+
+    .google-review-card.is-pdp h3 {
+        margin: 0 0 8px;
+        color: var(--brown);
+        font-family: var(--font-heading);
+        font-size: clamp(1.15rem, 2vw, 1.45rem);
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .google-review-card.is-pdp p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.65;
+    }
+
+    .google-review-card.is-home h2 {
+        margin: 0 0 10px;
+        color: var(--cream);
+        font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+        line-height: 1.1;
+    }
+
+    .google-review-card.is-home p {
+        margin: 0;
+        color: rgba(255, 248, 238, 0.82);
+        font-size: 0.98rem;
+        line-height: 1.7;
+    }
+
+    .google-review-action {
+        flex-shrink: 0;
+    }
+
+    .google-review-action .button {
+        white-space: nowrap;
+    }
+
+    @media (max-width: 780px) {
+        .google-review-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .google-review-action {
+            width: 100%;
+        }
+
+        .google-review-action .button {
+            width: 100%;
+            justify-content: center;
+        }
+    }
 }
 
 @layer utilities {

@@ -37,6 +37,8 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $shopSettings = app(ShopSettingsService::class);
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
@@ -46,8 +48,9 @@ class HandleInertiaRequests extends Middleware
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'shop' => [
                 'currency' => config('shop.currency'),
-                'usdExchangeRate' => app(ShopSettingsService::class)->usdExchangeRate(),
-                'freeDeliveryAbove' => app(ShopSettingsService::class)->integer('free_delivery_above', (int) config('shop.delivery.free_above', 0)),
+                'usdExchangeRate' => $shopSettings->usdExchangeRate(),
+                'freeDeliveryAbove' => $shopSettings->integer('free_delivery_above', (int) config('shop.delivery.free_above', 0)),
+                'googleReviewUrl' => $shopSettings->googleReviewUrl(),
             ],
             'cartCount' => fn () => app(CartService::class)->itemCount($request),
             'cartDrawer' => function () use ($request): ?array {

@@ -15,6 +15,7 @@ use App\Models\OrderNotification;
 use App\Models\OrderStatusHistory;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\StoreSetting;
 use App\Models\User;
 use App\Services\Notifications\OrderMessageBuilder;
 use App\Services\Notifications\OrderNotificationService;
@@ -471,4 +472,48 @@ test('new order sends email alert to configured admin roles and is idempotent', 
     Mail::assertNotSent(AdminNewOrderMail::class, fn (AdminNewOrderMail $mail) => $mail->hasTo($inventoryManager->email));
     Mail::assertNotSent(AdminNewOrderMail::class, fn (AdminNewOrderMail $mail) => $mail->hasTo($reporting->email));
     Mail::assertNotSent(AdminNewOrderMail::class, fn (AdminNewOrderMail $mail) => $mail->hasTo($customer->email));
+});
+
+test('delivered order email includes Google review link only on completion when configured', function () {
+    Mail::fake();
+    config()->set('shop.google_review_url', 'https://g.page/r/CQsareAzqRPNEAE/review');
+
+    $staff = User::factory()->orderManager()->create();
+    $order = createOrderWithItem(['status' => OrderStatus::Dispatched]);
+    $statusService = app(OrderStatusService::class);
+
+    // Order received email must not include Google review CTA
+    app(OrderNotificationService::class)->sendOrderReceived($order);
+    Mail::assertSent(OrderUpdateMail::class, function (OrderUpdateMail $mail) {
+        return $mail->googleReviewUrl === null
+            && ! str_contains($mail->render(), 'Leave a Google Review');
+    });
+
+    // Dispatched status email must not include Google review CTA
+    $dispatchOrder = createOrderWithItem(['status' => OrderStatus::ReadyToDispatch]);
+    $statusService->transition($dispatchOrder, OrderStatus::Dispatched, $staff, 'With rider');
+    Mail::assertSent(OrderUpdateMail::class, function (OrderUpdateMail $mail) use ($dispatchOrder) {
+        return $mail->order->is($dispatchOrder)
+            && $mail->googleReviewUrl === null
+            && ! str_contains($mail->render(), 'g.page/r/CQsareAzqRPNEAE/review');
+    });
+
+    // Completed (delivered) email includes the Google review link
+    $statusService->transition($order->fresh(), OrderStatus::Completed, $staff, 'Delivered');
+    Mail::assertSent(OrderUpdateMail::class, function (OrderUpdateMail $mail) use ($order) {
+        return $mail->order->is($order)
+            && $mail->googleReviewUrl === 'https://g.page/r/CQsareAzqRPNEAE/review'
+            && str_contains($mail->render(), 'Leave a Google Review')
+            && str_contains($mail->render(), 'https://g.page/r/CQsareAzqRPNEAE/review');
+    });
+
+    // Clearing the setting hides the review CTA even for newly delivered orders
+    StoreSetting::set('google_review_url', '');
+    $orderWithoutReview = createOrderWithItem(['status' => OrderStatus::Dispatched]);
+    $statusService->transition($orderWithoutReview, OrderStatus::Completed, $staff, 'Delivered');
+    Mail::assertSent(OrderUpdateMail::class, function (OrderUpdateMail $mail) use ($orderWithoutReview) {
+        return $mail->order->is($orderWithoutReview)
+            && $mail->googleReviewUrl === null
+            && ! str_contains($mail->render(), 'Leave a Google Review');
+    });
 });

@@ -10,6 +10,7 @@ type SettingsData = {
     tax_enabled: boolean;
     tax_rate: number;
     tax_inclusive: boolean;
+    google_review_url: string;
 };
 
 type Props = {
@@ -36,6 +37,7 @@ export default function StoreSettings({
         tax_enabled: settings.tax_enabled,
         tax_rate: settings.tax_rate,
         tax_inclusive: settings.tax_inclusive,
+        google_review_url: settings.google_review_url ?? '',
     });
 
     function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -52,8 +54,8 @@ export default function StoreSettings({
                         Store Settings
                     </h1>
                     <p className="mt-1 text-sm text-muted">
-                        Delivery rules, stock reservation timeout, and tax
-                        configuration.
+                        Delivery rules, stock reservation timeout, tax, and
+                        customer reviews.
                     </p>
                 </div>
 
@@ -298,6 +300,55 @@ export default function StoreSettings({
                             >
                                 Product prices are tax-inclusive
                             </label>
+                        </div>
+                    </section>
+
+                    {/* Google Reviews Section */}
+                    <section className="space-y-4 border-t border-border pt-5">
+                        <h2 className="border-b border-border pb-2.5 text-sm font-bold text-brown">
+                            Google Reviews
+                        </h2>
+
+                        <div className="grid gap-1.5">
+                            <label
+                                className="text-xs font-semibold text-brown"
+                                htmlFor="google_review_url"
+                            >
+                                Google Business Profile Review URL
+                            </label>
+                            <input
+                                id="google_review_url"
+                                type="url"
+                                className="nganzi-input h-9 text-sm"
+                                value={form.data.google_review_url}
+                                onChange={(e) =>
+                                    form.setData(
+                                        'google_review_url',
+                                        e.target.value,
+                                    )
+                                }
+                                placeholder="https://g.page/r/.../review"
+                            />
+                            <p className="text-xs text-muted">
+                                Shown on the homepage, product pages, and
+                                delivered-order emails. Leave blank to hide
+                                review prompts.
+                            </p>
+                            {form.data.google_review_url.trim() !== '' && (
+                                <a
+                                    href={form.data.google_review_url.trim()}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-fit text-xs font-semibold text-orange-hover underline"
+                                >
+                                    Test review link ↗
+                                </a>
+                            )}
+                            {form.errors.google_review_url && (
+                                <p className="text-xs text-red-600">
+                                    {form.errors.google_review_url}
+                                </p>
+                            )}
                         </div>
                     </section>
 

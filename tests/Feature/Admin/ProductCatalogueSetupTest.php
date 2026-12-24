@@ -97,3 +97,34 @@ test('owner controls exchange rate and storefront exposes it', function () {
     $this->actingAs($reporter)->put('/admin/settings', [...$data, 'usd_exchange_rate' => 1])->assertForbidden();
     expect((float) StoreSetting::get('usd_exchange_rate'))->toBe(4000.0);
 });
+
+test('owner controls Google review URL and storefront exposes it', function () {
+    $owner = User::factory()->create(['role' => StaffRole::Owner]);
+    $baseData = [
+        'delivery_fee' => 0, 'free_delivery_above' => 0, 'delivery_areas' => '', 'reservation_hours' => 24,
+        'tax_enabled' => false, 'tax_rate' => 0, 'tax_inclusive' => true,
+    ];
+
+    // Default config fallback is exposed when no setting override exists
+    $this->get('/shop')->assertInertia(fn ($page) => $page->where('shop.googleReviewUrl', 'https://g.page/r/CQsareAzqRPNEAE/review'));
+
+    // Invalid URL fails validation
+    $this->actingAs($owner)
+        ->put('/admin/settings', [...$baseData, 'google_review_url' => 'not-a-valid-url'])
+        ->assertSessionHasErrors('google_review_url');
+
+    // Valid URL saves and is shared with the storefront
+    $customUrl = 'https://g.page/r/CustomReviewLink/review';
+    $this->actingAs($owner)
+        ->put('/admin/settings', [...$baseData, 'google_review_url' => $customUrl])
+        ->assertSessionHasNoErrors();
+    expect(StoreSetting::get('google_review_url'))->toBe($customUrl);
+    $this->get('/shop')->assertInertia(fn ($page) => $page->where('shop.googleReviewUrl', $customUrl));
+
+    // Clearing the URL persists empty string and does not fall back to default
+    $this->actingAs($owner)
+        ->put('/admin/settings', [...$baseData, 'google_review_url' => ''])
+        ->assertSessionHasNoErrors();
+    expect(StoreSetting::get('google_review_url'))->toBe('');
+    $this->get('/shop')->assertInertia(fn ($page) => $page->where('shop.googleReviewUrl', ''));
+});
