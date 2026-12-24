@@ -19,8 +19,10 @@ class ShopController extends Controller
         ])
             ->published()
             ->featured()
+            ->where('slug', '!=', 'raw-coffee-beans')
+            ->whereDoesntHave('category', fn ($q) => $q->where('slug', 'raw-beans'))
             ->latest()
-            ->take(4)
+            ->take(3)
             ->get();
 
         $categories = Category::withCount(['products' => fn ($q) => $q->published()])

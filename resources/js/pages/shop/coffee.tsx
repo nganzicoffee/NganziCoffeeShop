@@ -5,26 +5,24 @@ export default function CoffeeGuide() {
     return (
         <ShopLayout bodyClassName="coffee-page-body">
             <Head>
-                <title>
-                    Ugandan Coffee Roast Guide & Green Beans | Nganzi Coffee
-                </title>
+                <title>Ugandan Coffee Roast Guide | Nganzi Coffee</title>
                 <meta
                     name="description"
-                    content="Explore Nganzi Coffee roast profiles: Light, Medium, Dark roasts and raw green beans from Komurubuga Farm. Discover tasting notes and ideal brew methods."
+                    content="Explore Nganzi Coffee roast profiles: Light, Medium, and Dark roasts from Komurubuga Farm. Discover tasting notes and ideal brew methods."
                 />
                 <meta
                     name="keywords"
-                    content="coffee roast guide, ugandan arabica, ugandan robusta, green coffee beans, light roast coffee, medium roast, dark roast, specialty coffee uganda"
+                    content="coffee roast guide, ugandan arabica, ugandan robusta, light roast coffee, medium roast, dark roast, specialty coffee uganda"
                 />
                 <link rel="canonical" href="/coffee" />
                 <meta property="og:type" content="article" />
                 <meta
                     property="og:title"
-                    content="Ugandan Coffee Roast Guide & Green Beans | Nganzi Coffee"
+                    content="Ugandan Coffee Roast Guide | Nganzi Coffee"
                 />
                 <meta
                     property="og:description"
-                    content="Discover our roast spectrum: Light, Medium, Dark roasts and green beans from Komurubuga Farm. Learn the tasting notes and best brewing rituals."
+                    content="Discover our roast spectrum: Light, Medium, and Dark roasts from Komurubuga Farm. Learn the tasting notes and best brewing rituals."
                 />
                 <meta
                     property="og:image"
@@ -42,13 +40,12 @@ export default function CoffeeGuide() {
                 <div className="hero-overlay" />
                 <div className="coffee-guide-intro container">
                     <h1>
-                        Roasted coffee and raw beans from{' '}
+                        Roasted coffee from{' '}
                         <span className="script-accent">Uganda.</span>
                     </h1>
                     <p>
-                        Explore our Light, Medium, and Dark roasts, or ask us
-                        about raw coffee beans available in Robusta and Arabica
-                        varieties.
+                        Explore our Light, Medium, and Dark roasts from
+                        Komurubuga Farm, small-batch roasted in Kampala.
                     </p>
                 </div>
             </section>
@@ -217,57 +214,6 @@ export default function CoffeeGuide() {
                                 </Link>
                                 <Link className="text-link" href="/contact">
                                     Ask about Dark Roast
-                                    <svg
-                                        className="arrow-icon"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M4 12h15m-6-6 6 6-6 6" />
-                                    </svg>
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article
-                    className="roast-profile roast-profile-raw"
-                    id="raw-coffee-beans"
-                >
-                    <div className="roast-profile-inner roast-profile-reverse container">
-                        <div className="roast-image">
-                            <img
-                                src="/assets/images/raw-beans.webp"
-                                alt="Bag of raw green coffee beans"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </div>
-                        <div className="roast-copy">
-                            <h2>Raw Coffee Beans</h2>
-                            <p className="roast-description">
-                                Raw coffee beans are available in both Robusta
-                                and Arabica varieties. Get in touch to ask about
-                                the options.
-                            </p>
-                            <div className="mt-6 flex flex-wrap items-center gap-6">
-                                <Link
-                                    className="text-link"
-                                    href="/shop?category=raw-beans"
-                                >
-                                    Shop Raw Coffee Beans
-                                    <svg
-                                        className="arrow-icon"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M4 12h15m-6-6 6 6-6 6" />
-                                    </svg>
-                                </Link>
-                                <Link className="text-link" href="/contact">
-                                    Ask about Raw Coffee Beans
                                     <svg
                                         className="arrow-icon"
                                         viewBox="0 0 24 24"

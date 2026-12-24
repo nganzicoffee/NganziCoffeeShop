@@ -75,7 +75,7 @@ export default function About() {
                         <p>
                             Nganzi Quality Investments Ltd, trading as Nganzi
                             Coffee, has been growing and processing Arabica and
-                            Robusta since December 2020. Our work spans
+                            Robusta since December 1975. Our work spans
                             approximately 50 acres of farmland across Mubende
                             and Kibaale districts. Our coffee is grown at
                             Komurubuga Coffee Farm.
@@ -120,7 +120,7 @@ export default function About() {
                             </p>
                         </div>
                         <p>
-                            Founded in 2020, Nganzi is a Ugandan-owned
+                            Founded in 1975, Nganzi is a Ugandan-owned
                             agricultural export company connecting premium
                             Arabica and Robusta from Uganda and the Democratic
                             Republic of Congo with coffee partners and consumers
@@ -312,7 +312,7 @@ export default function About() {
                                 <dt>50-Acre Komurubuga Farm</dt>
                                 <dd>
                                     Cultivating Arabica &amp; Robusta across
-                                    Mubende &amp; Kibaale since 2020.
+                                    Mubende &amp; Kibaale since 1975.
                                 </dd>
                             </div>
                         </dl>

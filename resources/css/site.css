@@ -2120,13 +2120,11 @@
         background: var(--paper);
     }
 
-    .roast-profile-medium,
-    .roast-profile-raw {
+    .roast-profile-medium {
         background: var(--cream);
     }
 
-    .roast-profile-medium .roast-image,
-    .roast-profile-raw .roast-image {
+    .roast-profile-medium .roast-image {
         background: transparent;
     }
 
@@ -3902,7 +3900,7 @@
 
     .home-roast-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 22px;
         align-items: stretch;
     }
@@ -4342,13 +4340,11 @@
     }
 
     /* ── Responsive ── */
-    @media (max-width: 1100px) {
-        .home-roast-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
     @media (max-width: 900px) {
+        .home-roast-grid {
+            grid-template-columns: 1fr;
+        }
+
         .home-origin-grid,
         .home-order-grid {
             grid-template-columns: 1fr;

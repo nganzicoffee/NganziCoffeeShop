@@ -34,14 +34,6 @@ const ROAST_META_BY_SLUG: Record<string, RoastMeta> = {
         bagScale: 1,
         bagOffsetY: 0,
     },
-    'raw-coffee-beans': {
-        notes: ['Arabica', 'Robusta', 'Unroasted'],
-        fallbackImage: '/assets/images/raw-beans.webp',
-        shortCopy:
-            'Farm-direct green beans ready for home roasters and export.',
-        bagScale: 0.9,
-        bagOffsetY: 0,
-    },
 };
 
 const FALLBACK_PRODUCTS: Product[] = [
@@ -90,21 +82,6 @@ const FALLBACK_PRODUCTS: Product[] = [
         variants: [],
         images: [],
     },
-    {
-        id: -4,
-        name: 'Nganzi Raw Coffee Beans',
-        slug: 'raw-coffee-beans',
-        description:
-            'Unroasted single-origin Arabica and Robusta green beans from Komurubuga Farm.',
-        status: 'published',
-        featured: true,
-        seo_title: null,
-        seo_description: null,
-        category_id: 4,
-        category: { id: 4, name: 'Raw Beans', slug: 'raw-beans' },
-        variants: [],
-        images: [],
-    },
 ];
 
 const ROAST_FILTERS = [
@@ -112,7 +89,6 @@ const ROAST_FILTERS = [
     { key: 'light-roast', label: 'Light Roast' },
     { key: 'medium-roast', label: 'Medium Roast' },
     { key: 'dark-roast', label: 'Dark Roast' },
-    { key: 'raw-beans', label: 'Raw Beans' },
 ] as const;
 
 const CRAFT_PILLARS: { title: string; copy: string; motif: MotifName }[] = [
@@ -147,7 +123,6 @@ function getRoastMeta(product: Product): RoastMeta {
     const direct = ROAST_META_BY_SLUG[product.slug];
     if (direct) return direct;
     const catSlug = product.category?.slug ?? '';
-    if (catSlug === 'raw-beans') return ROAST_META_BY_SLUG['raw-coffee-beans'];
     if (ROAST_META_BY_SLUG[catSlug]) return ROAST_META_BY_SLUG[catSlug];
     return {
         notes: ['Western Uganda', 'Small-batch'],
@@ -160,7 +135,6 @@ function getRoastMeta(product: Product): RoastMeta {
 
 function getFilterSlug(product: Product): string {
     if (product.category?.slug) return product.category.slug;
-    if (product.slug === 'raw-coffee-beans') return 'raw-beans';
     return product.slug;
 }
 
@@ -190,10 +164,16 @@ export default function Welcome() {
         };
     }, []);
 
-    const products: Product[] =
+    const rawProducts: Product[] =
         featuredProducts && featuredProducts.length > 0
             ? featuredProducts
             : FALLBACK_PRODUCTS;
+
+    const products = rawProducts.filter(
+        (p) =>
+            p.slug !== 'raw-coffee-beans' &&
+            p.category?.slug !== 'raw-beans',
+    );
 
     const filteredProducts =
         activeFilter === 'all'
@@ -263,7 +243,7 @@ export default function Welcome() {
                 </title>
                 <meta
                     name="description"
-                    content="Discover bold, aromatic single-origin coffee from Uganda's volcanic highlands. Hand-picked at Komurubuga Farm and small-batch roasted in Kampala. Shop Light, Medium, Dark roasts and raw green beans online."
+                    content="Discover bold, aromatic single-origin coffee from Uganda's volcanic highlands. Hand-picked at Komurubuga Farm and small-batch roasted in Kampala. Shop Light, Medium, and Dark roasts online."
                 />
                 <meta
                     name="keywords"
@@ -493,7 +473,7 @@ export default function Welcome() {
                                     } as React.CSSProperties
                                 }
                             >
-                                Since December 2020, Nganzi Quality Investments
+                                Since December 1975, Nganzi Quality Investments
                                 Ltd has cultivated Arabica and Robusta across 50
                                 acres of fertile terrain in Mubende and Kibaale
                                 districts at Komurubuga Coffee Farm.
@@ -531,8 +511,8 @@ export default function Welcome() {
                                     <dd>Komurubuga Estate</dd>
                                 </div>
                                 <div>
-                                    <dt>4 Profiles</dt>
-                                    <dd>Light to Green Beans</dd>
+                                    <dt>3 Roasts</dt>
+                                    <dd>Light, Medium &amp; Dark</dd>
                                 </div>
                                 <div>
                                     <dt>100%</dt>
@@ -1144,7 +1124,7 @@ export default function Welcome() {
                                     } as React.CSSProperties
                                 }
                             >
-                                Since December 2020, Angella Nyakato has built
+                                Since December 1975, Angella Nyakato has built
                                 Nganzi Coffee on a simple conviction: great
                                 Ugandan coffee should create lasting value for
                                 the rural communities who cultivate it.

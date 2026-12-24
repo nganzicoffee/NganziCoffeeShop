@@ -32,7 +32,7 @@
                         '@@type' => 'ImageObject',
                         'url' => asset('assets/images/logo.svg'),
                     ],
-                    'foundingDate' => '2020-12',
+                    'foundingDate' => '1975-12',
                     'address' => [
                         '@@type' => 'PostalAddress',
                         'addressLocality' => 'Kampala',
