@@ -12,7 +12,10 @@ test('homepage loads successfully', function () {
 });
 
 test('homepage shows featured published products', function () {
-    $category = Category::factory()->create();
+    $category = Category::factory()->create([
+        'name' => 'Medium Roast',
+        'slug' => 'medium-roast',
+    ]);
 
     $featured = Product::factory()->create([
         'category_id' => $category->id,
@@ -34,10 +37,23 @@ test('homepage shows featured published products', function () {
         'name' => 'Draft Coffee',
     ]);
 
+    $rawCategory = Category::factory()->create([
+        'name' => 'Raw Beans',
+        'slug' => 'raw-beans',
+    ]);
+    Product::factory()->create([
+        'category_id' => $rawCategory->id,
+        'status' => ProductStatus::Published,
+        'featured' => true,
+        'name' => 'Nganzi Raw Coffee Beans',
+        'slug' => 'raw-coffee-beans',
+    ]);
+
     $this->get('/')
         ->assertOk()
         ->assertSee('Featured Arabica')
-        ->assertDontSee('Draft Coffee');
+        ->assertDontSee('Draft Coffee')
+        ->assertDontSee('Nganzi Raw Coffee Beans');
 });
 
 /* ── Shop listing ─────────────────────────────────────────────────── */
