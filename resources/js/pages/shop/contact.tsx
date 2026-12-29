@@ -379,7 +379,10 @@ export default function Contact() {
                         )}
 
                         {formError && (
-                            <div className="alert mb-6 rounded-none" role="alert">
+                            <div
+                                className="alert mb-6 rounded-none"
+                                role="alert"
+                            >
                                 {formError}
                             </div>
                         )}
