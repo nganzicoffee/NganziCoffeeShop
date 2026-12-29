@@ -135,10 +135,10 @@ const CRAFT_PILLARS: { title: string; copy: string; motif: MotifName }[] = [
 ];
 
 const EMAIL_ORDER_URL =
-    'mailto:nganzicoffeeug@gmail.com?subject=Nganzi%20Coffee%20Order%20Inquiry&body=Hello%20Nganzi%20Coffee%2C%0A%0AI%20would%20like%20to%20place%20an%20order.';
+    'mailto:info@nganzicoffee.com?subject=Nganzi%20Coffee%20Order%20Inquiry&body=Hello%20Nganzi%20Coffee%2C%0A%0AI%20would%20like%20to%20place%20an%20order.';
 
 const EMAIL_CORPORATE_URL =
-    'mailto:nganzicoffeeug@gmail.com?subject=Corporate%20Gifting%20%26%20Wholesale%20Inquiry&body=Hello%20Nganzi%20Coffee%2C%0A%0AI%20would%20like%20to%20inquire%20about%20corporate%20gifting%20or%20wholesale%20orders.';
+    'mailto:info@nganzicoffee.com?subject=Corporate%20Gifting%20%26%20Wholesale%20Inquiry&body=Hello%20Nganzi%20Coffee%2C%0A%0AI%20would%20like%20to%20inquire%20about%20corporate%20gifting%20or%20wholesale%20orders.';
 
 function getRoastMeta(product: Product): RoastMeta {
     const direct = ROAST_META_BY_SLUG[product.slug];
@@ -1184,10 +1184,10 @@ export default function Welcome() {
                                         </svg>
                                     </a>
                                     <a
-                                        href="mailto:nganzicoffeeug@gmail.com"
+                                        href="mailto:info@nganzicoffee.com"
                                         className="text-link"
                                     >
-                                        nganzicoffeeug@gmail.com
+                                        info@nganzicoffee.com
                                     </a>
                                 </div>
                             </article>

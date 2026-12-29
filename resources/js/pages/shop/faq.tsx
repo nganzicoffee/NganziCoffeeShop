@@ -30,7 +30,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'email-orders',
                 question: 'Can I place an order or ask questions by email?',
-                answer: 'Yes. Email us at nganzicoffeeug@gmail.com for direct international orders, roast recommendations, custom gift packs, or bulk quotes.',
+                answer: 'Yes. Email us at info@nganzicoffee.com for direct international orders, roast recommendations, custom gift packs, or bulk quotes.',
             },
         ],
     },
@@ -45,12 +45,12 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'international-shipping',
                 question: 'Do you ship coffee outside Uganda?',
-                answer: 'Yes. Submit an order online with your destination country and contact details, or email nganzicoffeeug@gmail.com. Our team will coordinate international shipping options and quote the courier cost directly with you.',
+                answer: 'Yes. Submit an order online with your destination country and contact details, or email info@nganzicoffee.com. Our team will coordinate international shipping options and quote the courier cost directly with you.',
             },
             {
                 id: 'order-issues',
                 question: 'What if my order arrives damaged or incorrect?',
-                answer: 'Please reach out as soon as possible via +256 772 479456 or nganzicoffeeug@gmail.com with your order reference. We will work quickly to make it right.',
+                answer: 'Please reach out as soon as possible via +256 772 479456 or info@nganzicoffee.com with your order reference. We will work quickly to make it right.',
             },
         ],
     },
@@ -60,7 +60,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'roast-difference',
                 question: 'Which roast should I choose?',
-                answer: 'Light Roast is bright and floral (honey, red berry, jasmine) and shines in pour-over. Medium Roast balances caramel, orange zest, and cocoa for effortless daily brewing. Dark Roast brings bold dark chocolate and molasses depth for espresso, Moka pot, and milk drinks. Not sure? Email nganzicoffeeug@gmail.com and we will gladly recommend a roast for your brewing method.',
+                answer: 'Light Roast is bright and floral (honey, red berry, jasmine) and shines in pour-over. Medium Roast balances caramel, orange zest, and cocoa for effortless daily brewing. Dark Roast brings bold dark chocolate and molasses depth for espresso, Moka pot, and milk drinks. Not sure? Email info@nganzicoffee.com and we will gladly recommend a roast for your brewing method.',
             },
             {
                 id: 'pack-sizes',
@@ -70,7 +70,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'grind-options',
                 question: 'Can I request whole bean or ground coffee?',
-                answer: 'Yes. Leave your preferred grind (whole bean, espresso, pour-over, or French press) in the checkout notes or email nganzicoffeeug@gmail.com with your order reference.',
+                answer: 'Yes. Leave your preferred grind (whole bean, espresso, pour-over, or French press) in the checkout notes or email info@nganzicoffee.com with your order reference.',
             },
         ],
     },
@@ -80,7 +80,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             {
                 id: 'corporate-gifting',
                 question: 'Do you offer corporate gift packs or event favours?',
-                answer: 'We prepare curated Ugandan coffee gift packs and tasting sets for teams, hospitality partners, and special events. Email nganzicoffeeug@gmail.com to plan quantities and timelines.',
+                answer: 'We prepare curated Ugandan coffee gift packs and tasting sets for teams, hospitality partners, and special events. Email info@nganzicoffee.com to plan quantities and timelines.',
             },
             {
                 id: 'wholesale-export',

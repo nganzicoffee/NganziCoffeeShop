@@ -59,10 +59,10 @@ export default function Delivery() {
                         <br />
                         Email:{' '}
                         <a
-                            href="mailto:nganzicoffeeug@gmail.com"
+                            href="mailto:info@nganzicoffee.com"
                             className="underline hover:text-orange-hover"
                         >
-                            nganzicoffeeug@gmail.com
+                            info@nganzicoffee.com
                         </a>
                     </p>
 

@@ -4908,6 +4908,75 @@
         line-height: 1.55;
     }
 
+    /* ── Contact Page Inquiry Form ── */
+    .contact-inquiry-section {
+        background: var(--cream);
+    }
+
+    .contact-inquiry-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        align-items: start;
+        gap: clamp(32px, 5vw, 72px);
+    }
+
+    .contact-inquiry-copy h2 {
+        margin-bottom: 16px;
+        color: var(--brown);
+        font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+    }
+
+    .nganzi-site .contact-inquiry-copy > p {
+        max-width: 460px;
+        margin-bottom: 28px;
+        color: var(--brown-light);
+        font-size: 1.02rem;
+        line-height: 1.7;
+    }
+
+    .contact-inquiry-copy a {
+        color: var(--brown);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .contact-inquiry-copy a:hover {
+        color: var(--orange-hover);
+    }
+
+    .contact-inquiry-meta {
+        display: grid;
+        gap: 16px;
+        margin: 0;
+        padding-top: 24px;
+        border-top: 1px solid rgba(56, 38, 30, 0.14);
+    }
+
+    .contact-inquiry-meta dt {
+        margin-bottom: 2px;
+        color: var(--brown-light);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .contact-inquiry-meta dd {
+        margin: 0;
+        color: var(--brown);
+        font-size: 0.98rem;
+        font-weight: 500;
+    }
+
+    .contact-inquiry-success {
+        padding: 14px 16px;
+        border: 1px solid rgba(56, 38, 30, 0.16);
+        background: var(--peach);
+        color: var(--brown);
+        font-size: 0.94rem;
+        line-height: 1.55;
+    }
+
     /* ── FAQ Page ── */
     .faq-hero {
         background: var(--brown);
@@ -5056,7 +5125,8 @@
 
     @media (max-width: 960px) {
         .home-people-grid,
-        .contact-wholesale-inner {
+        .contact-wholesale-inner,
+        .contact-inquiry-inner {
             grid-template-columns: 1fr;
         }
 

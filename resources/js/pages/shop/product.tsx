@@ -544,7 +544,7 @@ export default function ProductShow() {
                                     Need a custom grind or bulk quote? Add a
                                     note at checkout or{' '}
                                     <a
-                                        href={`mailto:nganzicoffeeug@gmail.com?subject=${encodeURIComponent(`Grind Options Inquiry: ${product.name}`)}&body=${encodeURIComponent(`Hello Nganzi Coffee,\n\nI have a question about grind options for ${product.name}.`)}`}
+                                        href={`mailto:info@nganzicoffee.com?subject=${encodeURIComponent(`Grind Options Inquiry: ${product.name}`)}&body=${encodeURIComponent(`Hello Nganzi Coffee,\n\nI have a question about grind options for ${product.name}.`)}`}
                                         className="underline hover:text-orange-hover"
                                     >
                                         email our team

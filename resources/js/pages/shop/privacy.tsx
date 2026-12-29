@@ -71,8 +71,8 @@ export default function Privacy() {
                         <p>
                             If you have any questions about this privacy policy,
                             please contact us at{' '}
-                            <a href="mailto:nganzicoffeeug@gmail.com">
-                                nganzicoffeeug@gmail.com
+                            <a href="mailto:info@nganzicoffee.com">
+                                info@nganzicoffee.com
                             </a>{' '}
                             or call{' '}
                             <a href="tel:+256772479456">+256 772 479456</a>.

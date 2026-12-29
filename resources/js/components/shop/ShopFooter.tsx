@@ -122,8 +122,8 @@ export default function ShopFooter() {
                         <Link href="/contact#wholesale">
                             Wholesale &amp; Export
                         </Link>
-                        <a href="mailto:nganzicoffeeug@gmail.com">
-                            nganzicoffeeug@gmail.com
+                        <a href="mailto:info@nganzicoffee.com">
+                            info@nganzicoffee.com
                         </a>
                         <a href="tel:+256772479456">+256 772 479456</a>
                         <Link href="/contact">

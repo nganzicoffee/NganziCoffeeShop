@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\StoreSettingsController;
 use App\Http\Controllers\Admin\VariantController;
 use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CheckoutController;
+use App\Http\Controllers\Shop\ContactInquiryController;
 use App\Http\Controllers\Shop\OrderLookupController;
 use App\Http\Controllers\Shop\PaymentWebhookController;
 use App\Http\Controllers\Shop\ProductController as ShopProductController;
@@ -48,6 +49,7 @@ Route::post('/webhooks/payments', PaymentWebhookController::class)->name('webhoo
 Route::get('/about', [StaticPageController::class, 'about'])->name('about');
 Route::get('/coffee', [StaticPageController::class, 'coffee'])->name('coffee');
 Route::get('/contact', [StaticPageController::class, 'contact'])->name('contact');
+Route::post('/contact', [ContactInquiryController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 Route::get('/delivery', [StaticPageController::class, 'delivery'])->name('delivery');
 Route::get('/faq', [StaticPageController::class, 'faq'])->name('faq');
 Route::get('/privacy', [StaticPageController::class, 'privacy'])->name('privacy');

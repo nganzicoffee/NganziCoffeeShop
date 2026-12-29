@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Shop;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -18,9 +19,12 @@ class StaticPageController extends Controller
         return Inertia::render('shop/coffee');
     }
 
-    public function contact(): Response
+    public function contact(Request $request): Response
     {
-        return Inertia::render('shop/contact');
+        return Inertia::render('shop/contact', [
+            'inquirySent' => (bool) $request->session()->pull('contact_inquiry_sent', false),
+            'contactEmail' => (string) (config('shop.contact_email') ?: 'info@nganzicoffee.com'),
+        ]);
     }
 
     public function delivery(): Response

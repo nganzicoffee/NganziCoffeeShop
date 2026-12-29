@@ -36,6 +36,9 @@ return [
     // Google Business Profile review link shown on storefront CTAs and delivered-order emails.
     'google_review_url' => env('SHOP_GOOGLE_REVIEW_URL', 'https://g.page/r/CQsareAzqRPNEAE/review'),
 
+    // Public contact & wholesale inquiry inbox.
+    'contact_email' => env('SHOP_CONTACT_EMAIL', 'info@nganzicoffee.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Customer support contact — UNCONFIRMED

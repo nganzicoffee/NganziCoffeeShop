@@ -63,7 +63,7 @@ export default function HomeFeaturedRoastCard({ product, meta }: Props) {
     const emailBody = currentVariant
         ? `Hello Nganzi Coffee,\n\nI would like to order ${product.name} (${currentVariant.label}).`
         : `Hello Nganzi Coffee,\n\nI would like to inquire about ${product.name}.`;
-    const emailHref = `mailto:nganzicoffeeug@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+    const emailHref = `mailto:info@nganzicoffee.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 
     const handleAddToCart = () => {
         if (!currentVariant || !canAddToCart || cartState === 'adding') return;

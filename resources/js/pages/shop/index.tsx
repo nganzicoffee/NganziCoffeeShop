@@ -113,7 +113,7 @@ export default function ShopIndex() {
                         </a>
                         <a
                             className="button button-light"
-                            href="mailto:nganzicoffeeug@gmail.com?subject=Nganzi%20Coffee%20Order%20Inquiry"
+                            href="mailto:info@nganzicoffee.com?subject=Nganzi%20Coffee%20Order%20Inquiry"
                         >
                             Email to order
                         </a>
@@ -306,7 +306,7 @@ export default function ShopIndex() {
                                 </svg>
                             </Link>
                             <a
-                                href="mailto:nganzicoffeeug@gmail.com?subject=Wholesale%20%26%20Gifting%20Inquiry"
+                                href="mailto:info@nganzicoffee.com?subject=Wholesale%20%26%20Gifting%20Inquiry"
                                 className="text-link"
                             >
                                 Email Our Team
@@ -420,7 +420,7 @@ export default function ShopIndex() {
                             </a>
                             <a
                                 className="button button-light rounded-none"
-                                href="mailto:nganzicoffeeug@gmail.com?subject=International%20coffee%20order"
+                                href="mailto:info@nganzicoffee.com?subject=International%20coffee%20order"
                             >
                                 Email us directly
                                 <svg
