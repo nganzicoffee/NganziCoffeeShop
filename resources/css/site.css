@@ -2547,7 +2547,7 @@
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         gap: 24px;
     }
 
@@ -2590,7 +2590,7 @@
     }
 
     .shop-order-card > p:not(.eyebrow) {
-        max-width: 470px;
+        max-width: 620px;
         color: rgba(255, 255, 255, 0.84);
     }
 

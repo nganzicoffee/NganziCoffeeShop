@@ -59,11 +59,11 @@ export default function ShopIndex() {
                 </title>
                 <meta
                     name="description"
-                    content="Order freshly roasted single-origin Ugandan coffee online directly from our farm. No account required — simply enter your details at checkout. Also available on Made in Uganda."
+                    content="Order freshly roasted specialty single-origin Ugandan coffee online in EUR directly from our farm. No account required — simply enter your European delivery details at checkout."
                 />
                 <meta
                     name="keywords"
-                    content="buy coffee uganda, ugandan coffee roaster, light roast, medium roast, dark roast, green coffee beans, kampala coffee delivery"
+                    content="specialty ugandan coffee, buy ugandan coffee europe, single origin coffee europe, ugandan coffee roaster, light roast, medium roast, dark roast, green coffee beans"
                 />
                 <link rel="canonical" href="/shop" />
                 <meta property="og:type" content="website" />
@@ -77,7 +77,7 @@ export default function ShopIndex() {
                 />
                 <meta
                     property="og:description"
-                    content="Order fresh roasted Ugandan Arabica, Robusta and green coffee beans online with local doorstep delivery."
+                    content="Order fresh roasted Ugandan Arabica, Robusta and green coffee beans online with delivery across Europe."
                 />
                 <meta
                     property="og:image"
@@ -96,7 +96,7 @@ export default function ShopIndex() {
                 <div className="hero-overlay" />
                 <div className="shop-page-intro container">
                     <h1>
-                        Good coffee,{' '}
+                        Specialty coffee{' '}
                         <span className="script-accent">from Uganda.</span>
                     </h1>
                     <div className="shop-page-actions">
@@ -116,20 +116,6 @@ export default function ShopIndex() {
                             href="mailto:info@nganzicoffee.com?subject=Nganzi%20Coffee%20Order%20Inquiry"
                         >
                             Email to order
-                        </a>
-                        <a
-                            className="shop-marketplace-logo"
-                            href="https://www.miu.ug/shopView/575"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Visit Nganzi Coffee on Made in Uganda"
-                        >
-                            <img
-                                src="/assets/images/logo-MIU.svg"
-                                alt="Made in Uganda"
-                                width={560}
-                                height={226}
-                            />
                         </a>
                     </div>
                 </div>
@@ -324,66 +310,9 @@ export default function ShopIndex() {
                 </div>
             </section>
 
-            {/* 3. MULTI-AVENUE ORDERING & INTERNATIONAL SECTION */}
+            {/* 3. EUROPEAN & INTERNATIONAL ORDERING SECTION */}
             <section className="shop-order-options" aria-label="How to order">
                 <div className="shop-order-grid container">
-                    {/* Within Uganda Avenue */}
-                    <article className="shop-order-card">
-                        <img
-                            className="shop-order-card-image"
-                            src="/assets/images/coffee-origin.webp"
-                            alt=""
-                            aria-hidden="true"
-                            loading="lazy"
-                        />
-                        <h2>
-                            Ordering within{' '}
-                            <span className="script-accent">Uganda?</span>
-                        </h2>
-                        <p>
-                            Order directly through this website above with
-                            hassle-free guest checkout, purchase through our
-                            verified Made in Uganda store, or call our team
-                            directly.
-                        </p>
-                        <div className="shop-order-actions">
-                            <a
-                                className="button button-dark rounded-none"
-                                href="#catalogue"
-                            >
-                                Order directly online
-                                <svg
-                                    className="arrow-icon"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M7 17 17 7M7 7h10v10" />
-                                </svg>
-                            </a>
-                            <a
-                                className="button button-light rounded-none"
-                                href="https://www.miu.ug/shopView/575"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Made in Uganda
-                                <svg
-                                    className="arrow-icon"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M7 17 17 7M7 7h10v10" />
-                                </svg>
-                            </a>
-                            <a className="text-link" href="tel:+256772479456">
-                                Call +256 772 479456
-                            </a>
-                        </div>
-                    </article>
-
-                    {/* Outside Uganda / International Avenue */}
                     <article className="shop-order-card shop-international-card">
                         <img
                             className="shop-order-card-image"
@@ -393,15 +322,15 @@ export default function ShopIndex() {
                             loading="lazy"
                         />
                         <h2>
-                            Ordering from{' '}
-                            <span className="script-accent">abroad?</span>
+                            Ordering across{' '}
+                            <span className="script-accent">Europe?</span>
                         </h2>
                         <p>
-                            You can place an order directly through our website
-                            above by providing your destination country and
-                            contact details. Our team will coordinate
-                            international delivery with you. You can also reach
-                            out to us by email.
+                            Order directly through our website above with your
+                            delivery address and contact details — priced in EUR
+                            with no account required. Our team coordinates
+                            delivery across Europe and internationally, or you
+                            can reach out to us directly by email.
                         </p>
                         <div className="shop-order-actions">
                             <a
@@ -420,7 +349,7 @@ export default function ShopIndex() {
                             </a>
                             <a
                                 className="button button-light rounded-none"
-                                href="mailto:info@nganzicoffee.com?subject=International%20coffee%20order"
+                                href="mailto:info@nganzicoffee.com?subject=European%20coffee%20order"
                             >
                                 Email us directly
                                 <svg
